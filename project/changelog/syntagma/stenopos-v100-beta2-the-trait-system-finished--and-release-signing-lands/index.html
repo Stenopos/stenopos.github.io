@@ -3266,22 +3266,22 @@ built.</p>
 remaining pieces.</p>
 <p><strong>Impls on primitives.</strong> You can implement a trait for <code>int32</code>, <code>bool</code>, <code>str</code>,
 and the rest — the receiver <code>this</code> is the value itself:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>impl Describable for int32 {
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>    func describe() -&gt; str { return "the int {this}" }
-<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>}
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kd">impl</span><span class="w"> </span><span class="nc">Describable</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="kt">int32</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">    </span><span class="kd">func</span><span class="w"> </span><span class="nf">describe</span><span class="p">()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">str</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="s2">"the int </span><span class="si">{</span><span class="bp">this</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span><span class="p">}</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="p">}</span>
 </code></pre></div>
 <p><strong>Generic impls.</strong> Implement a trait for a generic struct across every element
 type at once; the methods are monomorphized alongside the struct:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>impl[T] Show for Box[T] {
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    func show() -&gt; str { return "Box holding {this.value}" }
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>}
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kd">impl</span><span class="p">[</span><span class="nc">T</span><span class="p">]</span><span class="w"> </span><span class="nc">Show</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="nc">Box</span><span class="p">[</span><span class="nc">T</span><span class="p">]</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">    </span><span class="kd">func</span><span class="w"> </span><span class="nf">show</span><span class="p">()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">str</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="s2">"Box holding </span><span class="si">{</span><span class="bp">this</span><span class="p">.</span><span class="n">value</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span><span class="p">}</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="p">}</span>
 </code></pre></div>
 <p><strong>Dynamic dispatch — <code>dyn Trait</code>.</strong> When you need one value that could be any
 implementer, chosen at runtime, use a trait object:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>dyn Speak a = Dog { sound: "grr" }
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>dyn Speak b = Robot { id: 7 }
-<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>println(a.say())   // dispatched through a vtable
-<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>println(b.say())
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kr">dyn</span><span class="w"> </span><span class="nc">Speak</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">Dog</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">sound</span><span class="p">:</span><span class="w"> </span><span class="s2">"grr"</span><span class="w"> </span><span class="p">}</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="kr">dyn</span><span class="w"> </span><span class="nc">Speak</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">Robot</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">id</span><span class="p">:</span><span class="w"> </span><span class="mi">7</span><span class="w"> </span><span class="p">}</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="nf">println</span><span class="p">(</span><span class="n">a</span><span class="p">.</span><span class="nf">say</span><span class="p">())</span><span class="w">   </span><span class="c1">// dispatched through a vtable</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="nf">println</span><span class="p">(</span><span class="n">b</span><span class="p">.</span><span class="nf">say</span><span class="p">())</span>
 </code></pre></div>
 <p>A <code>dyn Trait</code> is a fat pointer <code>{ data, vtable }</code> — the C++ virtual-call model,
 but non-intrusive: a plain <code>Dog</code> stays plain data and only carries a vtable when
@@ -3289,14 +3289,14 @@ used as <code>dyn</code>. The trait object owns its boxed value and frees it (an
 fields) automatically.</p>
 <p><strong>Associated types.</strong> A trait can declare a type each impl fills in — resolved
 at compile time, zero runtime cost, just like a C++ member typedef:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>trait Container {
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>    type Item
-<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>    func first() -&gt; Item
-<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>}
-<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>impl Container for IntBox {
-<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>    type Item = int32
-<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>    func first() -&gt; int32 { return this.value }
-<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>}
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kd">trait</span><span class="w"> </span><span class="nc">Container</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">    </span><span class="kd">type</span><span class="w"> </span><span class="nc">Item</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">    </span><span class="kd">func</span><span class="w"> </span><span class="nf">first</span><span class="p">()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="nc">Item</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="p">}</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="kd">impl</span><span class="w"> </span><span class="nc">Container</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="nc">IntBox</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="w">    </span><span class="kd">type</span><span class="w"> </span><span class="nc">Item</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">int32</span>
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="w">    </span><span class="kd">func</span><span class="w"> </span><span class="nf">first</span><span class="p">()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">int32</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="bp">this</span><span class="p">.</span><span class="n">value</span><span class="w"> </span><span class="p">}</span>
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="p">}</span>
 </code></pre></div>
 <p>And where the two features meet, Stenopos enforces <strong>object safety</strong> the same way
 C++ and Rust do: a trait with associated types can't be used as <code>dyn</code> (the type

@@ -3355,15 +3355,15 @@ moment you try to write real code in it. This release ships everything the
 compiler-in-Stenopos needed, so you get it too:</p>
 <p><strong><code>for</code> over lists</strong> — the third form of Stenopos's one loop now works on
 <code>List[T]</code>:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>List[str] words = list_new()
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>words.push("sten")
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>words.push("opos")
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>for (w in words) {
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    println(w)
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>}
-<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>for (i, w in words) {
-<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>    println("{i}: {w}")
-<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>}
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nc">List</span><span class="p">[</span><span class="kt">str</span><span class="p">]</span><span class="w"> </span><span class="n">words</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">list_new</span><span class="p">()</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="n">words</span><span class="p">.</span><span class="nf">push</span><span class="p">(</span><span class="s2">"sten"</span><span class="p">)</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">words</span><span class="p">.</span><span class="nf">push</span><span class="p">(</span><span class="s2">"opos"</span><span class="p">)</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">w</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">words</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">    </span><span class="nf">println</span><span class="p">(</span><span class="n">w</span><span class="p">)</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="p">}</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">w</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">words</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="w">    </span><span class="nf">println</span><span class="p">(</span><span class="s2">"</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">w</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="p">}</span>
 </code></pre></div>
 <p>The binding is a fresh copy of each element, and anything heap-owning is
 freed automatically at the end of every iteration — even on <code>break</code> or
@@ -3371,18 +3371,18 @@ freed automatically at the end of every iteration — even on <code>break</code>
 <p><strong><code>List[str].join()</code></strong> — flatten a list of strings in one pass. If you ever
 find yourself writing <code>s = s + chunk</code> in a loop, use a list and <code>join()</code>
 instead; your program stops being accidentally quadratic:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>List[str] parts = list_new()
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>parts.push("Hello, ")
-<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>parts.push("Stenopos")
-<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>parts.push("!")
-<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>str greeting = parts.join()
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nc">List</span><span class="p">[</span><span class="kt">str</span><span class="p">]</span><span class="w"> </span><span class="n">parts</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">list_new</span><span class="p">()</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="n">parts</span><span class="p">.</span><span class="nf">push</span><span class="p">(</span><span class="s2">"Hello, "</span><span class="p">)</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="n">parts</span><span class="p">.</span><span class="nf">push</span><span class="p">(</span><span class="s2">"Stenopos"</span><span class="p">)</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="n">parts</span><span class="p">.</span><span class="nf">push</span><span class="p">(</span><span class="s2">"!"</span><span class="p">)</span>
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="kt">str</span><span class="w"> </span><span class="n">greeting</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">parts</span><span class="p">.</span><span class="nf">join</span><span class="p">()</span>
 </code></pre></div>
 <p><strong><code>fail(msg)</code></strong> — print to stderr and exit(1). The abort primitive every
 command-line tool needs for fatal errors; the self-hosted compiler uses it
 for its own diagnostics:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>if (value &lt; 0) {
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    fail("value must be non-negative, got {value}")
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>}
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">value</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">    </span><span class="nf">fail</span><span class="p">(</span><span class="s2">"value must be non-negative, got </span><span class="si">{</span><span class="n">value</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="p">}</span>
 </code></pre></div>
 <h2 id="the-compiler-is-also-a-program-you-can-read">The compiler is also a program you can read<a class="headerlink" href="#the-compiler-is-also-a-program-you-can-read" title="Permanent link">&para;</a></h2>
 <p>One more thing worth saying plainly. The Stenopos-in-Stenopos compiler — a

@@ -3270,39 +3270,39 @@ makes you check before you use it.</p>
 
 <h2 id="a-value-or-nothing">A value, or nothing<a class="headerlink" href="#a-value-or-nothing" title="Permanent link">&para;</a></h2>
 <p>A <code>T?</code> holds either a <code>T</code> or <code>null</code>:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>int32? maybe = null
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>str?   name  = "Stenopos"
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kt">int32</span><span class="p">?</span><span class="w"> </span><span class="n">maybe</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="kt">str</span><span class="p">?</span><span class="w">   </span><span class="n">name</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="s2">"Stenopos"</span>
 </code></pre></div>
 <p>You cannot use a <code>T?</code> as a <code>T</code> by accident. This is a compile error, not a
 crash later:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>int32? x = 5
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>int32  y = x        // error: cannot use int32? as int32 — check for null first
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kt">int32</span><span class="p">?</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="kt">int32</span><span class="w">  </span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">x</span><span class="w">        </span><span class="c1">// error: cannot use int32? as int32 — check for null first</span>
 </code></pre></div>
 <h2 id="the-compiler-narrows-for-you">The compiler narrows for you<a class="headerlink" href="#the-compiler-narrows-for-you" title="Permanent link">&para;</a></h2>
 <p>Once you rule out <code>null</code>, the compiler <em>knows</em> the value is there, and lets you
 use it as the plain type — no ceremony:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>func classify(int32? n) -&gt; str {
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    if (n == null) {
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>        return "none"
-<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>    }
-<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>    // from here on, `n` is a plain int32
-<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>    if (n &gt; 0) {
-<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>        return "positive: {n}"
-<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>    }
-<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>    return "non-positive: {n}"
-<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>}
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kd">func</span><span class="w"> </span><span class="nf">classify</span><span class="p">(</span><span class="kt">int32</span><span class="p">?</span><span class="w"> </span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">str</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="kc">null</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="s2">"none"</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="w">    </span><span class="c1">// from here on, `n` is a plain int32</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="s2">"positive: </span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s2">"</span>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="s2">"non-positive: </span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s2">"</span>
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="p">}</span>
 </code></pre></div>
 <p>That works inside an <code>if (n != null) { … }</code> block too, and after an early
 <code>return</code> guard like the one above.</p>
 <h2 id="two-operators-for-the-common-cases">Two operators for the common cases<a class="headerlink" href="#two-operators-for-the-common-cases" title="Permanent link">&para;</a></h2>
 <p>When you just want a fallback, use <code>??</code>:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>int32? missing = null
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>println("{missing ?? 0}")     // 0
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kt">int32</span><span class="p">?</span><span class="w"> </span><span class="n">missing</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="nf">println</span><span class="p">(</span><span class="s2">"</span><span class="si">{</span><span class="n">missing</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="mi">0</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span><span class="w">     </span><span class="c1">// 0</span>
 </code></pre></div>
 <p>When you are certain it is not null and want to say so, use <code>!!</code> (it panics at
 runtime if you are wrong):</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>int32? forced = 7
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>println("{forced!!}")          // 7
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kt">int32</span><span class="p">?</span><span class="w"> </span><span class="n">forced</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">7</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="nf">println</span><span class="p">(</span><span class="s2">"</span><span class="si">{</span><span class="n">forced</span><span class="o">!!</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span><span class="w">          </span><span class="c1">// 7</span>
 </code></pre></div>
 <h2 id="and-it-stays-memory-safe">And it stays memory-safe<a class="headerlink" href="#and-it-stays-memory-safe" title="Permanent link">&para;</a></h2>
 <p>A nullable string owns its text like any other string — you never free

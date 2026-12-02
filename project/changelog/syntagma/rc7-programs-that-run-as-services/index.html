@@ -3316,8 +3316,8 @@ library now, written in Stenopos, and none of it needs a shell.</p>
 channel, a child process or a signal, now <strong>parks</strong>: its worker thread runs
 the other tasks meanwhile. A server, a timer and a client run together on a
 single thread. Every wait can have a deadline:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>str? job = jobs.recv_timeout(10000)     // null: nothing within 10 s
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>str? got = recv_timeout(conn, 5000)     // the same for a socket
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kt">str</span><span class="p">?</span><span class="w"> </span><span class="n">job</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">jobs</span><span class="p">.</span><span class="nf">recv_timeout</span><span class="p">(</span><span class="mi">10000</span><span class="p">)</span><span class="w">     </span><span class="c1">// null: nothing within 10 s</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="kt">str</span><span class="p">?</span><span class="w"> </span><span class="n">got</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">recv_timeout</span><span class="p">(</span><span class="n">conn</span><span class="p">,</span><span class="w"> </span><span class="mi">5000</span><span class="p">)</span><span class="w">     </span><span class="c1">// the same for a socket</span>
 </code></pre></div>
 <p>Functions can return a channel they created (start a worker, hand back its
 channel), and <code>spawn</code> takes <code>str</code> arguments.</p>
@@ -3334,10 +3334,10 @@ TLS, and speaks TLS 1.2 and 1.3 only. Trust a server through the CAs (<code>veri
 self-signed certificate (<code>pinned("5f:3a:...")</code>), checked before anything is
 sent. Checking nothing is refused.</p>
 <h2 id="stopping-cleanly">Stopping cleanly<a class="headerlink" href="#stopping-cleanly" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>chan[int32] stop = chan()
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>notify_signals([SIGTERM, SIGINT], stop)
-<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>// ... when stop has a signal: finish the work in hand, then
-<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>exit(0)
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kt">chan</span><span class="p">[</span><span class="kt">int32</span><span class="p">]</span><span class="w"> </span><span class="n">stop</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">chan</span><span class="p">()</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="nf">notify_signals</span><span class="p">([</span><span class="nc">SIGTERM</span><span class="p">,</span><span class="w"> </span><span class="nc">SIGINT</span><span class="p">],</span><span class="w"> </span><span class="n">stop</span><span class="p">)</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="c1">// ... when stop has a signal: finish the work in hand, then</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="nf">exit</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
 </code></pre></div>
 <p>Returning from <code>main</code> waits for every task, so work a program started is
 always finished. A program still waiting 3 s after <code>main</code> returned says so;

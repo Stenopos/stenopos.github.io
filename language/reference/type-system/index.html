@@ -3426,18 +3426,18 @@
 </table>
 <p><em>Coming in 1.0:</em> tuples <code>(T, U)</code>.</p>
 <h2 id="generic-types">Generic types<a class="headerlink" href="#generic-types" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>struct Pair[A, B] {
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    A first
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>    B second
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>}
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kd">struct</span><span class="w"> </span><span class="nc">Pair</span><span class="p">[</span><span class="nc">A</span><span class="p">,</span><span class="w"> </span><span class="nc">B</span><span class="p">]</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">    </span><span class="nc">A</span><span class="w"> </span><span class="n">first</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">    </span><span class="nc">B</span><span class="w"> </span><span class="n">second</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="p">}</span>
 <a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>func identity[T](T val) -&gt; T {
-<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    return val
-<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>}
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="kd">func</span><span class="w"> </span><span class="nf">identity</span><span class="p">[</span><span class="nc">T</span><span class="p">](</span><span class="nc">T</span><span class="w"> </span><span class="n">val</span><span class="p">)</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="nc">T</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">val</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="p">}</span>
 </code></pre></div>
 <p><em>Coming in 1.0:</em> generic enums such as <code>enum Option[T] { Some(T) None }</code>.</p>
 <h2 id="casting">Casting<a class="headerlink" href="#casting" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>cast[T](val)              // numeric conversion between integer and float types
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="ow">cast</span><span class="p">[</span><span class="nc">T</span><span class="p">](</span><span class="n">val</span><span class="p">)</span><span class="w">              </span><span class="c1">// numeric conversion between integer and float types</span>
 </code></pre></div>
 <p>Integer casts are exact or truncating as the widths require: widening a signed
 value sign-extends, widening an unsigned one zero-extends.</p>
@@ -3451,10 +3451,10 @@ says so.</p>
 another type of the same size (<code>float64</code> and <code>uint64</code>, say), inside
 <code>unsafe</code>.</p>
 <h2 id="type-aliases">Type aliases<a class="headerlink" href="#type-aliases" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>type Meters = float64
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>type NodeId = uint64
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>type Index[V] = HashMap[str, V]
-<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>pub type Edges = List[NodeId]
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kd">type</span><span class="w"> </span><span class="nc">Meters</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">float64</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="kd">type</span><span class="w"> </span><span class="nc">NodeId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">uint64</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="kd">type</span><span class="w"> </span><span class="nc">Index</span><span class="p">[</span><span class="nc">V</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">HashMap</span><span class="p">[</span><span class="kt">str</span><span class="p">,</span><span class="w"> </span><span class="nc">V</span><span class="p">]</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="kr">pub</span><span class="w"> </span><span class="kd">type</span><span class="w"> </span><span class="nc">Edges</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">List</span><span class="p">[</span><span class="nc">NodeId</span><span class="p">]</span>
 </code></pre></div>
 <p>An alias is transparent: it names an existing type and is interchangeable
 with it. It is declared at module level, private unless <code>pub</code>, imported by

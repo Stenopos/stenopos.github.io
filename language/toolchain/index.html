@@ -3140,6 +3140,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#editor-support" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Editor support
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -3162,6 +3173,8 @@
       
         
       
+        
+      
     
   
   
@@ -3174,6 +3187,10 @@
       </li>
       
       <li><a href="#release-contents">Release contents</a>
+        
+      </li>
+      
+      <li><a href="#editor-support">Editor support</a>
         
       </li>
       
@@ -3236,6 +3253,14 @@ like the platform, and its files are <code>.sten</code>.</p>
 <p>Every release is signed in CI by the Stenopos release key and ships, for
 each of six architectures, a bundle with both commands, the runtime and the
 standard library. See <a href="../downloads/">Downloads</a>.</p>
+<h2 id="editor-support">Editor support<a class="headerlink" href="#editor-support" title="Permanent link">&para;</a></h2>
+<p>Syntax highlighting for Sublime Text (and <code>bat</code>), nano, Vim, Neovim and
+Pygments is in
+each release bundle under <code>lib/stenopos/editors</code>, and in the Syntagma
+repository under <code>editors/</code>. Its <code>install.sh</code> sets up the editors it finds:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>bash<span class="w"> </span>lib/stenopos/editors/install.sh
+</code></pre></div>
+<p>Other editors can use <code>stenopos lsp</code>, the language server, for diagnostics.</p>
 
 
 

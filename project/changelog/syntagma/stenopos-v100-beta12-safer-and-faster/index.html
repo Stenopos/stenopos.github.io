@@ -3260,13 +3260,13 @@ the code it produces got noticeably faster.</p>
 
 <h2 id="using-something-before-it-exists">Using something before it exists<a class="headerlink" href="#using-something-before-it-exists" title="Permanent link">&para;</a></h2>
 <p>You can declare a variable and fill it in later. But what if one path forgets to?</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>func pick() -&gt; int32 {
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    int32 x
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>    if (lucky()) {
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>        x = 10
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    }
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    return x        // error: `x` may be used before it is assigned
-<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>}
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kd">func</span><span class="w"> </span><span class="nf">pick</span><span class="p">()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">int32</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">    </span><span class="kt">int32</span><span class="w"> </span><span class="n">x</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nf">lucky</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">        </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">10</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">x</span><span class="w">        </span><span class="c1">// error: `x` may be used before it is assigned</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="p">}</span>
 </code></pre></div>
 <p>Before, a program like this could read whatever happened to be sitting in memory —
 the classic source of "works on my machine, crashes on yours," and worse. Now the
@@ -3279,8 +3279,8 @@ early read can never hand back a dangling pointer. Safe by construction.)</p>
 <h2 id="dividing-by-zero-the-compiler-can-already-see">Dividing by zero the compiler can already see<a class="headerlink" href="#dividing-by-zero-the-compiler-can-already-see" title="Permanent link">&para;</a></h2>
 <p>If the compiler can tell the divisor is zero, there's no reason to wait until the
 program runs to find out:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>int32 bad  = 10 / 0        // error: division by zero
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>int32 also = x % (3 - 3)   // error: division by zero
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kt">int32</span><span class="w"> </span><span class="n">bad</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="mi">10</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">0</span><span class="w">        </span><span class="c1">// error: division by zero</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="kt">int32</span><span class="w"> </span><span class="n">also</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="p">(</span><span class="mi">3</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">3</span><span class="p">)</span><span class="w">   </span><span class="c1">// error: division by zero</span>
 </code></pre></div>
 <p>Divisors it can't know until runtime still trap safely — this just moves the
 obvious cases to compile time, where a mistake is cheap to fix.</p>

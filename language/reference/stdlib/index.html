@@ -3300,8 +3300,8 @@
 <h1 id="standard-library-reference">Standard Library Reference<a class="headerlink" href="#standard-library-reference" title="Permanent link">&para;</a></h1>
 <p>The standard library is written in Stenopos and ships with every Syntagma
 release (pinned by <code>std.lock</code>). Import what you use by name:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>import std.string.{split, join, trim}
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>import std.math.{sqrt, gcd}
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="n">std</span><span class="p">.</span><span class="n">string</span><span class="p">.{</span><span class="n">split</span><span class="p">,</span><span class="w"> </span><span class="n">join</span><span class="p">,</span><span class="w"> </span><span class="n">trim</span><span class="p">}</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="kn">import</span><span class="w"> </span><span class="n">std</span><span class="p">.</span><span class="n">math</span><span class="p">.{</span><span class="n">sqrt</span><span class="p">,</span><span class="w"> </span><span class="n">gcd</span><span class="p">}</span>
 </code></pre></div>
 <h2 id="modules">Modules<a class="headerlink" href="#modules" title="Permanent link">&para;</a></h2>
 <table>
@@ -3480,37 +3480,37 @@ program must do itself:</p>
 </ul>
 <h2 id="built-into-every-str">Built into every <code>str</code><a class="headerlink" href="#built-into-every-str" title="Permanent link">&para;</a></h2>
 <p>No import needed:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>str s = "Hello, World!"
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>int64 n = s.len()
-<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>int32 b = s.byte_at(0)
-<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>str part = s.substring(0, 5)        // "Hello"
-<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>List[str] words = s.split(", ")
-<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>int64 at = s.index_of("World")      // 7, or -1
-<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>bool st = s.starts_with("Hello")
-<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>str t = "  hi  ".trim()
-<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>str one = str_from_byte(72)         // "H": a one-byte string, from a byte 0-255
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kt">str</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Hello, World!"</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="kt">int64</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">s</span><span class="p">.</span><span class="nf">len</span><span class="p">()</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="kt">int32</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">s</span><span class="p">.</span><span class="nf">byte_at</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="kt">str</span><span class="w"> </span><span class="n">part</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">s</span><span class="p">.</span><span class="nf">substring</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="p">)</span><span class="w">        </span><span class="c1">// "Hello"</span>
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="nc">List</span><span class="p">[</span><span class="kt">str</span><span class="p">]</span><span class="w"> </span><span class="n">words</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">s</span><span class="p">.</span><span class="nf">split</span><span class="p">(</span><span class="s2">", "</span><span class="p">)</span>
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="kt">int64</span><span class="w"> </span><span class="n">at</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">s</span><span class="p">.</span><span class="nf">index_of</span><span class="p">(</span><span class="s2">"World"</span><span class="p">)</span><span class="w">      </span><span class="c1">// 7, or -1</span>
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="kt">bool</span><span class="w"> </span><span class="n">st</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">s</span><span class="p">.</span><span class="nf">starts_with</span><span class="p">(</span><span class="s2">"Hello"</span><span class="p">)</span>
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="kt">str</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"  hi  "</span><span class="p">.</span><span class="nf">trim</span><span class="p">()</span>
+<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="kt">str</span><span class="w"> </span><span class="n">one</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">str_from_byte</span><span class="p">(</span><span class="mi">72</span><span class="p">)</span><span class="w">         </span><span class="c1">// "H": a one-byte string, from a byte 0-255</span>
 </code></pre></div>
 <p>A <code>str</code> is a sequence of bytes (UTF-8 for text, but any bytes are allowed).
 <code>byte_at</code> reads one byte, and <code>str_from_byte</code> makes a one-byte string from a
 value 0-255 (any other value stops the program, like an index out of bounds).</p>
 <p>Everything else is in <code>std.string</code>:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>import std.string.{contains, ends_with, to_upper, to_lower, from_code_point}
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">import</span><span class="w"> </span><span class="n">std</span><span class="p">.</span><span class="n">string</span><span class="p">.{</span><span class="n">contains</span><span class="p">,</span><span class="w"> </span><span class="n">ends_with</span><span class="p">,</span><span class="w"> </span><span class="n">to_upper</span><span class="p">,</span><span class="w"> </span><span class="n">to_lower</span><span class="p">,</span><span class="w"> </span><span class="n">from_code_point</span><span class="p">}</span>
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>bool has = contains(s, "World")
-<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>str loud = to_upper(s)
-<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>str owl = from_code_point(0x1F989) ?? ""   // a Unicode character as UTF-8 (null if not one)
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="kt">bool</span><span class="w"> </span><span class="n">has</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">contains</span><span class="p">(</span><span class="n">s</span><span class="p">,</span><span class="w"> </span><span class="s2">"World"</span><span class="p">)</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="kt">str</span><span class="w"> </span><span class="n">loud</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">to_upper</span><span class="p">(</span><span class="n">s</span><span class="p">)</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="kt">str</span><span class="w"> </span><span class="n">owl</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">from_code_point</span><span class="p">(</span><span class="mh">0x1F989</span><span class="p">)</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="s2">""</span><span class="w">   </span><span class="c1">// a Unicode character as UTF-8 (null if not one)</span>
 </code></pre></div>
 <p><code>std.bytes.to_str</code> turns a byte list back into a string (any bytes), the
 inverse of <code>std.bytes.from_str</code>.</p>
 <p>After <code>import std.string</code> its functions are also methods on <code>str</code>, and so
 is a function imported from it by name: <code>s.m(x)</code> calls <code>m(s, x)</code>. Without
 the import, the method form is an error that names it (ADR-0042).</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>import std.string
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kn">import</span><span class="w"> </span><span class="n">std</span><span class="p">.</span><span class="n">string</span>
 <a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>
-<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>str s = "Hello, World!"
-<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>bool has = s.contains("World")
-<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>str msg = s.replace("World", "Stenopos")   // every occurrence, left to right
-<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>int64 at = s.last_index_of("o")            // 8; -1 when absent
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="kt">str</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Hello, World!"</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="kt">bool</span><span class="w"> </span><span class="n">has</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">s</span><span class="p">.</span><span class="nf">contains</span><span class="p">(</span><span class="s2">"World"</span><span class="p">)</span>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="kt">str</span><span class="w"> </span><span class="n">msg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">s</span><span class="p">.</span><span class="nf">replace</span><span class="p">(</span><span class="s2">"World"</span><span class="p">,</span><span class="w"> </span><span class="s2">"Stenopos"</span><span class="p">)</span><span class="w">   </span><span class="c1">// every occurrence, left to right</span>
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="kt">int64</span><span class="w"> </span><span class="n">at</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">s</span><span class="p">.</span><span class="nf">last_index_of</span><span class="p">(</span><span class="s2">"o"</span><span class="p">)</span><span class="w">            </span><span class="c1">// 8; -1 when absent</span>
 </code></pre></div>
 <p>The source and tests are in the <a href="https://github.com/Stenopos/std">std repository</a>.</p>
 

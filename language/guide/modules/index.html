@@ -3451,71 +3451,71 @@
 
 <h1 id="modules">Modules<a class="headerlink" href="#modules" title="Permanent link">&para;</a></h1>
 <h2 id="declaring-a-module">Declaring a module<a class="headerlink" href="#declaring-a-module" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>module math.vector
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kd">module</span><span class="w"> </span><span class="nc">math</span><span class="p">.</span><span class="n">vector</span>
 </code></pre></div>
 <h2 id="visibility-pub-vs-private">Visibility: <code>pub</code> vs. private<a class="headerlink" href="#visibility-pub-vs-private" title="Permanent link">&para;</a></h2>
 <p>Declarations are <strong>private to their module by default</strong>. A function, struct,
 enum, trait, type alias or top-level <code>const</code> is only visible to code in the same module unless you
 mark it <code>pub</code>. Reaching for a private name from another module is a compile
 error:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>module math.internal
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kd">module</span><span class="w"> </span><span class="nc">math</span><span class="p">.</span><span class="n">internal</span>
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
-<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>pub func cube(int32 n) -&gt; int32 {   // public API — callable anywhere
-<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>    return n * square(n)
-<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>}
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="kr">pub</span><span class="w"> </span><span class="kd">func</span><span class="w"> </span><span class="nf">cube</span><span class="p">(</span><span class="kt">int32</span><span class="w"> </span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">int32</span><span class="w"> </span><span class="p">{</span><span class="w">   </span><span class="c1">// public API — callable anywhere</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="nf">square</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="p">}</span>
 <a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>
-<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>func square(int32 n) -&gt; int32 {     // private — only this module may use it
-<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>    return n * n
-<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>}
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="kd">func</span><span class="w"> </span><span class="nf">square</span><span class="p">(</span><span class="kt">int32</span><span class="w"> </span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">int32</span><span class="w"> </span><span class="p">{</span><span class="w">     </span><span class="c1">// private — only this module may use it</span>
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">n</span>
+<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="p">}</span>
 </code></pre></div>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>module app.main
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kd">module</span><span class="w"> </span><span class="nc">app</span><span class="p">.</span><span class="n">main</span>
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>import math.internal.{cube}
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="kn">import</span><span class="w"> </span><span class="n">math</span><span class="p">.</span><span class="n">internal</span><span class="p">.{</span><span class="n">cube</span><span class="p">}</span>
 <a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>
-<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>func main() -&gt; void {
-<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>    println("{cube(3)}")            // ok — cube is pub
-<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>    // println("{square(3)}")       // compile error: square is private to math.internal
-<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>}
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="kd">func</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="w">    </span><span class="nf">println</span><span class="p">(</span><span class="s2">"</span><span class="si">{</span><span class="nf">cube</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span><span class="w">            </span><span class="c1">// ok — cube is pub</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="w">    </span><span class="c1">// println("{square(3)}")       // compile error: square is private to math.internal</span>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="p">}</span>
 </code></pre></div>
 <p>This keeps a module's surface area deliberate: callers depend only on what you
 chose to expose, and you can refactor everything else freely.</p>
 <h2 id="importing">Importing<a class="headerlink" href="#importing" title="Permanent link">&para;</a></h2>
 <p>Name what you use from a module:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>import math.vector.{Vec3, Vec4}   // several names
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>import math.vector.Vec3           // one name, without braces
-<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>import math.vector.*              // every public name
-<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>import math.vector                // the whole module: `vector.Vec3`
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kn">import</span><span class="w"> </span><span class="n">math</span><span class="p">.</span><span class="n">vector</span><span class="p">.{</span><span class="nc">Vec3</span><span class="p">,</span><span class="w"> </span><span class="nc">Vec4</span><span class="p">}</span><span class="w">   </span><span class="c1">// several names</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="kn">import</span><span class="w"> </span><span class="n">math</span><span class="p">.</span><span class="n">vector</span><span class="p">.</span><span class="nc">Vec3</span><span class="w">           </span><span class="c1">// one name, without braces</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="kn">import</span><span class="w"> </span><span class="n">math</span><span class="p">.</span><span class="n">vector</span><span class="p">.</span><span class="o">*</span><span class="w">              </span><span class="c1">// every public name</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="kn">import</span><span class="w"> </span><span class="n">math</span><span class="p">.</span><span class="n">vector</span><span class="w">                </span><span class="c1">// the whole module: `vector.Vec3`</span>
 </code></pre></div>
 <p><code>*</code> brings in only <code>pub</code> names; a private one stays private however it is
 imported.</p>
 <h3 id="qualified-names">Qualified names<a class="headerlink" href="#qualified-names" title="Permanent link">&para;</a></h3>
 <p>A module imported whole qualifies its names with its last segment, so two
 modules' items of the same name can be used side by side:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>import geo.flat
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>import geo.round
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kn">import</span><span class="w"> </span><span class="n">geo</span><span class="p">.</span><span class="n">flat</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="kn">import</span><span class="w"> </span><span class="n">geo</span><span class="p">.</span><span class="n">round</span>
 <a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>
-<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>flat.Point a = flat.make(1, 2)
-<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>round.Point b = round.Point { r: 5 }
-<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>flat.Side s = flat.Side.Right
-<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>println("{flat.ORIGIN_X}")
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="n">flat</span><span class="p">.</span><span class="nc">Point</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">flat</span><span class="p">.</span><span class="nf">make</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="n">round</span><span class="p">.</span><span class="nc">Point</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">round</span><span class="p">.</span><span class="nc">Point</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">r</span><span class="p">:</span><span class="w"> </span><span class="mi">5</span><span class="w"> </span><span class="p">}</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="n">flat</span><span class="p">.</span><span class="nc">Side</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">flat</span><span class="p">.</span><span class="nc">Side</span><span class="p">.</span><span class="nc">Right</span>
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="nf">println</span><span class="p">(</span><span class="s2">"</span><span class="si">{</span><span class="n">flat</span><span class="p">.</span><span class="nc">ORIGIN_X</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </code></pre></div>
 <p>In the importing module the qualifier names only the module: a variable or
 parameter called <code>flat</code> is an error there. Importing a module whole also
 brings in its methods on built-in types (<code>import std.string</code>).</p>
 <h3 id="renaming-with-as">Renaming with <code>as</code><a class="headerlink" href="#renaming-with-as" title="Permanent link">&para;</a></h3>
 <p><code>as</code> gives an imported item, or a module's qualifier, another name:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>import geo.round as r                     // r.Point, r.describe(...)
-<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>import geo.flat.describe as describe_flat
-<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>import geo.{Point as GeoPoint, distance}
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kn">import</span><span class="w"> </span><span class="n">geo</span><span class="p">.</span><span class="n">round</span><span class="w"> </span><span class="ow">as</span><span class="w"> </span><span class="n">r</span><span class="w">                     </span><span class="c1">// r.Point, r.describe(...)</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="kn">import</span><span class="w"> </span><span class="n">geo</span><span class="p">.</span><span class="n">flat</span><span class="p">.</span><span class="n">describe</span><span class="w"> </span><span class="ow">as</span><span class="w"> </span><span class="n">describe_flat</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="kn">import</span><span class="w"> </span><span class="n">geo</span><span class="p">.{</span><span class="nc">Point</span><span class="w"> </span><span class="ow">as</span><span class="w"> </span><span class="nc">GeoPoint</span><span class="p">,</span><span class="w"> </span><span class="n">distance</span><span class="p">}</span>
 </code></pre></div>
 <p>The item is then imported only under the new name. Two modules imported
 whole under the same qualifier are an error; rename one with <code>as</code>.</p>
 <h3 id="which-import-wins">Which import wins<a class="headerlink" href="#which-import-wins" title="Permanent link">&para;</a></h3>
 <p>A module's own items come first, then names imported explicitly, then names
 offered by <code>*</code>:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>import geo.a.*
-<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>import geo.b.*
-<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>import geo.b.helper     // `helper` is geo.b's, though geo.a.* offers one too
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="kn">import</span><span class="w"> </span><span class="n">geo</span><span class="p">.</span><span class="n">a</span><span class="p">.</span><span class="o">*</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="kn">import</span><span class="w"> </span><span class="n">geo</span><span class="p">.</span><span class="n">b</span><span class="p">.</span><span class="o">*</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="kn">import</span><span class="w"> </span><span class="n">geo</span><span class="p">.</span><span class="n">b</span><span class="p">.</span><span class="n">helper</span><span class="w">     </span><span class="c1">// `helper` is geo.b's, though geo.a.* offers one too</span>
 </code></pre></div>
 <p>When two <code>*</code> imports offer different items under one name, using that name
 is an error until you import the one you mean by name. Importing one name
@@ -3530,23 +3530,23 @@ its dependencies (see <a href="../../toolchain/tagma/">tagma</a>) and the standa
 <h3 id="relative-imports">Relative imports<a class="headerlink" href="#relative-imports" title="Permanent link">&para;</a></h3>
 <p>A path may start from the importing module: <code>self</code> is the module itself and
 <code>super</code> its parent (<code>super.super</code> the grandparent).</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>module app.net
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="kd">module</span><span class="w"> </span><span class="nc">app</span><span class="p">.</span><span class="n">net</span>
 <a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>
-<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>import self.http.{Request}     // app.net.http
-<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>import super.config.*          // app.config
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="kn">import</span><span class="w"> </span><span class="bp">self</span><span class="p">.</span><span class="n">http</span><span class="p">.{</span><span class="nc">Request</span><span class="p">}</span><span class="w">     </span><span class="c1">// app.net.http</span>
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="kn">import</span><span class="w"> </span><span class="bp">super</span><span class="p">.</span><span class="n">config</span><span class="p">.</span><span class="o">*</span><span class="w">          </span><span class="c1">// app.config</span>
 </code></pre></div>
 <h3 id="re-exports">Re-exports<a class="headerlink" href="#re-exports" title="Permanent link">&para;</a></h3>
 <p><code>pub import</code> makes imported names part of this module's own public surface,
 so a facade module can present items that live in submodules:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>module geo
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="kd">module</span><span class="w"> </span><span class="nc">geo</span>
 <a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>
-<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>pub import self.core.{Point, distance}
-<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>pub import self.units.*
-<a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>pub import self.flat.{make as flat_point}   // re-exported under another name
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="kr">pub</span><span class="w"> </span><span class="kn">import</span><span class="w"> </span><span class="bp">self</span><span class="p">.</span><span class="n">core</span><span class="p">.{</span><span class="nc">Point</span><span class="p">,</span><span class="w"> </span><span class="n">distance</span><span class="p">}</span>
+<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="kr">pub</span><span class="w"> </span><span class="kn">import</span><span class="w"> </span><span class="bp">self</span><span class="p">.</span><span class="n">units</span><span class="p">.</span><span class="o">*</span>
+<a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a><span class="kr">pub</span><span class="w"> </span><span class="kn">import</span><span class="w"> </span><span class="bp">self</span><span class="p">.</span><span class="n">flat</span><span class="p">.{</span><span class="n">make</span><span class="w"> </span><span class="ow">as</span><span class="w"> </span><span class="n">flat_point</span><span class="p">}</span><span class="w">   </span><span class="c1">// re-exported under another name</span>
 </code></pre></div>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>module app
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="kd">module</span><span class="w"> </span><span class="nc">app</span>
 <a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>
-<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>import geo.{Point, distance}    // defined in geo.core, offered by geo
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="kn">import</span><span class="w"> </span><span class="n">geo</span><span class="p">.{</span><span class="nc">Point</span><span class="p">,</span><span class="w"> </span><span class="n">distance</span><span class="p">}</span><span class="w">    </span><span class="c1">// defined in geo.core, offered by geo</span>
 </code></pre></div>
 <p>A re-export names items (or <code>*</code>); <code>pub import</code> of a whole module is an
 error.</p>
