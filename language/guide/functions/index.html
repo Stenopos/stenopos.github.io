@@ -1822,6 +1822,28 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#default-parameters-and-named-arguments" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Default parameters and named arguments
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pure-functions-const-func" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pure functions: const func
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#coming-in-10" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3287,6 +3309,28 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#default-parameters-and-named-arguments" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Default parameters and named arguments
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pure-functions-const-func" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pure functions: const func
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#coming-in-10" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3327,6 +3371,10 @@
       
         
       
+        
+      
+        
+      
     
   
   
@@ -3351,6 +3399,14 @@
       </li>
       
       <li><a href="#what-the-compiler-checks-and-what-it-works-out">What the compiler checks, and what it works out</a>
+        
+      </li>
+      
+      <li><a href="#default-parameters-and-named-arguments">Default parameters and named arguments</a>
+        
+      </li>
+      
+      <li><a href="#pure-functions-const-func">Pure functions: const func</a>
         
       </li>
       
@@ -3483,39 +3539,53 @@ them wrong. <em>Planned after 1.0, measured by the benchmark gate.</em></p>
 a function and everything it calls never allocate (for interrupt handlers,
 real-time paths and kernel code), is designed for the kernel milestones; the
 memory facts above will be inferred, not declared.</p>
+<h2 id="default-parameters-and-named-arguments">Default parameters and named arguments<a class="headerlink" href="#default-parameters-and-named-arguments" title="Permanent link">&para;</a></h2>
+<p>A parameter can have a default, which a call may leave out. A default is a
+literal of the parameter's type (a number, a string, <code>true</code>, <code>false</code> or
+<code>null</code>):</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>func connect(str host = "localhost", int32 port = 8080) -&gt; str {
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>    return "{host}:{port}"
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>}
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>connect()                          // localhost:8080
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>connect("example.com", 443)        // example.com:443
+<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>connect(port: 443, host: "example.com")
+<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a>connect(port: 9000)                // localhost:9000
+</code></pre></div>
+<p>An argument can name its parameter. Named arguments come after any
+positional ones, each parameter is given once, and every parameter without
+a default is given. Arguments run in the order they are written; when named
+ones are out of the parameters' order, one that has effects (a call, an
+assignment) must be given in order or bound to a variable first, so the
+order things happen in is always the order you read. A call that gives the
+wrong number of arguments is an error. Methods and generic functions take
+no defaults yet.</p>
+<h2 id="pure-functions-const-func">Pure functions: <code>const func</code><a class="headerlink" href="#pure-functions-const-func" title="Permanent link">&para;</a></h2>
+<p><code>const func</code> declares a function the compiler checks is pure: no I/O, no
+capability, no global state, calling only other pure functions (as
+<code>@pure</code>). Only such functions may compute a module constant, which is
+evaluated once, before <code>main</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>const func factorial(int32 n) -&gt; int64 {
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>    if (n &lt;= 1) {
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>        return 1
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>    }
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>    return n * factorial(n - 1)
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>}
+<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>const int64 F10 = factorial(10)
+</code></pre></div>
 <h2 id="coming-in-10">Coming in 1.0<a class="headerlink" href="#coming-in-10" title="Permanent link">&para;</a></h2>
 <div class="admonition note">
 <p class="admonition-title">Not implemented yet</p>
 <p>These are part of the 1.0 language and are being built.</p>
 </div>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>// Default parameters
-<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>func connect(str host = "localhost", int32 port = 8080) -&gt; bool {
-<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>    return true
-<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>}
-<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>
-<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>// Named arguments
-<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>connect(port: 443, host: "example.com")
-<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a>
-<a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a>// Multiple return values via tuples
-<a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a>func divmod(int32 a, int32 b) -&gt; (int32, int32) {
-<a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a>    return (a / b, a % b)
-<a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a>}
-<a id="__codelineno-5-13" name="__codelineno-5-13" href="#__codelineno-5-13"></a>(int32 q, int32 r) = divmod(17, 5)
-<a id="__codelineno-5-14" name="__codelineno-5-14" href="#__codelineno-5-14"></a>
-<a id="__codelineno-5-15" name="__codelineno-5-15" href="#__codelineno-5-15"></a>// Methods declared outside the type
-<a id="__codelineno-5-16" name="__codelineno-5-16" href="#__codelineno-5-16"></a>func (Point p).distance() -&gt; float64 {
-<a id="__codelineno-5-17" name="__codelineno-5-17" href="#__codelineno-5-17"></a>    return sqrt(p.x * p.x + p.y * p.y)
-<a id="__codelineno-5-18" name="__codelineno-5-18" href="#__codelineno-5-18"></a>}
-<a id="__codelineno-5-19" name="__codelineno-5-19" href="#__codelineno-5-19"></a>
-<a id="__codelineno-5-20" name="__codelineno-5-20" href="#__codelineno-5-20"></a>// Functions evaluated at compile time
-<a id="__codelineno-5-21" name="__codelineno-5-21" href="#__codelineno-5-21"></a>const func factorial(int32 n) -&gt; int32 {
-<a id="__codelineno-5-22" name="__codelineno-5-22" href="#__codelineno-5-22"></a>    if (n &lt;= 1) {
-<a id="__codelineno-5-23" name="__codelineno-5-23" href="#__codelineno-5-23"></a>        return 1
-<a id="__codelineno-5-24" name="__codelineno-5-24" href="#__codelineno-5-24"></a>    }
-<a id="__codelineno-5-25" name="__codelineno-5-25" href="#__codelineno-5-25"></a>    return n * factorial(n - 1)
-<a id="__codelineno-5-26" name="__codelineno-5-26" href="#__codelineno-5-26"></a>}
-<a id="__codelineno-5-27" name="__codelineno-5-27" href="#__codelineno-5-27"></a>const int32 F10 = factorial(10)
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>// Multiple return values via tuples
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>func divmod(int32 a, int32 b) -&gt; (int32, int32) {
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>    return (a / b, a % b)
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>}
+<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>(int32 q, int32 r) = divmod(17, 5)
 </code></pre></div>
+<p>Methods are written inside their type (ADR-0044 D7); there is no separate
+<code>func (Point p).distance()</code> form.</p>
 
 
 

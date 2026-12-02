@@ -3950,7 +3950,10 @@ function <code>@ignore_discard</code>. <em>(1.0)</em>: default and named argumen
 <a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>int32 n = cast[int32](f)
 <a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>uint64 u = cast[uint64](n)
 </code></pre></div>
-<p><em>(1.0)</em>: <code>sizeof(T)</code>, <code>const_cast</code>, <code>unsafe_cast</code>.</p>
+<p><code>sizeof(T)</code> is the bytes a <code>T</code> takes in memory on the target, as C lays
+it out (<code>int64</code>; a struct's fields with their padding, a <code>str</code>'s length and
+pointer). <em>(1.0)</em>: <code>unsafe_cast[T](v)</code>, the same bits as another type of the same
+size, inside <code>unsafe</code>.</p>
 <hr />
 <h2 id="nullable-types">Nullable types<a class="headerlink" href="#nullable-types" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>str? maybe = null
