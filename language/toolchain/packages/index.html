@@ -3523,10 +3523,10 @@ package, <code>stenopos/dotenv</code>, follows shortly; until then the index is
 empty. Publishing is open to the Stenopos organization first.</p>
 </div>
 <h2 id="using-packages">Using packages<a class="headerlink" href="#using-packages" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="gp">$ </span>tagma<span class="w"> </span>add<span class="w"> </span>stenopos/dotenv
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="gp">$ </span>tagma<span class="w"> </span>dependency<span class="w"> </span>add<span class="w"> </span>stenopos/dotenv
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="go">       Added dotenv = stenopos/dotenv 1.0.0 (granted File)</span>
 </code></pre></div>
-<p><code>tagma add</code> picks the newest version (or the one you name,
+<p><code>tagma dependency add</code> picks the newest version (or the one you name,
 <code>stenopos/dotenv@1.0.0</code>), writes one line to <code>Tagma.toml</code>, and grants the
 package the capabilities that it and its dependencies use:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">[dependencies]</span>
@@ -3535,7 +3535,7 @@ package the capabilities that it and its dependencies use:</p>
 <ul>
 <li><strong>Names are namespaced</strong> (<code>stenopos/json</code>), so nobody can squat a short
   name and you can see who owns a package. You import a package by the name
-  on the left (<code>import dotenv.{load}</code>); <code>tagma add --as env</code> picks another.</li>
+  on the left (<code>import dotenv.{load}</code>); <code>tagma dependency add --as env</code> picks another.</li>
 <li><strong><code>version = "1.2"</code> means "at least 1.2.0"</strong> in the 1.x line.</li>
 <li><strong><code>--allow File,Network</code></strong> (or <code>--allow none</code>) grants exactly that instead;
   if it is not enough for the package, <code>add</code> says which capability is
@@ -3545,14 +3545,14 @@ package the capabilities that it and its dependencies use:</p>
   <code>vendor/</code> are left exactly as they were.</li>
 <li>The rest of <code>Tagma.toml</code> (comments, order) is kept as you wrote it.</li>
 </ul>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="gp">$ </span>tagma<span class="w"> </span>update<span class="w">            </span><span class="c1"># every dependency, or: tagma update dotenv</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="gp">$ </span>tagma<span class="w"> </span>dependency<span class="w"> </span>update<span class="w">            </span><span class="c1"># every dependency, or: tagma dependency update dotenv</span>
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="go">     Updated dotenv: stenopos/dotenv 1.0.0 -&gt; 1.1.0</span>
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="gp">$ </span>tagma<span class="w"> </span>remove<span class="w"> </span>dotenv
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="gp">$ </span>tagma<span class="w"> </span>dependency<span class="w"> </span>remove<span class="w"> </span>dotenv
 <a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="go">     Removed dotenv (stenopos/dotenv)</span>
 </code></pre></div>
-<p><code>tagma update</code> moves each requirement to the newest version of its major
+<p><code>tagma dependency update</code> moves each requirement to the newest version of its major
 version. A new major version is a different package: <code>update</code> mentions it,
-and <code>tagma add stenopos/dotenv@2.0.0</code> moves to it. A new version that needs
+and <code>tagma dependency add stenopos/dotenv@2.0.0</code> moves to it. A new version that needs
 a capability you haven't granted is refused, naming it; raise the grant
 yourself if you trust it.</p>
 <h2 id="dependencies-only-get-the-powers-you-grant">Dependencies only get the powers you grant<a class="headerlink" href="#dependencies-only-get-the-powers-you-grant" title="Permanent link">&para;</a></h2>
@@ -3584,12 +3584,12 @@ it network access.</p>
 <p>tagma uses <strong>minimal version selection</strong>: for each package it takes the
 highest of the minimum versions anything asks for, and never a newer
 version that nobody asked for. Versions only move when you run
-<code>tagma update</code> or <code>tagma add</code>. <code>Tagma.lock</code> records exactly what was chosen.</p>
+<code>tagma dependency update</code> or <code>tagma dependency add</code>. <code>Tagma.lock</code> records exactly what was chosen.</p>
 <p>Precisely: a requirement <code>"1.2"</code> selects the lowest published 1.x version
 that is at least 1.2.0, and that version's own requirements are followed in
 turn. For each package and major version, the build uses the highest version
 reached. Retracted versions are skipped, unless <code>Tagma.lock</code> already names one.
-<code>tagma fetch</code> (and <code>add</code>, <code>update</code>, or any build whose lock no longer
+<code>tagma dependency fetch</code> (and <code>add</code>, <code>update</code>, or any build whose lock no longer
 matches <code>Tagma.toml</code>) writes the result to <code>Tagma.lock</code>:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">version</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
 <a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
@@ -3625,7 +3625,7 @@ changing the lock, for CI.</p>
 <p><code>tagma build</code> (and <code>run</code>, <code>check</code>, <code>test</code>) fetches what a project needs. If
 <code>Tagma.lock</code> still satisfies <code>Tagma.toml</code>, it is used as it is and the index
 isn't needed at all; otherwise tagma updates its copy of the index, selects
-versions and rewrites the lock first (<code>tagma fetch</code> does just that).</p>
+versions and rewrites the lock first (<code>tagma dependency fetch</code> does just that).</p>
 <ul>
 <li><strong>The index</strong> is a clone of the registry in <code>~/.cache/stenopos/registry</code>.
   It is used only after every signature checks out against the root key
@@ -3643,10 +3643,10 @@ versions and rewrites the lock first (<code>tagma fetch</code> does just that).<
   another registry, such as a private one.</li>
 </ul>
 <h2 id="vendoring">Vendoring<a class="headerlink" href="#vendoring" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="gp">$ </span>tagma<span class="w"> </span>vendor
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="gp">$ </span>tagma<span class="w"> </span>dependency<span class="w"> </span>vendor
 <a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="go">    Vendored 3 package(s) into vendor/ (commit it; builds use it and check every hash)</span>
 </code></pre></div>
-<p><code>tagma vendor</code> copies every locked package into
+<p><code>tagma dependency vendor</code> copies every locked package into
 <code>vendor/&lt;namespace&gt;/&lt;name&gt;/&lt;version&gt;</code>. A project with a <code>vendor/</code> directory
 builds from it alone, with no network and no cache, and still checks each
 package against the content hash in <code>Tagma.lock</code>, so an edited vendored file
@@ -3692,8 +3692,8 @@ it keeps building.</p>
 <p>The registry's root key revokes it from a date. Every version that key
 signed on or after that date is <strong>revoked</strong>: unlike a retracted version, it
 is refused even where <code>Tagma.lock</code> names it. Once your copy of the index
-updates (<code>tagma fetch</code>, <code>add</code>, <code>update</code>), a build with a revoked version
-locked stops and names it; <code>tagma fetch</code> moves you to a version that isn't
+updates (<code>tagma dependency fetch</code>, <code>add</code>, <code>update</code>), a build with a revoked version
+locked stops and names it; <code>tagma dependency fetch</code> moves you to a version that isn't
 revoked. Because the registry only accepts entries dated the day they are
 published, a stolen key can't slip in a version dated before its
 revocation.</p>
@@ -3716,23 +3716,23 @@ smallest set the package compiles within: what its registry entry records.</p>
 </thead>
 <tbody>
 <tr>
-<td><code>tagma add &lt;ns/name&gt;[@&lt;version&gt;] [--as &lt;name&gt;] [--allow &lt;A,B&gt;\|none]</code></td>
+<td><code>tagma dependency add &lt;ns/name&gt;[@&lt;version&gt;] [--as &lt;name&gt;] [--allow &lt;A,B&gt;\|none]</code></td>
 <td>Depend on a package, granting what it uses</td>
 </tr>
 <tr>
-<td><code>tagma remove &lt;name&gt;...</code></td>
+<td><code>tagma dependency remove &lt;name&gt;...</code></td>
 <td>Stop depending on a package (by import name or package)</td>
 </tr>
 <tr>
-<td><code>tagma update [&lt;name&gt;...]</code></td>
+<td><code>tagma dependency update [&lt;name&gt;...]</code></td>
 <td>Move to the newest version of each major version</td>
 </tr>
 <tr>
-<td><code>tagma fetch</code></td>
+<td><code>tagma dependency fetch</code></td>
 <td>Update the index, select versions and fetch every package</td>
 </tr>
 <tr>
-<td><code>tagma vendor</code></td>
+<td><code>tagma dependency vendor</code></td>
 <td>Copy the packages into <code>vendor/</code> for builds with no network</td>
 </tr>
 <tr>

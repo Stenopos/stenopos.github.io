@@ -3626,23 +3626,23 @@
 <td>Remove <code>target/</code></td>
 </tr>
 <tr>
-<td><code>tagma add &lt;ns/name&gt;[@&lt;version&gt;]</code></td>
+<td><code>tagma dependency add &lt;ns/name&gt;[@&lt;version&gt;]</code></td>
 <td>Depend on a registry package (<a href="../packages/">Packages and the registry</a>)</td>
 </tr>
 <tr>
-<td><code>tagma remove &lt;name&gt;</code></td>
+<td><code>tagma dependency remove &lt;name&gt;</code></td>
 <td>Stop depending on one</td>
 </tr>
 <tr>
-<td><code>tagma update [&lt;name&gt;]</code></td>
+<td><code>tagma dependency update [&lt;name&gt;]</code></td>
 <td>Move dependencies to their newest versions</td>
 </tr>
 <tr>
-<td><code>tagma fetch [--locked] [--offline]</code></td>
+<td><code>tagma dependency fetch [--locked] [--offline]</code></td>
 <td>Update the registry index, select versions (<code>Tagma.lock</code>), and fetch and check every package</td>
 </tr>
 <tr>
-<td><code>tagma vendor</code></td>
+<td><code>tagma dependency vendor</code></td>
 <td>Copy the packages into <code>vendor/</code> for builds with no network</td>
 </tr>
 <tr>
@@ -3667,6 +3667,10 @@
 </tr>
 </tbody>
 </table>
+<p>From rc.8 the package commands are a group, <code>tagma dependency …</code> (in rc.7
+and earlier: <code>tagma add</code>, <code>remove</code>, <code>update</code>, <code>fetch</code>, <code>vendor</code>). There is no
+bare <code>tagma update</code>: updating packages and updating tagma itself
+(<code>tagma toolchain update</code>, coming with ADR-0066) are different commands.</p>
 <p><code>--feature NAME</code> turns on <code>@cfg(feature == "NAME")</code> code.</p>
 <h2 id="tab-completion">Tab completion<a class="headerlink" href="#tab-completion" title="Permanent link">&para;</a></h2>
 <div class="admonition info">
@@ -3675,9 +3679,9 @@
 </div>
 <p><kbd>Tab</kbd> completes <code>tagma</code> and <code>stenopos</code>: commands and flags,
 <code>--target</code> and <code>--allow</code> values, <code>.sten</code> files where a source file goes,
-the error codes after <code>stenopos explain</code>, package names after <code>tagma add</code>
+the error codes after <code>stenopos explain</code>, package names after <code>tagma dependency add</code>
 (from the registry index tagma keeps; completion never uses the network),
-and your dependencies after <code>tagma remove</code> and <code>tagma update</code>.</p>
+and your dependencies after <code>tagma dependency remove</code> and <code>tagma dependency update</code>.</p>
 <p>The installer sets it up for bash, zsh and fish, under the install prefix's
 <code>share/</code> directory, where each shell looks. To load it by hand (the same
 for <code>stenopos</code>):</p>
@@ -3906,7 +3910,7 @@ directory becomes an import root:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>util/src/lib.sten        module util ... pub func greet(str who) -&gt; str
 <a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>hello/src/main.sten      import util.{greet}
 </code></pre></div>
-<p>Registry packages are added with <code>tagma add</code>; see
+<p>Registry packages are added with <code>tagma dependency add</code>; see
 <a href="../packages/">Packages and the registry</a>.</p>
 <h2 id="tests">Tests<a class="headerlink" href="#tests" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="c1">// tests/math.sten</span>
