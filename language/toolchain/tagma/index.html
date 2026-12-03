@@ -3587,15 +3587,15 @@
 <tbody>
 <tr>
 <td><code>tagma new &lt;name&gt;</code></td>
-<td>Create <code>&lt;name&gt;/</code> with <code>Tagma.toml</code>, <code>src/main.sten</code>, a module <code>src/&lt;name&gt;.sten</code> with a unit test beside its code, a test of it in <code>tests/</code>, and <code>.gitignore</code>; <code>tagma run</code> and <code>tagma test</code> work at once</td>
+<td>Create <code>&lt;name&gt;/</code> with <code>Tagma.toml</code>, <code>src/main.sten</code>, a module <code>src/&lt;name&gt;.sten</code> with a unit test beside its code, a test of it in <code>tests/</code>; <code>tagma run</code> and <code>tagma test</code> work at once. From rc.8, <code>--git</code> also makes it a git repository (unless it's already inside one) with a <code>.gitignore</code> for <code>target/</code>; without it, no git files (rc.7 always wrote the <code>.gitignore</code>)</td>
 </tr>
 <tr>
 <td><code>tagma build [--release] [--target &lt;arch&gt;]</code></td>
-<td>Compile to <code>target/draft/&lt;name&gt;</code> (or <code>target/release/&lt;name&gt;</code>)</td>
+<td>Compile to <code>target/draft/&lt;name&gt;</code> (or <code>target/release/&lt;name&gt;</code>). From rc.8, skipped (<code>Fresh</code>) when nothing it reads has changed: sources, <code>Tagma.toml</code>, <code>Tagma.lock</code>, the compiler, the options; <code>--force</code> builds anyway</td>
 </tr>
 <tr>
 <td><code>tagma run [--release]</code></td>
-<td>Build, then run</td>
+<td>Build (or skip, as above), then run</td>
 </tr>
 <tr>
 <td><code>tagma check [--allow &lt;A,B&gt;\|none]</code></td>

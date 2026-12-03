@@ -3335,12 +3335,12 @@ release (pinned by <code>std.lock</code>). Import what you use by name:</p>
 </tr>
 <tr>
 <td><code>std.sort</code></td>
-<td>Sorting and searching</td>
+<td><code>sort</code> and <code>sort_by</code> (a closure decides the order) for any element type, both stable; <code>is_sorted</code>, <code>binary_search</code> (generic from rc.8)</td>
 <td>✓</td>
 </tr>
 <tr>
 <td><code>std.algo</code></td>
-<td>Small algorithms over <code>List[int32]</code></td>
+<td><code>unique</code> for any element type (from rc.8; rc.7 had <code>List[int32]</code> helpers)</td>
 <td>✓</td>
 </tr>
 <tr>
@@ -3425,7 +3425,7 @@ release (pinned by <code>std.lock</code>). Import what you use by name:</p>
 </tr>
 <tr>
 <td><code>std.testing</code>, <code>std.assert</code></td>
-<td>A small test framework; runtime assertions</td>
+<td>A small test framework; runtime assertions. <code>expect_eq</code> and <code>assert_eq</code> take any type that has <code>==</code> (from rc.8; rc.7 had <code>_int</code> and <code>_str</code> versions)</td>
 <td>✓</td>
 </tr>
 <tr>
