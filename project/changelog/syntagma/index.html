@@ -3104,6 +3104,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#rc8-values-move-and-nothing-is-copied-without-saying-so" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        rc.8: values move, and nothing is copied without saying so
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#rc7-programs-that-run-as-services" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3196,17 +3207,6 @@
     <span class="md-ellipsis">
       
         Stenopos v1.0.0-beta.11: The Compiler Catches More of Your Mistakes
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#stenopos-v100-beta10-build-once-run-anywhere" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Stenopos v1.0.0-beta.10: Build Once, Run Anywhere
       
     </span>
   </a>
@@ -3264,6 +3264,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#rc8-values-move-and-nothing-is-copied-without-saying-so" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        rc.8: values move, and nothing is copied without saying so
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#rc7-programs-that-run-as-services" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3362,17 +3373,6 @@
   
 </li>
       
-        <li class="md-nav__item">
-  <a href="#stenopos-v100-beta10-build-once-run-anywhere" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Stenopos v1.0.0-beta.10: Build Once, Run Anywhere
-      
-    </span>
-  </a>
-  
-</li>
-      
     </ul>
   
 </nav>
@@ -3390,6 +3390,57 @@
 files for each release, and how to verify them, are on
 <a href="../../../language/downloads/">Downloads</a>.</p>
       </header>
+      
+        <article class="md-post md-post--excerpt">
+  <header class="md-post__header">
+    
+      <nav class="md-post__authors md-typeset">
+        
+          <span class="md-author">
+            <img src="https://github.com/Stenopos.png" alt="Stenopos Team">
+          </span>
+        
+      </nav>
+    
+    <div class="md-post__meta md-meta">
+      <ul class="md-meta__list">
+        <li class="md-meta__item">
+          <time datetime="2026-12-03 18:00:00+00:00">December 3, 2026</time></li>
+        
+        
+          
+          <li class="md-meta__item">
+            
+              9 min read
+            
+          </li>
+        
+        
+      </ul>
+      
+    </div>
+  </header>
+  <div class="md-post__content md-typeset">
+    <h2 id="rc8-values-move-and-nothing-is-copied-without-saying-so"><a class="toclink" href="rc8-values-move-and-nothing-is-copied-without-saying-so/">rc.8: values move, and nothing is copied without saying so</a></h2>
+<p><code>v1.0.0-rc.8</code> is the release where Stenopos checks who owns what. A
+string, a list, a map or a struct holding one moves when it is handed on,
+using it afterwards is a compile error, and a copy is something you write.
+Tasks can be joined and cancelled, and <code>exit</code> unwinds them. The release
+also reaches the hardware: device registers, interrupts and firmware for
+boards with no operating system, and a complete FFI to C.</p>
+<p>It changes how code is written. Read
+<a href="rc8-values-move-and-nothing-is-copied-without-saying-so/#upgrading-from-rc7">Upgrading from rc.7</a> before you install it.</p>
+
+    
+      <nav class="md-post__action">
+        <a href="rc8-values-move-and-nothing-is-copied-without-saying-so/">
+          Continue reading
+        </a>
+      </nav>
+    
+    
+  </div>
+</article>
       
         <article class="md-post md-post--excerpt">
   <header class="md-post__header">
@@ -3809,53 +3860,6 @@ them the same way.</p>
     
       <nav class="md-post__action">
         <a href="stenopos-v100-beta11-the-compiler-catches-more-of-your-mistakes/">
-          Continue reading
-        </a>
-      </nav>
-    
-    
-  </div>
-</article>
-      
-        <article class="md-post md-post--excerpt">
-  <header class="md-post__header">
-    
-      <nav class="md-post__authors md-typeset">
-        
-          <span class="md-author">
-            <img src="https://github.com/Stenopos.png" alt="Stenopos Team">
-          </span>
-        
-      </nav>
-    
-    <div class="md-post__meta md-meta">
-      <ul class="md-meta__list">
-        <li class="md-meta__item">
-          <time datetime="2026-08-24 12:00:00+00:00">August 24, 2026</time></li>
-        
-        
-          
-          <li class="md-meta__item">
-            
-              3 min read
-            
-          </li>
-        
-        
-      </ul>
-      
-    </div>
-  </header>
-  <div class="md-post__content md-typeset">
-    <h2 id="stenopos-v100-beta10-build-once-run-anywhere"><a class="toclink" href="stenopos-v100-beta10-build-once-run-anywhere/">Stenopos v1.0.0-beta.10: Build Once, Run Anywhere</a></h2>
-<p>Most of the time you build a program on the same kind of machine you run it on —
-write it on your laptop, run it on your laptop. But sometimes the machine you are
-building <em>for</em> is not the one in front of you: a Raspberry Pi, a router, an old
-server, a phone. beta.10 makes that a single command.</p>
-
-    
-      <nav class="md-post__action">
-        <a href="stenopos-v100-beta10-build-once-run-anywhere/">
           Continue reading
         </a>
       </nav>

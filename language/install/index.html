@@ -1360,6 +1360,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#trying-whats-on-main" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Trying what's on main
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#how-the-compiler-is-built" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3276,6 +3287,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#trying-whats-on-main" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Trying what's on main
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#how-the-compiler-is-built" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3327,6 +3349,8 @@
       
         
       
+        
+      
     
   
   
@@ -3347,6 +3371,10 @@
       </li>
       
       <li><a href="#check-the-install">Check the install</a>
+        
+      </li>
+      
+      <li><a href="#trying-whats-on-main">Trying what's on main</a>
         
       </li>
       
@@ -3410,7 +3438,7 @@ needs configuring.</p>
 </thead>
 <tbody>
 <tr>
-<td><code>STENOPOS_VERSION=v1.0.0-rc.7</code></td>
+<td><code>STENOPOS_VERSION=v1.0.0-rc.8</code></td>
 <td>Install a specific release</td>
 </tr>
 <tr>
@@ -3441,14 +3469,27 @@ s390x</strong>, including 32-bit (<code>armv7</code>) and big-endian (<code>s390
 <code>syntagma-&lt;version&gt;-linux-&lt;arch&gt;.tar.gz</code>, containing <code>bin/tagma</code>,
 <code>bin/stenopos</code> and <code>lib/stenopos/</code>. Unpack it anywhere and put its <code>bin/</code> on
 your <code>PATH</code>:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>tar<span class="w"> </span>-xzf<span class="w"> </span>syntagma-1.0.0-rc.7-linux-x86_64.tar.gz
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="nb">export</span><span class="w"> </span><span class="nv">PATH</span><span class="o">=</span><span class="s2">"</span><span class="nv">$PWD</span><span class="s2">/syntagma-1.0.0-rc.7-linux-x86_64/bin:</span><span class="nv">$PATH</span><span class="s2">"</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>tar<span class="w"> </span>-xzf<span class="w"> </span>syntagma-1.0.0-rc.8-linux-x86_64.tar.gz
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="nb">export</span><span class="w"> </span><span class="nv">PATH</span><span class="o">=</span><span class="s2">"</span><span class="nv">$PWD</span><span class="s2">/syntagma-1.0.0-rc.8-linux-x86_64/bin:</span><span class="nv">$PATH</span><span class="s2">"</span>
 </code></pre></div>
 <p>See <a href="../downloads/">Downloads</a> for the files and how to verify them.</p>
 <h2 id="check-the-install">Check the install<a class="headerlink" href="#check-the-install" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>tagma<span class="w"> </span>version
 <a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>stenopos<span class="w"> </span>version
 </code></pre></div>
+<h2 id="trying-whats-on-main">Trying what's on main<a class="headerlink" href="#trying-whats-on-main" title="Permanent link">&para;</a></h2>
+<p>To try work that isn't released yet, build Syntagma's <code>main</code> from source
+beside the release you have. From a checkout of
+<a href="https://github.com/Stenopos/Syntagma">Syntagma</a> (with
+<a href="https://github.com/Stenopos/std">std</a> next to it):</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>scripts/install-main.sh<span class="w">                 </span><span class="c1"># into ~/.local/stenopos-main</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="nb">export</span><span class="w"> </span><span class="nv">PATH</span><span class="o">=</span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/.local/stenopos-main/bin:</span><span class="nv">$PATH</span><span class="s2">"</span>
+</code></pre></div>
+<p>It builds with your installed release's compiler as the seed, and the new
+toolchain must build, run and test a new project before it replaces an
+older build, so a failed build leaves the last one working. Run it again
+to update; it does nothing when <code>main</code> hasn't moved. Take the directory
+off <code>PATH</code> to go back to the release.</p>
 <h2 id="how-the-compiler-is-built">How the compiler is built<a class="headerlink" href="#how-the-compiler-is-built" title="Permanent link">&para;</a></h2>
 <p>The compiler is written in Stenopos and builds itself. Each release also
 publishes the <em>seed</em> compiler that its bootstrap starts from

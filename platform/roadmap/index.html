@@ -3266,8 +3266,12 @@ seed, checked by an IR fixpoint on every build.</p>
 <td>Programs that run as services: tasks that wait without holding a thread, <code>std.http</code> and <code>std.tls</code> (OpenSSL linked), signals and a clean exit on SIGTERM, line-flushed output; fixes from the 2026-11-14 review</td>
 </tr>
 <tr>
-<td>rc.8 (next)</td>
-<td>A toolchain without a shell; the language changes before 1.0 (ADR-0044) and move checking (ADR-0045); a complete FFI; crypto in std, static builds, dependencies by URL and air-gapped use; size measured and cut</td>
+<td>rc.8</td>
+<td>Values move and copies are written (<code>.clone()</code>, <code>.take()</code>); tasks you can join and cancel, and <code>exit</code> that unwinds them; every value checked against its type; a toolchain without a shell; device registers, interrupts and firmware projects; a complete FFI; crypto in std; <code>tagma dependency</code></td>
+</tr>
+<tr>
+<td>rc.9 (next)</td>
+<td>Peak heap cut towards C's; the rest of the language changes before 1.0 (ADR-0044: visible mutation, one failure model, <code>bytes</code>, no inheritance, more map keys, exact floats); <code>stenopos/sqlite</code>, <code>yaml</code>, <code>mqtt</code> and <code>age</code>; static builds; dependencies by URL and air-gapped use; <code>tagma toolchain</code></td>
 </tr>
 <tr>
 <td>1.0</td>

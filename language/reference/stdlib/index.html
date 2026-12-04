@@ -3414,6 +3414,56 @@ release (pinned by <code>std.lock</code>). Import what you use by name:</p>
 <td>✓</td>
 </tr>
 <tr>
+<td><code>std.crypto.sha1</code></td>
+<td>SHA-1 (FIPS 180-4), for HOTP and other formats that require it; not for new signatures (from rc.8)</td>
+<td>✓</td>
+</tr>
+<tr>
+<td><code>std.crypto.hmac</code></td>
+<td>HMAC over SHA-1, SHA-256 and SHA-512 (RFC 2104), with constant-time verification (from rc.8)</td>
+<td>✓</td>
+</tr>
+<tr>
+<td><code>std.crypto.hkdf</code></td>
+<td>HKDF-SHA256 key derivation: extract, expand, or both (RFC 5869) (from rc.8)</td>
+<td>✓</td>
+</tr>
+<tr>
+<td><code>std.crypto.pbkdf2</code></td>
+<td>PBKDF2-HMAC-SHA256 password hashing (RFC 8018) (from rc.8)</td>
+<td>✓</td>
+</tr>
+<tr>
+<td><code>std.crypto.scrypt</code></td>
+<td>scrypt, the memory-hard password hash (RFC 7914) (from rc.8)</td>
+<td>✓</td>
+</tr>
+<tr>
+<td><code>std.crypto.otp</code></td>
+<td>One-time codes, as authenticator apps show them: HOTP (RFC 4226) and TOTP (RFC 6238), with a verification window (from rc.8)</td>
+<td>✓</td>
+</tr>
+<tr>
+<td><code>std.crypto.x25519</code></td>
+<td>X25519 key agreement (RFC 7748): a public key from a private one, and a shared secret (from rc.8)</td>
+<td>✓</td>
+</tr>
+<tr>
+<td><code>std.crypto.chacha20poly1305</code></td>
+<td>ChaCha20-Poly1305 authenticated encryption (RFC 8439): <code>seal</code> and <code>open</code>, which throws on a forged or damaged message (from rc.8)</td>
+<td>✓</td>
+</tr>
+<tr>
+<td><code>std.crypto.random</code></td>
+<td>Cryptographically secure random numbers from the operating system (getrandom/getentropy): <code>random_bytes(n)</code>, <code>random_below(bound)</code>. For keys and nonces; <code>std.random</code> is for simulations (from rc.8)</td>
+<td>✓</td>
+</tr>
+<tr>
+<td><code>std.crypto.ct</code></td>
+<td>Constant-time comparison of byte buffers and strings, so a check doesn't reveal where they differ (from rc.8)</td>
+<td>✓</td>
+</tr>
+<tr>
 <td><code>std.random</code></td>
 <td>A seeded, deterministic pseudo-random generator</td>
 <td>✓</td>

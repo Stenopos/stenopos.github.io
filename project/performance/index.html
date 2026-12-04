@@ -3215,7 +3215,10 @@ Below 1× means Stenopos uses less than C.</p>
 <ul>
 <li><strong>Binary size:</strong> the size of the stripped executable.</li>
 <li><strong>Run:</strong> the instructions the program executes.</li>
-<li><strong>Peak memory:</strong> the program's maximum resident memory.</li>
+<li><strong>Peak heap:</strong> the most memory the program holds from <code>malloc</code> at once,
+  counted to the byte (from rc.8).</li>
+<li><strong>Peak memory:</strong> the program's maximum resident memory, the loader and
+  the C library included.</li>
 <li><strong>Build:</strong> the instructions to build it, from source to executable,
   including LLVM, the C compiler and the linker.</li>
 </ul>
@@ -3226,16 +3229,27 @@ Below 1× means Stenopos uses less than C.</p>
 <th>Date</th>
 <th>Binary size</th>
 <th>Run</th>
+<th>Peak heap</th>
 <th>Peak memory</th>
 <th>Build</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td><a href="https://github.com/Stenopos/Syntagma/releases/tag/v1.0.0-rc.8">v1.0.0-rc.8</a></td>
+<td>2026-12-04</td>
+<td>1.03×</td>
+<td>0.94×</td>
+<td>2.07×</td>
+<td>1.15×</td>
+<td>0.56×</td>
+</tr>
+<tr>
 <td><a href="https://github.com/Stenopos/Syntagma/releases/tag/v1.0.0-rc.7">v1.0.0-rc.7</a></td>
 <td>2026-11-17</td>
 <td>1.03×</td>
 <td>0.99×</td>
+<td>—</td>
 <td>1.12×</td>
 <td>0.56×</td>
 </tr>
@@ -3244,6 +3258,7 @@ Below 1× means Stenopos uses less than C.</p>
 <td>2026-11-10</td>
 <td>0.99×</td>
 <td>0.99×</td>
+<td>—</td>
 <td>1.10×</td>
 <td>0.55×</td>
 </tr>
@@ -3253,8 +3268,10 @@ Below 1× means Stenopos uses less than C.</p>
 program, and what moved since the release before.</p>
 <h2 id="how-its-measured">How it's measured<a class="headerlink" href="#how-its-measured" title="Permanent link">&para;</a></h2>
 <ul>
-<li><strong>Exact counts.</strong> Instructions are counted with valgrind, so a count is
-  the same on every run. A shared CI machine's load can't move it.</li>
+<li><strong>Exact counts.</strong> Instructions and peak heap are counted with valgrind,
+  so each is the same on every run. A shared CI machine's load can't move
+  it. Peak memory isn't exact: the same program's varies by a few hundred
+  KB from run to run, so it is reported but not gated.</li>
 <li><strong>The same setup every time.</strong> Both languages are measured on the same
   machine image, with the same LLVM and C compiler. The C library's
   CPU-specific routines are switched off, and the environment is fixed, so
@@ -3262,14 +3279,15 @@ program, and what moved since the release before.</p>
 <li><strong>C at its usual settings.</strong> C builds with <code>cc -O2 -s</code>, and Stenopos with
   <code>stenopos build --release</code>.</li>
 <li><strong>A gate on every commit.</strong> CI compares every commit, not only releases,
-  with recorded numbers. A change that moves one fails the build until
+  with recorded numbers: size, run, build and peak heap. A change that moves one fails the build until
   someone records it: a slowdown is a bug, and a speed-up is recorded on
   purpose.</li>
 <li><strong>Budgets.</strong> Our targets relative to C are written down: binary size,
-  run and peak memory within 1.5× of C, build within 2×. The release notes
-  list every program over its budget. A budget becomes a hard gate once
-  it's met: since rc.6, size, build and run are gates; peak memory, which
-  varies more from run to run, is still only reported.</li>
+  run, peak heap and peak memory within 1.5× of C, build within 2×. The
+  release notes list every program over its budget. A budget becomes a
+  hard gate once it's met: since rc.6, size, build and run are gates. Peak
+  heap isn't met yet (rc.8: up to 9.8× C, on <code>map</code>), and cutting it is the
+  first work for rc.9.</li>
 </ul>
 <p>The programs, the scripts and the recorded numbers are in the
 <a href="https://github.com/Stenopos/Syntagma/tree/main/tests/bench">Syntagma repository</a>.</p>
