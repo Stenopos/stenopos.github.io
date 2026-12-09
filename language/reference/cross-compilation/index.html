@@ -1603,6 +1603,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#bare-metal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bare metal
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#running-the-result" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1649,6 +1660,8 @@
   
     
     
+      
+        
       
         
       
@@ -1789,6 +1802,34 @@
     
   
     Variables & Types
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/collections/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Collections
   
 
     
@@ -3254,6 +3295,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#bare-metal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bare metal
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#running-the-result" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3303,6 +3355,8 @@
       
         
       
+        
+      
     
   
   
@@ -3319,6 +3373,10 @@
       </li>
       
       <li><a href="#what-you-need">What you need</a>
+        
+      </li>
+      
+      <li><a href="#bare-metal">Bare metal</a>
         
       </li>
       
@@ -3344,7 +3402,7 @@
 <h1 id="cross-compilation">Cross-compilation<a class="headerlink" href="#cross-compilation" title="Permanent link">&para;</a></h1>
 <p>Stenopos can build a binary for a different CPU than the one you are compiling on,
 in one command:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>stenopos<span class="w"> </span>build<span class="w"> </span>--target<span class="w"> </span>aarch64<span class="w"> </span>-o<span class="w"> </span>app-arm64<span class="w"> </span>main.sten
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>stenopos<span class="w"> </span>build<span class="w"> </span>main.sten<span class="w"> </span>app-arm64<span class="w"> </span>--target<span class="w"> </span>aarch64
 </code></pre></div>
 <p>That produces an ARM64 Linux executable from, say, an x86-64 laptop. No separate
 steps, no hand-run <code>llc</code>.</p>
@@ -3477,11 +3535,21 @@ not silently break.</p>
 </tr>
 </tbody>
 </table>
-<p>If the toolchain is missing, the compiler says exactly which package to install.</p>
+<p>If the toolchain is missing, the compiler names the missing cross compiler
+(for example <code>aarch64-linux-gnu-gcc</code>); the table above gives its package.</p>
+<h2 id="bare-metal">Bare metal<a class="headerlink" href="#bare-metal" title="Permanent link">&para;</a></h2>
+<p>Three more targets build for a board with no operating system:
+<code>x86_64-none</code>, <code>aarch64-none</code> and <code>riscv64-none</code>. There is no C library:
+the program runs on the board runtime, written in Stenopos, and <code>float64</code>
+is done in software unless the target ends in <code>-hardfloat</code>
+(<code>aarch64-none-hardfloat</code>), which uses the FPU. A freestanding build needs
+its memory layout, <code>--link-script &lt;file&gt;</code>, and the board's console, halt
+and heap. A firmware project gets all of these from <code>Tagma.toml</code>, so <code>tagma
+build</code> is the way to build one: see <a href="../../toolchain/tagma/#firmware">Firmware</a>.</p>
 <h2 id="running-the-result">Running the result<a class="headerlink" href="#running-the-result" title="Permanent link">&para;</a></h2>
 <p>A cross-built binary runs on the real target device. To try it on your build
 machine, use an emulator:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>stenopos<span class="w"> </span>build<span class="w"> </span>--target<span class="w"> </span>aarch64<span class="w"> </span>-o<span class="w"> </span>app-arm64<span class="w"> </span>main.sten
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>stenopos<span class="w"> </span>build<span class="w"> </span>main.sten<span class="w"> </span>app-arm64<span class="w"> </span>--target<span class="w"> </span>aarch64
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>qemu-aarch64-static<span class="w"> </span>-L<span class="w"> </span>/usr/aarch64-linux-gnu<span class="w"> </span>./app-arm64
 </code></pre></div>
 <h2 id="notes">Notes<a class="headerlink" href="#notes" title="Permanent link">&para;</a></h2>

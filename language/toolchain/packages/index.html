@@ -1742,6 +1742,8 @@
       
         
       
+        
+      
     
     
     
@@ -1861,6 +1863,34 @@
     
   
     Variables & Types
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/collections/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Collections
   
 
     
@@ -3517,20 +3547,21 @@
 <p class="sten-status-line"><span class="sten-status sten-status--in-progress">In progress</span></p>
 
 <div class="admonition info">
-<p class="admonition-title">New in rc.6</p>
-<p>Everything on this page ships in v1.0.0-rc.6. The registry's first
-package, <code>stenopos/dotenv</code>, follows shortly; until then the index is
-empty. Publishing is open to the Stenopos organization first.</p>
+<p class="admonition-title">Since rc.6</p>
+<p>The registry and its packages are in Syntagma since v1.0.0-rc.6; the
+<code>tagma dependency ...</code> commands on this page are rc.8's (rc.7 had
+<code>tagma add</code>). The first package in the index is <code>stenopos/dotenv</code>.
+Publishing is open to the Stenopos organization first.</p>
 </div>
 <h2 id="using-packages">Using packages<a class="headerlink" href="#using-packages" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="gp">$ </span>tagma<span class="w"> </span>dependency<span class="w"> </span>add<span class="w"> </span>stenopos/dotenv
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="go">       Added dotenv = stenopos/dotenv 1.0.0 (granted File)</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="go">       Added dotenv = stenopos/dotenv 1.0.1 (granted File)</span>
 </code></pre></div>
 <p><code>tagma dependency add</code> picks the newest version (or the one you name,
 <code>stenopos/dotenv@1.0.0</code>), writes one line to <code>Tagma.toml</code>, and grants the
 package the capabilities that it and its dependencies use:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">[dependencies]</span>
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="n">dotenv</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">package</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"stenopos/dotenv"</span><span class="p">,</span><span class="w"> </span><span class="n">version</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"1.0.0"</span><span class="p">,</span><span class="w"> </span><span class="n">allow</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"File"</span><span class="p">]</span><span class="w"> </span><span class="p">}</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="n">dotenv</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">package</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"stenopos/dotenv"</span><span class="p">,</span><span class="w"> </span><span class="n">version</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"1.0.1"</span><span class="p">,</span><span class="w"> </span><span class="n">allow</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"File"</span><span class="p">]</span><span class="w"> </span><span class="p">}</span>
 </code></pre></div>
 <ul>
 <li><strong>Names are namespaced</strong> (<code>stenopos/json</code>), so nobody can squat a short
@@ -3546,7 +3577,7 @@ package the capabilities that it and its dependencies use:</p>
 <li>The rest of <code>Tagma.toml</code> (comments, order) is kept as you wrote it.</li>
 </ul>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="gp">$ </span>tagma<span class="w"> </span>dependency<span class="w"> </span>update<span class="w">            </span><span class="c1"># every dependency, or: tagma dependency update dotenv</span>
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="go">     Updated dotenv: stenopos/dotenv 1.0.0 -&gt; 1.1.0</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="go">     Updated dotenv: stenopos/dotenv 1.0.0 -&gt; 1.0.1</span>
 <a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="gp">$ </span>tagma<span class="w"> </span>dependency<span class="w"> </span>remove<span class="w"> </span>dotenv
 <a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="go">     Removed dotenv (stenopos/dotenv)</span>
 </code></pre></div>
@@ -3632,12 +3663,16 @@ versions and rewrites the lock first (<code>tagma dependency fetch</code> does j
   built into tagma, and only with a snapshot that hasn't expired and isn't
   older than one already seen. Anything else is refused, and the previous
   copy is kept.</li>
-<li><strong>A package</strong> is fetched by its commit (from GitHub, then its mirror) into
+<li><strong>A package</strong> is fetched by its commit (from GitHub, then from
+  <code>$STENOPOS_MIRROR</code> if it is set) into
   <code>~/.cache/stenopos/src/&lt;namespace&gt;/&lt;name&gt;/&lt;version&gt;</code>, and used only if its
   files hash to the content hash in <code>Tagma.lock</code>. That is checked again on
   every build, so a file changed in the cache is noticed and fetched afresh.</li>
 <li><code>--offline</code> uses only the cache; <code>--locked</code> fails rather than change
   <code>Tagma.lock</code> (for CI).</li>
+<li><code>STENOPOS_MIRROR</code> is a URL that stands in for <code>https://github.com/</code>, a
+  mirror tried when GitHub fails (the commit and the hash are checked the
+  same way); unset, there is no mirror.</li>
 <li><code>STENOPOS_CACHE</code> moves the cache. <code>STENOPOS_REGISTRY_URL</code> and
   <code>STENOPOS_REGISTRY_ROOT</code> (a file with the root public key) point tagma at
   another registry, such as a private one.</li>

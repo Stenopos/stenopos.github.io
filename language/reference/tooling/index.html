@@ -1720,6 +1720,8 @@
       
         
       
+        
+      
     
     
     
@@ -1839,6 +1841,34 @@
     
   
     Variables & Types
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/collections/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Collections
   
 
     
@@ -3511,7 +3541,8 @@ radius."</em></p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>stenopos<span class="w"> </span><span class="nb">test</span><span class="w"> </span>math_test.sten
 <a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="c1"># running 1 test(s) from math_test.sten</span>
 <a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="c1"># test test_add ...</span>
-<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="c1"># ok — 1 test(s) passed</span>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="c1"># 1 test(s) passed</span>
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="c1"># ok - 1 test(s) passed</span>
 </code></pre></div>
 <p>A test signals failure by aborting (for example via <code>fail</code>); the runner reports
 a non-zero exit when any test fails.</p>
@@ -3532,9 +3563,10 @@ problem, with guidance on how to fix it:</p>
 </code></pre></div>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>E0300 [type error]
 <a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>
-<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>The expected type does not match the actual type. Stenopos does not
-<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>perform implicit type conversions. Use `cast[T]()` for safe numeric
-<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>conversions or `.to_X()` methods for other conversions.
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>The expected type does not match the actual type. Stenopos converts
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>between types only where no information can be lost (a narrower integer to
+<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>a wider one of the same signedness); every other conversion is written with
+<a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>`cast[T]()`.
 </code></pre></div>
 <p>Codes are grouped by compiler phase: <code>E01xx</code> lexer, <code>E02xx</code> parser, <code>E03xx</code>
 type, <code>E04xx</code> memory/ownership, <code>E05xx</code> security. <code>explain</code> knows every standard

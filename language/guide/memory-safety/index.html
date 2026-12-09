@@ -1568,6 +1568,8 @@
       
         
       
+        
+      
     
     
     
@@ -1687,6 +1689,34 @@
     
   
     Variables & Types
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../collections/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Collections
   
 
     
@@ -3516,8 +3546,7 @@ sends it and goes round again without assigning it:</p>
 </code></pre></div>
 <p>A parameter is sent as a copy (the caller still owns it), and numbers and
 <code>bool</code> always copy. From rc.8; before, a value used after <code>send</code> read as
-empty or crashed. Moves at every hand-over (<code>str b = a</code>) come with M6
-(<a href="https://github.com/Stenopos/design/blob/main/adr/0040-ownership-and-moves.md">ADR-0040</a>).</p>
+empty or crashed.</p>
 <h2 id="ownership">Ownership<a class="headerlink" href="#ownership" title="Permanent link">&para;</a></h2>
 <p>Every value has exactly one owner.</p>
 <p>A string, list, map or struct that holds one <strong>moves</strong> when it is handed to a
@@ -3563,8 +3592,9 @@ compiler checks:</p>
 Numbers, <code>bool</code> and structs made only of them copy as before. Nothing is
 ever copied without saying so: <code>x.clone()</code> makes an independent deep copy,
 and reading a value out of a field or a list or map element into a new
-owner (<code>str n = job.name</code>, <code>str w = words.get(0)</code>) needs <code>.clone()</code> (or
-<code>.take()</code>, below) too; the compiler says which. Reading without making a new
+owner (<code>str n = job.name</code>, <code>str w = words.get(0)</code>) needs <code>.clone()</code> too
+(a field can instead be moved out with <code>.take()</code>, below); the compiler says
+which. Reading without making a new
 owner (printing it, <code>.len()</code>, comparing, passing it to a function that only
 reads it) copies nothing.</p>
 <p>A function <strong>keeps</strong> a parameter when it hands it on itself (stores it,
@@ -3652,7 +3682,8 @@ changes its parameter changes the caller's value, just as a method changes
 </code></pre></div>
 <p>Assigning to the parameter itself (<code>from = Account { ... }</code>) only rebinds the
 name inside the function; the caller's value is untouched. Returning a
-parameter returns a copy.</p>
+parameter means the function keeps it, so the caller's value moves (pass
+<code>a.clone()</code> to keep it).</p>
 <p>A value passed to a parameter the function changes can't also appear in
 another argument of the same call: both parameters would name the same value,
 and a <code>push</code> through one could move the memory the other is reading. The
@@ -3661,43 +3692,22 @@ calls it makes), and rejects the call:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="nf">transfer</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="mf">30.0</span><span class="p">)</span>
 <a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="c1">// error: `a` is passed to `transfer` twice, and `transfer` changes its</span>
 <a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="c1">// parameter `from`, so two parameters would borrow the same value; pass</span>
-<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="c1">// a copy instead: `Account a_copy = a`</span>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="c1">// a copy instead: `Account a_copy = a.clone()`</span>
 </code></pre></div>
 <p>The same goes for a value and a field inside it (<code>f(a, a.items)</code>) and for a
 method's receiver (<code>a.merge(a)</code>). Strings and numbers are passed by value, so
-they never conflict. <code>spawn</code> gives the new Hemerodrome its own copy of each
-struct argument, because it can outlive the caller.</p>
-<div class="admonition note">
-<p class="admonition-title">Coming in 1.0: moves (ADR-0040)</p>
-<p>Values that own heap memory (<code>str</code>, <code>List</code>, <code>HashMap</code>, and structs that
-contain them) will <strong>move</strong> instead: after <code>str b = a</code>, <code>a</code> can no longer
-be used, and the compiler reports it if you try. Copying becomes explicit
-with <code>.clone()</code>. Numbers, <code>bool</code> and structs of plain data still copy
-implicitly. A parameter keeps borrowing (above) unless the function
-keeps the value, by storing or returning it: then the parameter consumes
-it, with no copy. The compiler infers this without any annotation, as it
-already infers which parameters are changed. <code>spawn</code> takes its arguments
-instead of copying them, and a clone of a <code>@sensitive</code> or <code>secret</code> value
-stays protected.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="kt">str</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"hello"</span>
-<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="kt">str</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">a</span><span class="w">          </span><span class="c1">// a moves into b</span>
-<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="nf">println</span><span class="p">(</span><span class="n">a</span><span class="p">)</span><span class="w">         </span><span class="c1">// error: use of moved value `a`</span>
-<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="kt">str</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">b</span><span class="p">.</span><span class="nf">clone</span><span class="p">()</span><span class="w">  </span><span class="c1">// an explicit, independent copy</span>
-</code></pre></div>
-<p>Moves make transfers free (no hidden copies), let messages and channels
-hand data over without copying, and let capabilities be values that can't
-be duplicated.</p>
-</div>
+they never conflict. <code>spawn</code> takes its arguments (they move), because the new
+Hemerodrome can outlive the caller; pass <code>.clone()</code> to keep one.</p>
 <h2 id="raw-pointers">Raw pointers<a class="headerlink" href="#raw-pointers" title="Permanent link">&para;</a></h2>
 <p>For talking to C, raw pointers exist, confined to <code>unsafe</code> blocks:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="kd">func</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="w">    </span><span class="kt">int32</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">41</span>
-<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="w">    </span><span class="kr">unsafe</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="w">        </span><span class="kt">ptr</span><span class="p">[</span><span class="kt">int32</span><span class="p">]</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&amp;</span><span class="n">x</span>
-<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="w">        </span><span class="o">*</span><span class="n">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">*</span><span class="n">p</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
-<a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a><span class="w">    </span><span class="p">}</span>
-<a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a><span class="w">    </span><span class="nf">println</span><span class="p">(</span><span class="s2">"</span><span class="si">{</span><span class="n">x</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span><span class="w">     </span><span class="c1">// 42</span>
-<a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a><span class="p">}</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="kd">func</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="w">    </span><span class="kt">int32</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">41</span>
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="w">    </span><span class="kr">unsafe</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="w">        </span><span class="kt">ptr</span><span class="p">[</span><span class="kt">int32</span><span class="p">]</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&amp;</span><span class="n">x</span>
+<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="w">        </span><span class="o">*</span><span class="n">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">*</span><span class="n">p</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a><span class="w">    </span><span class="nf">println</span><span class="p">(</span><span class="s2">"</span><span class="si">{</span><span class="n">x</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span><span class="w">     </span><span class="c1">// 42</span>
+<a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a><span class="p">}</span>
 </code></pre></div>
 <p>Everything that makes or uses a pointer needs <code>unsafe</code> (ADR-0041): taking
 an address (<code>&amp;x</code>), reading or writing through one (<code>*p</code>), casting to or from
@@ -3705,39 +3715,38 @@ one, comparing two, and calling a C function. So the <code>unsafe</code> blocks 
 complete list of places to audit.</p>
 <p>A <code>ptr[T]</code> knows its <code>T</code>: <code>*p</code> reads and writes a <code>T</code>, and a <code>ptr[int64]</code>
 isn't a <code>ptr[int32]</code>. <code>ptr[void]</code> is C's <code>void *</code>: any pointer converts to it,
-and it converts back only by a cast. C's narrow integers (<code>uint8</code>, <code>int8</code>,
-<code>uint16</code>, <code>int16</code>) have no Stenopos type of their own: through a
-<code>ptr[uint8]</code>, <code>*p</code> reads an <code>int32</code> and a store keeps the low byte. <code>&amp;s</code> of a
+and it converts back only by a cast. <code>*p</code> reads a <code>T</code> of any width: through a
+<code>ptr[uint8]</code> it reads a <code>uint8</code>, through a <code>ptr[int16]</code> an <code>int16</code>. <code>&amp;s</code> of a
 struct is the address of its fields, which is what C's <code>struct T *</code> means.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="kr">extern</span><span class="w"> </span><span class="s2">"C"</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="w">    </span><span class="kd">func</span><span class="w"> </span><span class="nf">malloc</span><span class="p">(</span><span class="kt">uint64</span><span class="w"> </span><span class="n">size</span><span class="p">)</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">ptr</span><span class="p">[</span><span class="kt">void</span><span class="p">]</span>
-<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="w">    </span><span class="kd">func</span><span class="w"> </span><span class="nf">free</span><span class="p">(</span><span class="kt">ptr</span><span class="p">[</span><span class="kt">void</span><span class="p">]</span><span class="w"> </span><span class="n">p</span><span class="p">)</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">void</span>
-<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="p">}</span>
-<a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>
-<a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a><span class="kd">func</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a><span class="w">    </span><span class="kr">unsafe</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a><span class="w">        </span><span class="kt">ptr</span><span class="p">[</span><span class="kt">int64</span><span class="p">]</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">cast</span><span class="p">[</span><span class="kt">ptr</span><span class="p">[</span><span class="kt">int64</span><span class="p">]](</span><span class="nf">malloc</span><span class="p">(</span><span class="mi">8</span><span class="p">))</span><span class="w">     </span><span class="c1">// ptr[void] -&gt; ptr[int64]</span>
-<a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">p</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="ow">cast</span><span class="p">[</span><span class="kt">ptr</span><span class="p">[</span><span class="kt">int64</span><span class="p">]](</span><span class="mi">0</span><span class="p">))</span><span class="w"> </span><span class="p">{</span><span class="w">                 </span><span class="c1">// null is cast[ptr[T]](0)</span>
-<a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a><span class="w">            </span><span class="o">*</span><span class="n">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5000000000</span>
-<a id="__codelineno-9-11" name="__codelineno-9-11" href="#__codelineno-9-11"></a><span class="w">            </span><span class="nf">println</span><span class="p">(</span><span class="s2">"</span><span class="si">{</span><span class="o">*</span><span class="n">p</span><span class="si">}</span><span class="s2"> at </span><span class="si">{</span><span class="ow">cast</span><span class="p">[</span><span class="kt">uint64</span><span class="p">](</span><span class="n">p</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span><span class="w">       </span><span class="c1">// an address is a uint64</span>
-<a id="__codelineno-9-12" name="__codelineno-9-12" href="#__codelineno-9-12"></a><span class="w">            </span><span class="nf">free</span><span class="p">(</span><span class="n">p</span><span class="p">)</span>
-<a id="__codelineno-9-13" name="__codelineno-9-13" href="#__codelineno-9-13"></a><span class="w">        </span><span class="p">}</span>
-<a id="__codelineno-9-14" name="__codelineno-9-14" href="#__codelineno-9-14"></a><span class="w">    </span><span class="p">}</span>
-<a id="__codelineno-9-15" name="__codelineno-9-15" href="#__codelineno-9-15"></a><span class="p">}</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="kr">extern</span><span class="w"> </span><span class="s2">"C"</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="w">    </span><span class="kd">func</span><span class="w"> </span><span class="nf">malloc</span><span class="p">(</span><span class="kt">uint64</span><span class="w"> </span><span class="n">size</span><span class="p">)</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">ptr</span><span class="p">[</span><span class="kt">void</span><span class="p">]</span>
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="w">    </span><span class="kd">func</span><span class="w"> </span><span class="nf">free</span><span class="p">(</span><span class="kt">ptr</span><span class="p">[</span><span class="kt">void</span><span class="p">]</span><span class="w"> </span><span class="n">p</span><span class="p">)</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">void</span>
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="p">}</span>
+<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>
+<a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a><span class="kd">func</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a><span class="w">    </span><span class="kr">unsafe</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a><span class="w">        </span><span class="kt">ptr</span><span class="p">[</span><span class="kt">int64</span><span class="p">]</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">cast</span><span class="p">[</span><span class="kt">ptr</span><span class="p">[</span><span class="kt">int64</span><span class="p">]](</span><span class="nf">malloc</span><span class="p">(</span><span class="mi">8</span><span class="p">))</span><span class="w">     </span><span class="c1">// ptr[void] -&gt; ptr[int64]</span>
+<a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">p</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="ow">cast</span><span class="p">[</span><span class="kt">ptr</span><span class="p">[</span><span class="kt">int64</span><span class="p">]](</span><span class="mi">0</span><span class="p">))</span><span class="w"> </span><span class="p">{</span><span class="w">                 </span><span class="c1">// null is cast[ptr[T]](0)</span>
+<a id="__codelineno-8-10" name="__codelineno-8-10" href="#__codelineno-8-10"></a><span class="w">            </span><span class="o">*</span><span class="n">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5000000000</span>
+<a id="__codelineno-8-11" name="__codelineno-8-11" href="#__codelineno-8-11"></a><span class="w">            </span><span class="nf">println</span><span class="p">(</span><span class="s2">"</span><span class="si">{</span><span class="o">*</span><span class="n">p</span><span class="si">}</span><span class="s2"> at </span><span class="si">{</span><span class="ow">cast</span><span class="p">[</span><span class="kt">uint64</span><span class="p">](</span><span class="n">p</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span><span class="w">       </span><span class="c1">// an address is a uint64</span>
+<a id="__codelineno-8-12" name="__codelineno-8-12" href="#__codelineno-8-12"></a><span class="w">            </span><span class="nf">free</span><span class="p">(</span><span class="n">p</span><span class="p">)</span>
+<a id="__codelineno-8-13" name="__codelineno-8-13" href="#__codelineno-8-13"></a><span class="w">        </span><span class="p">}</span>
+<a id="__codelineno-8-14" name="__codelineno-8-14" href="#__codelineno-8-14"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-8-15" name="__codelineno-8-15" href="#__codelineno-8-15"></a><span class="p">}</span>
 </code></pre></div>
 <p>A device register is memory that acts: writing a UART's data register sends
 a byte, and its status register changes on its own. <code>volatile_read(p)</code> and
 <code>volatile_write(p, v)</code> are <code>*p</code> and <code>*p = v</code> that the compiler performs
 exactly as written, once each and in order, even when nothing reads the value
 back (which would otherwise let the optimizer drop the write):</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="kd">func</span><span class="w"> </span><span class="nf">put</span><span class="p">(</span><span class="kt">uint8</span><span class="w"> </span><span class="n">c</span><span class="p">)</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="w">    </span><span class="kr">unsafe</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="w">        </span><span class="kt">ptr</span><span class="p">[</span><span class="kt">uint8</span><span class="p">]</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">cast</span><span class="p">[</span><span class="kt">ptr</span><span class="p">[</span><span class="kt">uint8</span><span class="p">]](</span><span class="ow">cast</span><span class="p">[</span><span class="kt">uint64</span><span class="p">](</span><span class="mh">0x10000005</span><span class="p">))</span>
-<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="w">        </span><span class="k">while</span><span class="w"> </span><span class="p">((</span><span class="nf">volatile_read</span><span class="p">(</span><span class="n">status</span><span class="p">)</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="mi">32</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">      </span><span class="c1">// wait until it can send</span>
-<a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="w">        </span><span class="p">}</span>
-<a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a><span class="w">        </span><span class="nf">volatile_write</span><span class="p">(</span><span class="ow">cast</span><span class="p">[</span><span class="kt">ptr</span><span class="p">[</span><span class="kt">uint8</span><span class="p">]](</span><span class="ow">cast</span><span class="p">[</span><span class="kt">uint64</span><span class="p">](</span><span class="mh">0x10000000</span><span class="p">)),</span><span class="w"> </span><span class="n">c</span><span class="p">)</span>
-<a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a><span class="w">    </span><span class="p">}</span>
-<a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a><span class="p">}</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="kd">func</span><span class="w"> </span><span class="nf">put</span><span class="p">(</span><span class="kt">uint8</span><span class="w"> </span><span class="n">c</span><span class="p">)</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="w">    </span><span class="kr">unsafe</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="w">        </span><span class="kt">ptr</span><span class="p">[</span><span class="kt">uint8</span><span class="p">]</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">cast</span><span class="p">[</span><span class="kt">ptr</span><span class="p">[</span><span class="kt">uint8</span><span class="p">]](</span><span class="ow">cast</span><span class="p">[</span><span class="kt">uint64</span><span class="p">](</span><span class="mh">0x10000005</span><span class="p">))</span>
+<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="w">        </span><span class="k">while</span><span class="w"> </span><span class="p">((</span><span class="nf">volatile_read</span><span class="p">(</span><span class="n">status</span><span class="p">)</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="mi">32</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">      </span><span class="c1">// wait until it can send</span>
+<a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a><span class="w">        </span><span class="p">}</span>
+<a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a><span class="w">        </span><span class="nf">volatile_write</span><span class="p">(</span><span class="ow">cast</span><span class="p">[</span><span class="kt">ptr</span><span class="p">[</span><span class="kt">uint8</span><span class="p">]](</span><span class="ow">cast</span><span class="p">[</span><span class="kt">uint64</span><span class="p">](</span><span class="mh">0x10000000</span><span class="p">)),</span><span class="w"> </span><span class="n">c</span><span class="p">)</span>
+<a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a><span class="p">}</span>
 </code></pre></div>
 <p>Volatile keeps the compiler's order, not the processor's: for that, see
 <a href="#interrupts-statics-and-fences">fences</a>.</p>
@@ -3748,24 +3757,24 @@ read an <code>int32</code> whatever <code>T</code> was, and there was no volatil
 <p>Raw addresses, widths and casts repeated through every driver are where a
 wrong offset hides. A <strong>register block</strong> describes a device's registers once,
 by offset, width and access (ADR-0058):</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="nd">@registers</span>
-<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="kd">struct</span><span class="w"> </span><span class="nc">Ns16550</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="w">    </span><span class="nd">@at</span><span class="p">(</span><span class="mh">0x0</span><span class="p">)</span><span class="w"> </span><span class="n">write</span><span class="w"> </span><span class="kt">uint8</span><span class="w"> </span><span class="n">thr</span><span class="w">      </span><span class="c1">// transmit holding: a byte written is sent</span>
-<a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="w">    </span><span class="nd">@at</span><span class="p">(</span><span class="mh">0x1</span><span class="p">)</span><span class="w"> </span><span class="kt">uint8</span><span class="w"> </span><span class="n">ier</span><span class="w">            </span><span class="c1">// interrupt enable: read and written</span>
-<a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a><span class="w">    </span><span class="nd">@at</span><span class="p">(</span><span class="mh">0x5</span><span class="p">)</span><span class="w"> </span><span class="n">read</span><span class="w"> </span><span class="kt">uint8</span><span class="w"> </span><span class="n">lsr</span><span class="w">       </span><span class="c1">// line status: bit 5, ready for a byte</span>
-<a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a><span class="p">}</span>
-<a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a>
-<a id="__codelineno-11-8" name="__codelineno-11-8" href="#__codelineno-11-8"></a><span class="kd">func</span><span class="w"> </span><span class="nf">uart</span><span class="p">()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="nc">Ns16550</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-11-9" name="__codelineno-11-9" href="#__codelineno-11-9"></a><span class="w">    </span><span class="kr">unsafe</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-11-10" name="__codelineno-11-10" href="#__codelineno-11-10"></a><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">registers_at</span><span class="p">[</span><span class="nc">Ns16550</span><span class="p">](</span><span class="mh">0x10000000</span><span class="p">)</span><span class="w">   </span><span class="c1">// the one unsafe fact</span>
-<a id="__codelineno-11-11" name="__codelineno-11-11" href="#__codelineno-11-11"></a><span class="w">    </span><span class="p">}</span>
-<a id="__codelineno-11-12" name="__codelineno-11-12" href="#__codelineno-11-12"></a><span class="p">}</span>
-<a id="__codelineno-11-13" name="__codelineno-11-13" href="#__codelineno-11-13"></a>
-<a id="__codelineno-11-14" name="__codelineno-11-14" href="#__codelineno-11-14"></a><span class="kd">func</span><span class="w"> </span><span class="nf">put</span><span class="p">(</span><span class="nc">Ns16550</span><span class="w"> </span><span class="n">u</span><span class="p">,</span><span class="w"> </span><span class="kt">uint8</span><span class="w"> </span><span class="n">c</span><span class="p">)</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-11-15" name="__codelineno-11-15" href="#__codelineno-11-15"></a><span class="w">    </span><span class="k">while</span><span class="w"> </span><span class="p">((</span><span class="n">u</span><span class="p">.</span><span class="n">lsr</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="mi">32</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">          </span><span class="c1">// one volatile 8-bit read per test</span>
-<a id="__codelineno-11-16" name="__codelineno-11-16" href="#__codelineno-11-16"></a><span class="w">    </span><span class="p">}</span>
-<a id="__codelineno-11-17" name="__codelineno-11-17" href="#__codelineno-11-17"></a><span class="w">    </span><span class="n">u</span><span class="p">.</span><span class="n">thr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">c</span><span class="w">                            </span><span class="c1">// one volatile 8-bit write</span>
-<a id="__codelineno-11-18" name="__codelineno-11-18" href="#__codelineno-11-18"></a><span class="p">}</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="nd">@registers</span>
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="kd">struct</span><span class="w"> </span><span class="nc">Ns16550</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="w">    </span><span class="nd">@at</span><span class="p">(</span><span class="mh">0x0</span><span class="p">)</span><span class="w"> </span><span class="n">write</span><span class="w"> </span><span class="kt">uint8</span><span class="w"> </span><span class="n">thr</span><span class="w">      </span><span class="c1">// transmit holding: a byte written is sent</span>
+<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="w">    </span><span class="nd">@at</span><span class="p">(</span><span class="mh">0x1</span><span class="p">)</span><span class="w"> </span><span class="kt">uint8</span><span class="w"> </span><span class="n">ier</span><span class="w">            </span><span class="c1">// interrupt enable: read and written</span>
+<a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="w">    </span><span class="nd">@at</span><span class="p">(</span><span class="mh">0x5</span><span class="p">)</span><span class="w"> </span><span class="n">read</span><span class="w"> </span><span class="kt">uint8</span><span class="w"> </span><span class="n">lsr</span><span class="w">       </span><span class="c1">// line status: bit 5, ready for a byte</span>
+<a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a><span class="p">}</span>
+<a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a>
+<a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a><span class="kd">func</span><span class="w"> </span><span class="nf">uart</span><span class="p">()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="nc">Ns16550</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a><span class="w">    </span><span class="kr">unsafe</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-10-10" name="__codelineno-10-10" href="#__codelineno-10-10"></a><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">registers_at</span><span class="p">[</span><span class="nc">Ns16550</span><span class="p">](</span><span class="mh">0x10000000</span><span class="p">)</span><span class="w">   </span><span class="c1">// the one unsafe fact</span>
+<a id="__codelineno-10-11" name="__codelineno-10-11" href="#__codelineno-10-11"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-10-12" name="__codelineno-10-12" href="#__codelineno-10-12"></a><span class="p">}</span>
+<a id="__codelineno-10-13" name="__codelineno-10-13" href="#__codelineno-10-13"></a>
+<a id="__codelineno-10-14" name="__codelineno-10-14" href="#__codelineno-10-14"></a><span class="kd">func</span><span class="w"> </span><span class="nf">put</span><span class="p">(</span><span class="nc">Ns16550</span><span class="w"> </span><span class="n">u</span><span class="p">,</span><span class="w"> </span><span class="kt">uint8</span><span class="w"> </span><span class="n">c</span><span class="p">)</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-10-15" name="__codelineno-10-15" href="#__codelineno-10-15"></a><span class="w">    </span><span class="k">while</span><span class="w"> </span><span class="p">((</span><span class="n">u</span><span class="p">.</span><span class="n">lsr</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="mi">32</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">          </span><span class="c1">// one volatile 8-bit read per test</span>
+<a id="__codelineno-10-16" name="__codelineno-10-16" href="#__codelineno-10-16"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-10-17" name="__codelineno-10-17" href="#__codelineno-10-17"></a><span class="w">    </span><span class="n">u</span><span class="p">.</span><span class="n">thr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">c</span><span class="w">                            </span><span class="c1">// one volatile 8-bit write</span>
+<a id="__codelineno-10-18" name="__codelineno-10-18" href="#__codelineno-10-18"></a><span class="p">}</span>
 </code></pre></div>
 <ul>
 <li><code>@at(offset)</code> places each register, in bytes from the block's address. A
@@ -3787,8 +3796,7 @@ by offset, width and access (ADR-0058):</p>
 (<code>func main(Board board)</code>, then <code>board.uart0</code>), with no <code>unsafe</code>; see
 <a href="../../toolchain/tagma/#firmware">Firmware</a>.</p>
 <p>From rc.8. Still to come: making a bound block move-only, so one driver
-owns a device (with move checking, M6); bit fields by name; and register
-arrays.</p>
+owns a device; bit fields by name; and register arrays.</p>
 <h2 id="interrupts-statics-and-fences">Interrupts, statics and fences<a class="headerlink" href="#interrupts-statics-and-fences" title="Permanent link">&para;</a></h2>
 <p>A timer's interrupt arrives between any two instructions; the code it runs
 needs somewhere to keep what it counts, and a driver handing a buffer to a
@@ -3796,24 +3804,24 @@ device needs memory to settle in order. Three things cover it (ADR-0059).</p>
 <p><strong>Statics.</strong> A <code>static</code> is a variable that lives for the whole program,
 declared at the top of a module: an integer, <code>bool</code> or <code>float64</code>, with a
 constant first value. Reading or writing one is <code>unsafe</code>, since an
-interrupt can change it between two instructions and nothing makes that
-safe until M6's atomics. Every access is volatile, so a loop waiting for
+interrupt can change it between two instructions, and a <code>static</code> can't be
+an <code>atomic[T]</code> yet. Every access is volatile, so a loop waiting for
 an interrupt reads it each time round:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="kr">static</span><span class="w"> </span><span class="kt">uint64</span><span class="w"> </span><span class="n">ticks</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
-<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>
-<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="kd">func</span><span class="w"> </span><span class="nf">tick</span><span class="p">()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="w">    </span><span class="kr">unsafe</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a><span class="w">        </span><span class="n">ticks</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="mi">1</span>
-<a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a><span class="w">    </span><span class="p">}</span>
-<a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a><span class="p">}</span>
-<a id="__codelineno-12-8" name="__codelineno-12-8" href="#__codelineno-12-8"></a>
-<a id="__codelineno-12-9" name="__codelineno-12-9" href="#__codelineno-12-9"></a><span class="kd">func</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-12-10" name="__codelineno-12-10" href="#__codelineno-12-10"></a><span class="w">    </span><span class="nf">tick</span><span class="p">()</span>
-<a id="__codelineno-12-11" name="__codelineno-12-11" href="#__codelineno-12-11"></a><span class="w">    </span><span class="nf">tick</span><span class="p">()</span>
-<a id="__codelineno-12-12" name="__codelineno-12-12" href="#__codelineno-12-12"></a><span class="w">    </span><span class="kr">unsafe</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-12-13" name="__codelineno-12-13" href="#__codelineno-12-13"></a><span class="w">        </span><span class="nf">println</span><span class="p">(</span><span class="s2">"</span><span class="si">{</span><span class="n">ticks</span><span class="si">}</span><span class="s2"> ticks"</span><span class="p">)</span><span class="w">      </span><span class="c1">// 2 ticks</span>
-<a id="__codelineno-12-14" name="__codelineno-12-14" href="#__codelineno-12-14"></a><span class="w">    </span><span class="p">}</span>
-<a id="__codelineno-12-15" name="__codelineno-12-15" href="#__codelineno-12-15"></a><span class="p">}</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="kr">static</span><span class="w"> </span><span class="kt">uint64</span><span class="w"> </span><span class="n">ticks</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>
+<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="kd">func</span><span class="w"> </span><span class="nf">tick</span><span class="p">()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="w">    </span><span class="kr">unsafe</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a><span class="w">        </span><span class="n">ticks</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="mi">1</span>
+<a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a><span class="p">}</span>
+<a id="__codelineno-11-8" name="__codelineno-11-8" href="#__codelineno-11-8"></a>
+<a id="__codelineno-11-9" name="__codelineno-11-9" href="#__codelineno-11-9"></a><span class="kd">func</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-11-10" name="__codelineno-11-10" href="#__codelineno-11-10"></a><span class="w">    </span><span class="nf">tick</span><span class="p">()</span>
+<a id="__codelineno-11-11" name="__codelineno-11-11" href="#__codelineno-11-11"></a><span class="w">    </span><span class="nf">tick</span><span class="p">()</span>
+<a id="__codelineno-11-12" name="__codelineno-11-12" href="#__codelineno-11-12"></a><span class="w">    </span><span class="kr">unsafe</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-11-13" name="__codelineno-11-13" href="#__codelineno-11-13"></a><span class="w">        </span><span class="nf">println</span><span class="p">(</span><span class="s2">"</span><span class="si">{</span><span class="n">ticks</span><span class="si">}</span><span class="s2"> ticks"</span><span class="p">)</span><span class="w">      </span><span class="c1">// 2 ticks</span>
+<a id="__codelineno-11-14" name="__codelineno-11-14" href="#__codelineno-11-14"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-11-15" name="__codelineno-11-15" href="#__codelineno-11-15"></a><span class="p">}</span>
 </code></pre></div>
 <p>A local of the same name hides a static. A <code>pub static</code> can be imported
 from another module like a function.</p>
@@ -3827,29 +3835,29 @@ restores them and returns from the exception (<code>mret</code>, <code>eret</cod
 <code>interrupt_entry(f)</code> is the entry's address, a <code>uint64</code>, for the board's
 code to install: in <code>mtvec</code> on RISC-V, as a branch in the vector table on
 ARM64, in an IDT gate on x86-64. On RISC-V (QEMU's virt board):</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="nd">@interrupt</span>
-<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="kd">func</span><span class="w"> </span><span class="nf">on_timer</span><span class="p">(</span><span class="nc">Board</span><span class="w"> </span><span class="n">board</span><span class="p">)</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="w">    </span><span class="kr">unsafe</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a><span class="w">        </span><span class="n">ticks</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="mi">1</span>
-<a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a><span class="w">    </span><span class="p">}</span>
-<a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a><span class="w">    </span><span class="nf">arm</span><span class="p">(</span><span class="n">board</span><span class="p">.</span><span class="n">clint</span><span class="p">,</span><span class="w"> </span><span class="mi">100000</span><span class="p">)</span><span class="w">         </span><span class="c1">// the next one in 10 ms</span>
-<a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a><span class="p">}</span>
-<a id="__codelineno-13-8" name="__codelineno-13-8" href="#__codelineno-13-8"></a>
-<a id="__codelineno-13-9" name="__codelineno-13-9" href="#__codelineno-13-9"></a><span class="kd">func</span><span class="w"> </span><span class="nf">take_ticks</span><span class="p">(</span><span class="nc">Board</span><span class="w"> </span><span class="n">board</span><span class="p">)</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-13-10" name="__codelineno-13-10" href="#__codelineno-13-10"></a><span class="w">    </span><span class="kt">uint64</span><span class="w"> </span><span class="n">entry</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">interrupt_entry</span><span class="p">(</span><span class="n">on_timer</span><span class="p">)</span>
-<a id="__codelineno-13-11" name="__codelineno-13-11" href="#__codelineno-13-11"></a><span class="w">    </span><span class="nf">arm</span><span class="p">(</span><span class="n">board</span><span class="p">.</span><span class="n">clint</span><span class="p">,</span><span class="w"> </span><span class="mi">100000</span><span class="p">)</span>
-<a id="__codelineno-13-12" name="__codelineno-13-12" href="#__codelineno-13-12"></a><span class="w">    </span><span class="kr">unsafe</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-13-13" name="__codelineno-13-13" href="#__codelineno-13-13"></a><span class="w">        </span><span class="kd">asm</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-13-14" name="__codelineno-13-14" href="#__codelineno-13-14"></a><span class="w">            </span><span class="s2">"csrw mtvec, %0"</span><span class="w">         </span><span class="c1">// interrupts run on_timer's entry</span>
-<a id="__codelineno-13-15" name="__codelineno-13-15" href="#__codelineno-13-15"></a><span class="w">            </span><span class="s2">"li t0, 0x80"</span>
-<a id="__codelineno-13-16" name="__codelineno-13-16" href="#__codelineno-13-16"></a><span class="w">            </span><span class="s2">"csrs mie, t0"</span><span class="w">           </span><span class="c1">// the timer's interrupt</span>
-<a id="__codelineno-13-17" name="__codelineno-13-17" href="#__codelineno-13-17"></a><span class="w">            </span><span class="s2">"csrsi mstatus, 0x8"</span><span class="w">     </span><span class="c1">// interrupts on</span>
-<a id="__codelineno-13-18" name="__codelineno-13-18" href="#__codelineno-13-18"></a><span class="w">            </span><span class="p">:</span>
-<a id="__codelineno-13-19" name="__codelineno-13-19" href="#__codelineno-13-19"></a><span class="w">            </span><span class="p">:</span><span class="w"> </span><span class="s2">"r"</span><span class="p">(</span><span class="n">entry</span><span class="p">)</span>
-<a id="__codelineno-13-20" name="__codelineno-13-20" href="#__codelineno-13-20"></a><span class="w">            </span><span class="p">:</span><span class="w"> </span><span class="s2">"t0"</span>
-<a id="__codelineno-13-21" name="__codelineno-13-21" href="#__codelineno-13-21"></a><span class="w">        </span><span class="p">}</span>
-<a id="__codelineno-13-22" name="__codelineno-13-22" href="#__codelineno-13-22"></a><span class="w">    </span><span class="p">}</span>
-<a id="__codelineno-13-23" name="__codelineno-13-23" href="#__codelineno-13-23"></a><span class="p">}</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="nd">@interrupt</span>
+<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="kd">func</span><span class="w"> </span><span class="nf">on_timer</span><span class="p">(</span><span class="nc">Board</span><span class="w"> </span><span class="n">board</span><span class="p">)</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="w">    </span><span class="kr">unsafe</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="w">        </span><span class="n">ticks</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="mi">1</span>
+<a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a><span class="w">    </span><span class="nf">arm</span><span class="p">(</span><span class="n">board</span><span class="p">.</span><span class="n">clint</span><span class="p">,</span><span class="w"> </span><span class="mi">100000</span><span class="p">)</span><span class="w">         </span><span class="c1">// the next one in 10 ms</span>
+<a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a><span class="p">}</span>
+<a id="__codelineno-12-8" name="__codelineno-12-8" href="#__codelineno-12-8"></a>
+<a id="__codelineno-12-9" name="__codelineno-12-9" href="#__codelineno-12-9"></a><span class="kd">func</span><span class="w"> </span><span class="nf">take_ticks</span><span class="p">(</span><span class="nc">Board</span><span class="w"> </span><span class="n">board</span><span class="p">)</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-12-10" name="__codelineno-12-10" href="#__codelineno-12-10"></a><span class="w">    </span><span class="kt">uint64</span><span class="w"> </span><span class="n">entry</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">interrupt_entry</span><span class="p">(</span><span class="n">on_timer</span><span class="p">)</span>
+<a id="__codelineno-12-11" name="__codelineno-12-11" href="#__codelineno-12-11"></a><span class="w">    </span><span class="nf">arm</span><span class="p">(</span><span class="n">board</span><span class="p">.</span><span class="n">clint</span><span class="p">,</span><span class="w"> </span><span class="mi">100000</span><span class="p">)</span>
+<a id="__codelineno-12-12" name="__codelineno-12-12" href="#__codelineno-12-12"></a><span class="w">    </span><span class="kr">unsafe</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-12-13" name="__codelineno-12-13" href="#__codelineno-12-13"></a><span class="w">        </span><span class="kd">asm</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-12-14" name="__codelineno-12-14" href="#__codelineno-12-14"></a><span class="w">            </span><span class="s2">"csrw mtvec, %0"</span><span class="w">         </span><span class="c1">// interrupts run on_timer's entry</span>
+<a id="__codelineno-12-15" name="__codelineno-12-15" href="#__codelineno-12-15"></a><span class="w">            </span><span class="s2">"li t0, 0x80"</span>
+<a id="__codelineno-12-16" name="__codelineno-12-16" href="#__codelineno-12-16"></a><span class="w">            </span><span class="s2">"csrs mie, t0"</span><span class="w">           </span><span class="c1">// the timer's interrupt</span>
+<a id="__codelineno-12-17" name="__codelineno-12-17" href="#__codelineno-12-17"></a><span class="w">            </span><span class="s2">"csrsi mstatus, 0x8"</span><span class="w">     </span><span class="c1">// interrupts on</span>
+<a id="__codelineno-12-18" name="__codelineno-12-18" href="#__codelineno-12-18"></a><span class="w">            </span><span class="p">:</span>
+<a id="__codelineno-12-19" name="__codelineno-12-19" href="#__codelineno-12-19"></a><span class="w">            </span><span class="p">:</span><span class="w"> </span><span class="s2">"r"</span><span class="p">(</span><span class="n">entry</span><span class="p">)</span>
+<a id="__codelineno-12-20" name="__codelineno-12-20" href="#__codelineno-12-20"></a><span class="w">            </span><span class="p">:</span><span class="w"> </span><span class="s2">"t0"</span>
+<a id="__codelineno-12-21" name="__codelineno-12-21" href="#__codelineno-12-21"></a><span class="w">        </span><span class="p">}</span>
+<a id="__codelineno-12-22" name="__codelineno-12-22" href="#__codelineno-12-22"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-12-23" name="__codelineno-12-23" href="#__codelineno-12-23"></a><span class="p">}</span>
 </code></pre></div>
 <p><code>@interrupt</code> is for freestanding programs. The interrupt controller
 (acknowledging, priorities, nesting) is the program's, written with
@@ -3864,19 +3872,19 @@ on x86-64). Volatile access keeps the compiler's order; a fence keeps the
 processor's and the bus's, for instance between filling a buffer and
 telling a device to read it. It is safe code. There is one fence, the
 strongest; lighter ones can come when a measurement asks for them.</p>
-<p>From rc.8. Still to come with M6: atomics, so a counter shared with a
-handler needs no <code>unsafe</code>.</p>
+<p>From rc.8. Still to come: atomic statics (<code>static atomic[uint64]</code>), so a
+counter shared with a handler needs no <code>unsafe</code>.</p>
 <h2 id="calling-c">Calling C<a class="headerlink" href="#calling-c" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="kr">extern</span><span class="w"> </span><span class="s2">"C"</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="w">    </span><span class="kd">func</span><span class="w"> </span><span class="nf">abs</span><span class="p">(</span><span class="kt">int32</span><span class="w"> </span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">int32</span>
-<a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="w">    </span><span class="kd">func</span><span class="w"> </span><span class="nf">labs</span><span class="p">(</span><span class="kt">int64</span><span class="w"> </span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">int64</span>
-<a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a><span class="p">}</span>
-<a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a>
-<a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a><span class="kd">func</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a><span class="w">    </span><span class="kr">unsafe</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-14-8" name="__codelineno-14-8" href="#__codelineno-14-8"></a><span class="w">        </span><span class="nf">println</span><span class="p">(</span><span class="s2">"</span><span class="si">{</span><span class="nf">abs</span><span class="p">(</span><span class="mi">0</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">7</span><span class="p">)</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="nf">labs</span><span class="p">(</span><span class="mi">0</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">9</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-<a id="__codelineno-14-9" name="__codelineno-14-9" href="#__codelineno-14-9"></a><span class="w">    </span><span class="p">}</span>
-<a id="__codelineno-14-10" name="__codelineno-14-10" href="#__codelineno-14-10"></a><span class="p">}</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="kr">extern</span><span class="w"> </span><span class="s2">"C"</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="w">    </span><span class="kd">func</span><span class="w"> </span><span class="nf">abs</span><span class="p">(</span><span class="kt">int32</span><span class="w"> </span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">int32</span>
+<a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="w">    </span><span class="kd">func</span><span class="w"> </span><span class="nf">labs</span><span class="p">(</span><span class="kt">int64</span><span class="w"> </span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">int64</span>
+<a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a><span class="p">}</span>
+<a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a>
+<a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a><span class="kd">func</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a><span class="w">    </span><span class="kr">unsafe</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-13-8" name="__codelineno-13-8" href="#__codelineno-13-8"></a><span class="w">        </span><span class="nf">println</span><span class="p">(</span><span class="s2">"</span><span class="si">{</span><span class="nf">abs</span><span class="p">(</span><span class="mi">0</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">7</span><span class="p">)</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="nf">labs</span><span class="p">(</span><span class="mi">0</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">9</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-13-9" name="__codelineno-13-9" href="#__codelineno-13-9"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-13-10" name="__codelineno-13-10" href="#__codelineno-13-10"></a><span class="p">}</span>
 </code></pre></div>
 <p>From rc.8 a C function can take and return any of these, mixed freely, and
 each call's arguments are checked against them like any other call's:</p>
@@ -3914,33 +3922,34 @@ each call's arguments are checked against them like any other call's:</p>
 </tr>
 </tbody>
 </table>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="kr">extern</span><span class="w"> </span><span class="s2">"C"</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="w">    </span><span class="kd">func</span><span class="w"> </span><span class="nf">strlen</span><span class="p">(</span><span class="kt">str</span><span class="w"> </span><span class="n">s</span><span class="p">)</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">uint64</span>
-<a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="w">    </span><span class="kd">func</span><span class="w"> </span><span class="nf">snprintf</span><span class="p">(</span><span class="kt">ptr</span><span class="p">[</span><span class="kt">uint8</span><span class="p">]</span><span class="w"> </span><span class="n">buf</span><span class="p">,</span><span class="w"> </span><span class="kt">uint64</span><span class="w"> </span><span class="n">size</span><span class="p">,</span><span class="w"> </span><span class="kt">str</span><span class="w"> </span><span class="n">fmt</span><span class="p">,</span><span class="w"> </span><span class="o">..</span><span class="p">.)</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">int32</span>
-<a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a><span class="p">}</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="kr">extern</span><span class="w"> </span><span class="s2">"C"</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="w">    </span><span class="kd">func</span><span class="w"> </span><span class="nf">strlen</span><span class="p">(</span><span class="kt">str</span><span class="w"> </span><span class="n">s</span><span class="p">)</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">uint64</span>
+<a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="w">    </span><span class="kd">func</span><span class="w"> </span><span class="nf">snprintf</span><span class="p">(</span><span class="kt">ptr</span><span class="p">[</span><span class="kt">uint8</span><span class="p">]</span><span class="w"> </span><span class="n">buf</span><span class="p">,</span><span class="w"> </span><span class="kt">uint64</span><span class="w"> </span><span class="n">size</span><span class="p">,</span><span class="w"> </span><span class="kt">str</span><span class="w"> </span><span class="n">fmt</span><span class="p">,</span><span class="w"> </span><span class="o">..</span><span class="p">.)</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">int32</span>
+<a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a><span class="p">}</span>
 </code></pre></div>
 <p>A <code>str</code> with a NUL byte inside stops the program rather than reaching C:
 C would read only up to the NUL, and a path or a name cut short is a bug at
 best. A C function can't return <code>str</code> (who frees C's string is up to C):
 return <code>ptr[uint8]</code> and copy it. After <code>...</code>, a variadic function's
 arguments travel as C's default promotions do. Integer literals, and
-arithmetic on them (<code>0 - 7</code>), take the parameter's type; an <code>int32</code>
-variable does not become an <code>int64</code> without <code>cast[int64]()</code>.</p>
+arithmetic on them (<code>0 - 7</code>), take the parameter's type. A variable widens
+to a wider parameter of the same signedness on its own (an <code>int32</code> to an
+<code>int64</code>); narrowing or changing the sign needs <code>cast[T]()</code>.</p>
 <p><strong>Structs by value.</strong> A <code>@repr("C")</code> struct whose fields are scalars,
 pointers or enums can be a C function's parameter or result. How C passes
 structs differs on every architecture, so the call goes through a small C
 wrapper that the compiler writes and the target's own C compiler builds:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="nd">@repr</span><span class="p">(</span><span class="s2">"C"</span><span class="p">)</span>
-<a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="kd">struct</span><span class="w"> </span><span class="nc">DivT</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a><span class="w">    </span><span class="kt">int32</span><span class="w"> </span><span class="n">quot</span>
-<a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a><span class="w">    </span><span class="kt">int32</span><span class="w"> </span><span class="n">rem</span>
-<a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a><span class="p">}</span>
-<a id="__codelineno-16-6" name="__codelineno-16-6" href="#__codelineno-16-6"></a>
-<a id="__codelineno-16-7" name="__codelineno-16-7" href="#__codelineno-16-7"></a><span class="kr">extern</span><span class="w"> </span><span class="s2">"C"</span><span class="w"> </span><span class="kd">func</span><span class="w"> </span><span class="nf">div</span><span class="p">(</span><span class="kt">int32</span><span class="w"> </span><span class="n">num</span><span class="p">,</span><span class="w"> </span><span class="kt">int32</span><span class="w"> </span><span class="n">den</span><span class="p">)</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="nc">DivT</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="nd">@repr</span><span class="p">(</span><span class="s2">"C"</span><span class="p">)</span>
+<a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="kd">struct</span><span class="w"> </span><span class="nc">DivT</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="w">    </span><span class="kt">int32</span><span class="w"> </span><span class="n">quot</span>
+<a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a><span class="w">    </span><span class="kt">int32</span><span class="w"> </span><span class="n">rem</span>
+<a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a><span class="p">}</span>
+<a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a>
+<a id="__codelineno-15-7" name="__codelineno-15-7" href="#__codelineno-15-7"></a><span class="kr">extern</span><span class="w"> </span><span class="s2">"C"</span><span class="w"> </span><span class="kd">func</span><span class="w"> </span><span class="nf">div</span><span class="p">(</span><span class="kt">int32</span><span class="w"> </span><span class="n">num</span><span class="p">,</span><span class="w"> </span><span class="kt">int32</span><span class="w"> </span><span class="n">den</span><span class="p">)</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="nc">DivT</span>
 </code></pre></div>
 <p><strong>Callbacks.</strong> A parameter of a function type takes a named top-level
 function, which C calls through a plain function pointer:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="kr">extern</span><span class="w"> </span><span class="s2">"C"</span><span class="w"> </span><span class="kd">func</span><span class="w"> </span><span class="nf">qsort</span><span class="p">(</span><span class="kt">ptr</span><span class="p">[</span><span class="kt">int32</span><span class="p">]</span><span class="w"> </span><span class="n">base</span><span class="p">,</span><span class="w"> </span><span class="kt">uint64</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="kt">uint64</span><span class="w"> </span><span class="n">size</span><span class="p">,</span><span class="w"> </span><span class="kt">fn</span><span class="p">(</span><span class="kt">ptr</span><span class="p">[</span><span class="kt">int32</span><span class="p">],</span><span class="w"> </span><span class="kt">ptr</span><span class="p">[</span><span class="kt">int32</span><span class="p">])</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">int32</span><span class="w"> </span><span class="n">compare</span><span class="p">)</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">void</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="kr">extern</span><span class="w"> </span><span class="s2">"C"</span><span class="w"> </span><span class="kd">func</span><span class="w"> </span><span class="nf">qsort</span><span class="p">(</span><span class="kt">ptr</span><span class="p">[</span><span class="kt">int32</span><span class="p">]</span><span class="w"> </span><span class="n">base</span><span class="p">,</span><span class="w"> </span><span class="kt">uint64</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="kt">uint64</span><span class="w"> </span><span class="n">size</span><span class="p">,</span><span class="w"> </span><span class="kt">fn</span><span class="p">(</span><span class="kt">ptr</span><span class="p">[</span><span class="kt">int32</span><span class="p">],</span><span class="w"> </span><span class="kt">ptr</span><span class="p">[</span><span class="kt">int32</span><span class="p">])</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">int32</span><span class="w"> </span><span class="n">compare</span><span class="p">)</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">void</span>
 </code></pre></div>
 <p>Its parameters and result must be ones C can pass (integers, <code>float64</code>,
 <code>bool</code> and pointers), and a lambda isn't accepted: its captured variables have

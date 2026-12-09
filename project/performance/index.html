@@ -1555,6 +1555,8 @@
       
         
       
+        
+      
     
     
     
@@ -1671,6 +1673,34 @@
     
   
     Variables & Types
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../language/guide/collections/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Collections
   
 
     
@@ -3279,15 +3309,16 @@ program, and what moved since the release before.</p>
 <li><strong>C at its usual settings.</strong> C builds with <code>cc -O2 -s</code>, and Stenopos with
   <code>stenopos build --release</code>.</li>
 <li><strong>A gate on every commit.</strong> CI compares every commit, not only releases,
-  with recorded numbers: size, run, build and peak heap. A change that moves one fails the build until
-  someone records it: a slowdown is a bug, and a speed-up is recorded on
-  purpose.</li>
+  with recorded numbers: size, run, build and peak heap. A regression
+  fails the build until its cost is removed: recording keeps the lower of
+  the baseline and the new number, so a baseline only ever tightens.</li>
 <li><strong>Budgets.</strong> Our targets relative to C are written down: binary size,
   run, peak heap and peak memory within 1.5× of C, build within 2×. The
   release notes list every program over its budget. A budget becomes a
   hard gate once it's met: since rc.6, size, build and run are gates. Peak
-  heap isn't met yet (rc.8: up to 9.8× C, on <code>map</code>), and cutting it is the
-  first work for rc.9.</li>
+  heap isn't met in rc.8 (up to 9.8× C, on <code>map</code>). On main it now is
+  (<code>map</code> 0.82× C, <code>structs</code> 0.72×, <code>strings</code> 1.00×, after the one-word
+  <code>str</code>), and rc.9 will make it a gate.</li>
 </ul>
 <p>The programs, the scripts and the recorded numbers are in the
 <a href="https://github.com/Stenopos/Syntagma/tree/main/tests/bench">Syntagma repository</a>.</p>

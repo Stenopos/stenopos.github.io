@@ -1764,6 +1764,8 @@
       
         
       
+        
+      
     
     
     
@@ -1883,6 +1885,34 @@
     
   
     Variables & Types
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/collections/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Collections
   
 
     
@@ -3701,7 +3731,9 @@ for <code>stenopos</code>):</p>
 <ul>
 <li><strong><code>name</code></strong>: letters, digits, <code>-</code> and <code>_</code>, starting with a letter.</li>
 <li><strong><code>version</code></strong>: the project's own semantic version.</li>
-<li><strong><code>edition</code></strong>: the language edition the project is written in.</li>
+<li><strong><code>edition</code></strong>: the language edition the project is written in. Editions
+  start after 1.0; before it, breaking changes land directly and are listed
+  in each release's notes.</li>
 <li><strong><code>namespace</code></strong>, <strong><code>repository</code></strong>: only for a package published to the
   registry: its namespace (<code>stenopos</code>) and its git repository's <code>https://</code>
   URL.</li>
@@ -3905,8 +3937,8 @@ memory until the program turns the MMU on).</p>
 <p>Still to come (ADR-0057): placing functions and statics in a region
 (<code>@place</code>), proven stack bounds, and boards as packages.</p>
 <h2 id="dependencies">Dependencies<a class="headerlink" href="#dependencies" title="Permanent link">&para;</a></h2>
-<p>Today a dependency is a <strong>local path</strong> to another project. Its <code>src/</code>
-directory becomes an import root:</p>
+<p>A <strong>path dependency</strong> is another project on disk. Its <code>src/</code> directory
+becomes an import root:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>util/src/lib.sten        module util ... pub func greet(str who) -&gt; str
 <a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>hello/src/main.sten      import util.{greet}
 </code></pre></div>

@@ -1568,6 +1568,8 @@
       
         
       
+        
+      
     
     
     
@@ -1687,6 +1689,34 @@
     
   
     Variables & Types
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../collections/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Collections
   
 
     
@@ -3591,26 +3621,31 @@ requests (keep-alive included) and answers malformed or oversized ones
 itself: 400, 431 for headers over 16 KiB, 413 for bodies over 1 MiB, and a
 client silent for 10 s is dropped. Change <code>limits()</code>'s fields to change
 those. <code>next()</code> returns null when the client is done.</p>
-<p>The 10 s is per read, not per request: a client that trickles one byte at
-a time can keep a connection open far longer, and nothing yet caps how many
-connections are open at once. On the public internet, run the service
-behind a proxy or load balancer that enforces both. Deadlines for the
-header block and the body, and a connection cap, are planned.</p>
+<p>The 10 s (<code>timeout_ms</code>) is per read. A client that trickles one byte at a
+time is stopped by two deadlines on whole messages: <code>head_timeout_ms</code> (10 s
+for the request line and headers, from their first byte) and
+<code>body_timeout_ms</code> (60 s for the body, from the end of the headers). A
+request that misses either is answered 408 and the connection is closed; 0
+turns a deadline off. Nothing yet caps how many connections are open at
+once: on the public internet, run the service behind a proxy or load
+balancer that does, or cap connections in your accept loop. A connection
+cap is planned.</p>
 <p>A handler that throws ends the whole program
 (<a href="../error-handling/#an-error-nobody-catches">an error nobody catches</a>): catch
 errors around each request when one bad request shouldn't stop the service.</p>
 <p>The client is a separate module, <code>std.http.client</code>, so a server that never
 makes requests doesn't link OpenSSL:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kn">import</span><span class="w"> </span><span class="n">std</span><span class="p">.</span><span class="n">http</span><span class="p">.</span><span class="n">client</span><span class="p">.{</span><span class="nc">ClientRequest</span><span class="p">,</span><span class="w"> </span><span class="n">request</span><span class="p">,</span><span class="w"> </span><span class="n">get</span><span class="p">,</span><span class="w"> </span><span class="n">post_json</span><span class="p">,</span><span class="w"> </span><span class="n">fetch</span><span class="p">}</span>
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="kn">import</span><span class="w"> </span><span class="n">std</span><span class="p">.</span><span class="n">tls</span><span class="p">.{</span><span class="n">pinned</span><span class="p">}</span>
-<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>
-<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="nc">Response</span><span class="w"> </span><span class="n">r</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">get</span><span class="p">(</span><span class="s2">"https://example.com/api/v1/version"</span><span class="p">)</span>
-<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="nc">Response</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">post_json</span><span class="p">(</span><span class="s2">"http://localhost:8080/jobs"</span><span class="p">,</span><span class="w"> </span><span class="s2">"</span><span class="se">\{\"</span><span class="s2">id</span><span class="se">\"</span><span class="s2">: 1</span><span class="se">\}</span><span class="s2">"</span><span class="p">)</span>
-<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="nc">ClientRequest</span><span class="w"> </span><span class="n">q</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">request</span><span class="p">(</span><span class="s2">"GET"</span><span class="p">,</span><span class="w"> </span><span class="s2">"https://10.0.0.1/api/self"</span><span class="p">)</span>
-<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="n">q</span><span class="p">.</span><span class="n">tls</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">pinned</span><span class="p">(</span><span class="s2">"5f:3a:..."</span><span class="p">)</span><span class="w">             </span><span class="c1">// a device with a self-signed certificate</span>
-<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="n">q</span><span class="p">.</span><span class="n">headers</span><span class="p">.</span><span class="nf">push</span><span class="p">(</span><span class="s2">"Cookie: TOKEN=..."</span><span class="p">)</span>
-<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="n">q</span><span class="p">.</span><span class="n">timeout_ms</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5000</span>
-<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a><span class="nc">Response</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">fetch</span><span class="p">(</span><span class="n">q</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kn">import</span><span class="w"> </span><span class="n">std</span><span class="p">.</span><span class="n">http</span><span class="p">.{</span><span class="nc">Response</span><span class="p">}</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="kn">import</span><span class="w"> </span><span class="n">std</span><span class="p">.</span><span class="n">http</span><span class="p">.</span><span class="n">client</span><span class="p">.{</span><span class="nc">ClientRequest</span><span class="p">,</span><span class="w"> </span><span class="n">request</span><span class="p">,</span><span class="w"> </span><span class="n">get</span><span class="p">,</span><span class="w"> </span><span class="n">post_json</span><span class="p">,</span><span class="w"> </span><span class="n">fetch</span><span class="p">}</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="kn">import</span><span class="w"> </span><span class="n">std</span><span class="p">.</span><span class="n">tls</span><span class="p">.{</span><span class="n">pinned</span><span class="p">}</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="nc">Response</span><span class="w"> </span><span class="n">r</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">get</span><span class="p">(</span><span class="s2">"https://example.com/api/v1/version"</span><span class="p">)</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="nc">Response</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">post_json</span><span class="p">(</span><span class="s2">"http://localhost:8080/jobs"</span><span class="p">,</span><span class="w"> </span><span class="s2">"</span><span class="se">\{\"</span><span class="s2">id</span><span class="se">\"</span><span class="s2">: 1</span><span class="se">\}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="nc">ClientRequest</span><span class="w"> </span><span class="n">q</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">request</span><span class="p">(</span><span class="s2">"GET"</span><span class="p">,</span><span class="w"> </span><span class="s2">"https://10.0.0.1/api/self"</span><span class="p">)</span>
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="n">q</span><span class="p">.</span><span class="n">tls</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">pinned</span><span class="p">(</span><span class="s2">"5f:3a:..."</span><span class="p">)</span><span class="w">             </span><span class="c1">// a device with a self-signed certificate</span>
+<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="n">q</span><span class="p">.</span><span class="n">headers</span><span class="p">.</span><span class="nf">push</span><span class="p">(</span><span class="s2">"Cookie: TOKEN=..."</span><span class="p">)</span>
+<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a><span class="n">q</span><span class="p">.</span><span class="n">timeout_ms</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5000</span>
+<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a><span class="nc">Response</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">fetch</span><span class="p">(</span><span class="n">q</span><span class="p">)</span>
 </code></pre></div>
 <p>A failure (refused, timed out, an untrusted certificate) throws, saying
 why; an HTTP error status is just a <code>Response</code> with that <code>status</code>.</p>

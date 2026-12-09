@@ -1555,6 +1555,8 @@
       
         
       
+        
+      
     
     
     
@@ -1671,6 +1673,34 @@
     
   
     Variables & Types
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../language/guide/collections/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Collections
   
 
     
@@ -2522,6 +2552,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#the-design-so-far" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The design so far
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#what-it-will-get-from-the-platform" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3160,6 +3201,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#the-design-so-far" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The design so far
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#what-it-will-get-from-the-platform" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3190,8 +3242,25 @@
       
         
       
+        
+      
     
   
+  
+  <nav class="sten-toc">
+    <h3 class="sten-toc__title">Table of Contents</h3>
+    <ul class="sten-toc__list">
+      
+      <li><a href="#the-design-so-far">The design so far</a>
+        
+      </li>
+      
+      <li><a href="#what-it-will-get-from-the-platform">What it will get from the platform</a>
+        
+      </li>
+      
+    </ul>
+  </nav>
   
   
                   
@@ -3206,10 +3275,26 @@
 
 <p><strong>Agora</strong> is the app store, named for the public marketplace and gathering place.</p>
 <div class="admonition info">
-<p class="admonition-title">Not started</p>
-<p>Agora's name and role are decided; its design hasn't been written yet.
-This page will grow when it is.</p>
+<p class="admonition-title">First design: ADR-0050 §5 and ADR-0056</p>
+<p>Agora's first design was accepted on 2026-11-15 (ADR-0050 §5, and
+ADR-0056 for publishing). Its detailed design and wireframes come
+before Phase 5, the desktop.</p>
 </div>
+<h2 id="the-design-so-far">The design so far<a class="headerlink" href="#the-design-so-far" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Signed <code>.pano</code> packages from the transparency log; every listing shows
+  the capabilities an app asks for before you install it.</li>
+<li>Foreign apps (a Linux program, another browser, LibreOffice) are
+  labelled as foreign and confined.</li>
+<li><strong>Publishing is open.</strong> Anyone can publish a program without anyone's
+  permission: by link, signed with their own key, or through Agora. A
+  publisher name in Agora is claimed by proof, every release is recorded
+  in the transparency log, and Agora shows reviews and audit marks.
+  Listing is open; a program is removed only for malware or by law, with
+  the reason published.</li>
+<li>Programs are built with the ordinary tools: <code>tagma build</code>, then the
+  <code>pano</code> tool packages and signs them. No paid account, no special SDK.</li>
+</ul>
 <h2 id="what-it-will-get-from-the-platform">What it will get from the platform<a class="headerlink" href="#what-it-will-get-from-the-platform" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Every app is a signed <a href="../../os/packages/"><code>.pano</code></a> with its capabilities

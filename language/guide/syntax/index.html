@@ -1568,6 +1568,8 @@
       
         
       
+        
+      
     
     
     
@@ -1806,6 +1808,34 @@
     
   
     Variables & Types
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../collections/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Collections
   
 
     
@@ -3434,13 +3464,16 @@ lines:</p>
 <a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a><span class="w">                   </span><span class="mi">30</span><span class="p">]</span>
 </code></pre></div>
 <div class="admonition note">
-<p class="admonition-title">No trailing comma</p>
-<p>Close the list right after the last element (<code>3)</code> above, not <code>3,)</code>). A
-trailing comma before the closing bracket is a syntax error.</p>
+<p class="admonition-title">Trailing commas</p>
+<p>A trailing comma before the closing bracket (<code>add(1, 2,)</code>, <code>[1, 2,]</code>)
+is accepted in call arguments, <code>List</code> literals and struct literals. It
+is a syntax error in a parameter list and in a fixed-size array literal
+(<code>int32[3] t = [1, 2, 3,]</code>), so close those right after the last
+element.</p>
 </div>
 <h2 id="string-interpolation">String interpolation<a class="headerlink" href="#string-interpolation" title="Permanent link">&para;</a></h2>
 <p>Inside an interpolated string, <code>"{ ... }"</code> holds an expression that is evaluated
-and formatted in place. The whole string literal stays on a single source line:</p>
+and formatted in place:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kt">str</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Stenopos"</span>
 <a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="nf">println</span><span class="p">(</span><span class="s2">"Hello, </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">! 1 + 1 = </span><span class="si">{</span><span class="mi">1</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </code></pre></div>

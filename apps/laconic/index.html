@@ -1555,6 +1555,8 @@
       
         
       
+        
+      
     
     
     
@@ -1671,6 +1673,34 @@
     
   
     Variables & Types
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../language/guide/collections/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Collections
   
 
     
@@ -2408,6 +2438,17 @@
       Table of contents
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#the-design-so-far" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The design so far
+      
+    </span>
+  </a>
+  
+</li>
       
         <li class="md-nav__item">
   <a href="#what-it-will-get-from-the-platform" class="md-nav__link">
@@ -3160,6 +3201,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#the-design-so-far" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The design so far
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#what-it-will-get-from-the-platform" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3190,8 +3242,25 @@
       
         
       
+        
+      
     
   
+  
+  <nav class="sten-toc">
+    <h3 class="sten-toc__title">Table of Contents</h3>
+    <ul class="sten-toc__list">
+      
+      <li><a href="#the-design-so-far">The design so far</a>
+        
+      </li>
+      
+      <li><a href="#what-it-will-get-from-the-platform">What it will get from the platform</a>
+        
+      </li>
+      
+    </ul>
+  </nav>
   
   
                   
@@ -3207,10 +3276,18 @@
 <p><strong>Laconic</strong> is the text and code editor. The name means "of Laconia":
 Spartans were famous for short, pointed speech.</p>
 <div class="admonition info">
-<p class="admonition-title">Not started</p>
-<p>Laconic's name and role are decided; its design hasn't been written yet.
-This page will grow when it is.</p>
+<p class="admonition-title">First design: ADR-0050 §5</p>
+<p>Laconic's first design was accepted on 2026-11-15 (ADR-0050 §5). Its
+detailed design and wireframes come before Phase 5, the desktop.</p>
 </div>
+<h2 id="the-design-so-far">The design so far<a class="headerlink" href="#the-design-so-far" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Text and code, with projects opened through the powerbox: the editor
+  sees the folders you give it, nothing else.</li>
+<li>The Stenopos language server built in.</li>
+<li>Extensions run as sandboxed processes, never as in-process plugins.</li>
+<li>A terminal pane that is <a href="../kopis/">Kopis</a>.</li>
+</ul>
 <h2 id="what-it-will-get-from-the-platform">What it will get from the platform<a class="headerlink" href="#what-it-will-get-from-the-platform" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Files open through the system file chooser, so the editor can only touch

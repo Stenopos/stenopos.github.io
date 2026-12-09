@@ -1640,6 +1640,8 @@
       
         
       
+        
+      
     
     
     
@@ -1756,6 +1758,34 @@
     
   
     Variables & Types
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../language/guide/collections/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Collections
   
 
     
@@ -3365,7 +3395,7 @@ whole system, and so that every grant of power is explicit.</p>
 <tbody>
 <tr>
 <td>Memory (NOVA)</td>
-<td>Ownership states (Declared, Owned, Moved, Borrowed, Locked, Freed): no use-after-free, no double free, no data races</td>
+<td>Ownership and moves: no use-after-free, no double free, no use after a move; every list and array access bounds-checked. Threads share state only through <code>chan</code>, <code>atomic</code> and the locks; a data-race-freedom guarantee is planned (a concurrency ADR is still to be written)</td>
 </tr>
 <tr>
 <td>Null safety</td>
@@ -3373,7 +3403,7 @@ whole system, and so that every grant of power is explicit.</p>
 </tr>
 <tr>
 <td>Taint</td>
-<td>Untrusted input cannot reach a sink without a sanitizer</td>
+<td>For functions marked <code>@tainted</code> (sources) and <code>@sink</code>, untrusted data cannot reach a sink without a <code>@sanitizer</code>. The standard library's own sources and sinks (arguments, files, sockets…) are marked in rc.9 (ADR-0046 §2.2)</td>
 </tr>
 <tr>
 <td>Effects and capabilities</td>

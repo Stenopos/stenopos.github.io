@@ -16,7 +16,7 @@
         <link rel="prev" href="../syntax/">
       
       
-        <link rel="next" href="../functions/">
+        <link rel="next" href="../collections/">
       
       
         
@@ -1568,6 +1568,8 @@
       
         
       
+        
+      
     
     
     
@@ -1858,6 +1860,34 @@
   
 </nav>
       
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../collections/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Collections
+  
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -3646,8 +3676,9 @@ sorts first (<code>"ab" &lt; "abc"</code>), and uppercase sorts before lowercase
 names). They are for data whose width is fixed outside the program: device
 registers, C's <code>uint8_t</code> and kin, and packed layouts. Their arithmetic is
 checked at their own width (<code>uint8 x = 255</code> then <code>x + 1</code> is an overflow), a
-literal must fit (<code>uint8 b = 300</code> is an error), and they convert to other
-integers with <code>cast</code> (to <code>float64</code> through <code>int32</code>). A list or map of them
+literal must fit (<code>uint8 b = 300</code> is an error), they widen on their own to
+a wider integer of the same signedness (<code>uint32 c = b</code>), and they convert
+otherwise with <code>cast</code> (to <code>float64</code> through <code>int32</code>). A list or map of them
 isn't supported yet. <code>float32</code> is reserved for later.</p>
 <p>Unsigned types are unsigned everywhere: comparison, <code>/</code>, <code>%</code> and <code>&gt;&gt;</code> treat the
 top bit as part of the value. An unsigned value can't be negated, and going
@@ -3695,7 +3726,7 @@ does not let it happen silently. Every <code>+</code>, <code>-</code>, and <code
 unsigned) is checked; if the result does not fit the type, the program stops with
 a diagnostic instead of wrapping to a wrong value:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="kt">int32</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2147483647</span><span class="w">    </span><span class="c1">// int32 max</span>
-<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="kt">int32</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="w">         </span><span class="c1">// aborts: "integer overflow: add of two int32 values"</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="kt">int32</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="w">         </span><span class="c1">// aborts: "integer overflow"</span>
 </code></pre></div>
 <p>This applies to compound assignments (<code>+=</code>, <code>-=</code>, <code>*=</code>) too. In-range arithmetic
 is unaffected, and the check is cheap — it compiles to an add plus a
@@ -3766,8 +3797,9 @@ tried left to right, and the chain ends with a value that can't be null:</p>
 </code></pre></div>
 <p>The left side of <code>??</code> must be able to be null. After <code>if (n == null) { ... }</code>
 returns, <code>n</code> is known not to be null, so <code>n ?? 0</code> is an error: write <code>n</code>.</p>
-<p>There is no null-pointer dereference: raw pointers are nullable with the same
-<code>ptr[T]?</code> syntax and must be checked before use inside <code>unsafe</code>.</p>
+<p>Raw pointers will be nullable as <code>ptr[T]?</code>, checked before use like any
+other nullable value (planned). Today a null pointer is <code>cast[ptr[T]](0)</code>,
+compared inside <code>unsafe</code>.</p>
 <h2 id="type-aliases">Type aliases<a class="headerlink" href="#type-aliases" title="Permanent link">&para;</a></h2>
 <p>A type alias gives a type a second name. It is declared at the top level of
 a module:</p>

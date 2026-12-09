@@ -1568,6 +1568,8 @@
       
         
       
+        
+      
     
     
     
@@ -1687,6 +1689,34 @@
     
   
     Variables & Types
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../collections/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Collections
   
 
     
@@ -1895,10 +1925,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#coming-in-10" class="md-nav__link">
+  <a href="#coming-in-rc9-traits-instead-of-inheritance" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Coming in 1.0
+        Coming in rc.9: traits instead of inheritance
       
     </span>
   </a>
@@ -3321,10 +3351,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#coming-in-10" class="md-nav__link">
+  <a href="#coming-in-rc9-traits-instead-of-inheritance" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Coming in 1.0
+        Coming in rc.9: traits instead of inheritance
       
     </span>
   </a>
@@ -3394,7 +3424,7 @@
         
       </li>
       
-      <li><a href="#coming-in-10">Coming in 1.0</a>
+      <li><a href="#coming-in-rc9-traits-instead-of-inheritance">Coming in rc.9: traits instead of inheritance</a>
         
       </li>
       
@@ -3552,16 +3582,12 @@ trait:</p>
 <a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="nf">println</span><span class="p">(</span><span class="n">d</span><span class="p">.</span><span class="nf">describe</span><span class="p">())</span>
 </code></pre></div>
 <p>Traits can be implemented for types you didn't write, including primitives.</p>
-<h2 id="coming-in-10">Coming in 1.0<a class="headerlink" href="#coming-in-10" title="Permanent link">&para;</a></h2>
+<h2 id="coming-in-rc9-traits-instead-of-inheritance">Coming in rc.9: traits instead of inheritance<a class="headerlink" href="#coming-in-rc9-traits-instead-of-inheritance" title="Permanent link">&para;</a></h2>
 <div class="admonition note">
-<p class="admonition-title">Not implemented yet</p>
-<ul>
-<li>Abstract methods: <code>abstract func area() -&gt; float64</code> in a class, which every
-  subclass must override.</li>
-<li><code>clone()</code>, a deep copy (part of <a href="../memory-safety/">ownership and moves</a>).</li>
-<li>Calling a <code>void</code> method through <code>dyn</code>, methods with arguments through
-  <code>dyn</code>, and passing a concrete value where a <code>dyn</code> parameter is expected.</li>
-</ul>
+<p class="admonition-title">Implementation inheritance is being removed</p>
+<p>ADR-0044 D6 (accepted, coming in rc.9) removes <code>class A : B</code>, <code>virtual</code> and
+<code>override</code>. Behaviour that classes share by inheriting it becomes a
+trait with default methods, so abstract methods won't be added.</p>
 </div>
 
 

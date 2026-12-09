@@ -1555,6 +1555,8 @@
       
         
       
+        
+      
     
     
     
@@ -1671,6 +1673,34 @@
     
   
     Variables & Types
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../language/guide/collections/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Collections
   
 
     
@@ -3113,6 +3143,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#libraries" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Libraries
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#publishing-your-own" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3158,6 +3199,8 @@
       
         
       
+        
+      
     
   
   
@@ -3166,6 +3209,10 @@
     <ul class="sten-toc__list">
       
       <li><a href="#planned">Planned</a>
+        
+      </li>
+      
+      <li><a href="#libraries">Libraries</a>
         
       </li>
       
@@ -3236,8 +3283,15 @@ replaced.</p>
 </tbody>
 </table>
 <p>Everyday utilities use plain names, so nobody has to learn a word to find
-them: <strong>Files</strong>, <strong>Settings</strong>, <strong>Updates</strong>, <strong>Passwords</strong>, <strong>Backup</strong> and
-<strong>Terminal</strong>.</p>
+them: <strong>Files</strong>, <strong>Settings</strong>, <strong>Updates</strong>, <strong>Passwords</strong>, <strong>Backup</strong>,
+<strong>Terminal</strong>, <strong>Documents</strong>, <strong>Notes</strong> and <strong>Books</strong> (see
+<a href="../platform/names/#plain-names">the names</a>).</p>
+<p>The planned programs below that take Greek names (chosen on 2026-11-15,
+still to be checked) are <strong>Pinakes</strong> (the office suite), <strong>Glyphe</strong> (the
+typesetting engines), <strong>Symposion</strong> (the typesetting editor), <strong>Panoptes</strong>
+(the system monitor), <strong>Symbolon</strong> (the authenticator) and <strong>Rhapsode</strong>
+(the screen reader), with <strong>Phoenix</strong> (recovery), <strong>Phalanx</strong> (firewall
+and VPN) and <strong>Xenia</strong> (virtual machines).</p>
 <h2 id="planned">Planned<a class="headerlink" href="#planned" title="Permanent link">&para;</a></h2>
 <p>Everything a desktop is expected to have is planned as part of the system,
 written for it in Stenopos:</p>
@@ -3271,6 +3325,17 @@ open-source licences, each part stating its own.</p>
 confined app: LibreOffice, Chromium, Firefox, and <strong>Signal Desktop</strong>.
 Signal's protocol is public, and a native Signal client is planned inside
 Keryx.</p>
+<h2 id="libraries">Libraries<a class="headerlink" href="#libraries" title="Permanent link">&para;</a></h2>
+<p>People choose a language for its libraries, so Stenopos will have, as
+packages written in Stenopos, what programmers reach for in Python's
+package index (ADR-0055): arrays and linear algebra, data frames and data
+formats, machine learning, plotting, and the everyday clients and formats.
+The originals are the oracles: their test suites and numerical results are
+what ours are measured against, and array code must match the speed of the
+C and Fortran it replaces. Arrays and linear algebra come first. For the
+long tail, a confined bridge runs a Python interpreter as a child process
+and exchanges data with it, labelled as foreign code. It is a standing
+effort, open to anyone through the <a href="../language/toolchain/packages/">package registry</a>.</p>
 <h2 id="publishing-your-own">Publishing your own<a class="headerlink" href="#publishing-your-own" title="Permanent link">&para;</a></h2>
 <p>Anyone can publish a program for Stenopos OS, with no permission from
 anyone: from your own site or repository, signed with your own key, or
@@ -3284,8 +3349,9 @@ exactly what it asks to touch first, and it gets nothing else.</p>
 <li><strong>No silent network access</strong>, no reading other apps' windows, keystrokes or
   clipboard, and an unspoofable indicator whenever the camera, microphone or
   screen is in use.</li>
-<li><strong>Any language.</strong> Apps can be written in Stenopos or in C, C++, Rust, Go,
-  Swift, Python, JavaScript or C#, with the same sandbox for all.</li>
+<li><strong>Any language.</strong> Apps can be written in Stenopos or in C, C++, Rust, Zig,
+  Go, Swift, Python, JavaScript, TypeScript or C#, with the same sandbox for
+  all.</li>
 </ul>
 
 

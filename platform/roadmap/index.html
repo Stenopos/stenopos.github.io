@@ -1629,6 +1629,8 @@
       
         
       
+        
+      
     
     
     
@@ -1745,6 +1747,34 @@
     
   
     Variables & Types
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../language/guide/collections/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Collections
   
 
     
@@ -3267,11 +3297,15 @@ seed, checked by an IR fixpoint on every build.</p>
 </tr>
 <tr>
 <td>rc.8</td>
-<td>Values move and copies are written (<code>.clone()</code>, <code>.take()</code>); tasks you can join and cancel, and <code>exit</code> that unwinds them; every value checked against its type; a toolchain without a shell; device registers, interrupts and firmware projects; a complete FFI; crypto in std; <code>tagma dependency</code></td>
+<td>Values move and copies are written (<code>.clone()</code>, <code>.take()</code>); tasks you can join and cancel, and <code>exit</code> that unwinds them; every value checked against its type; a toolchain without a shell; device registers, interrupts and firmware projects; <code>tagma dependency</code>; the FFI (all but nested <code>@repr("C")</code> structs)</td>
 </tr>
 <tr>
 <td>rc.9 (next)</td>
-<td>Peak heap cut towards C's; the rest of the language changes before 1.0 (ADR-0044: visible mutation, one failure model, <code>bytes</code>, no inheritance, more map keys, exact floats); <code>stenopos/sqlite</code>, <code>yaml</code>, <code>mqtt</code> and <code>age</code>; static builds; dependencies by URL and air-gapped use; <code>tagma toolchain</code></td>
+<td>Peak heap cut towards C's (done on main); the rest of the language changes before 1.0 (ADR-0044: visible mutation, one failure model, <code>bytes</code>, effects derived from capabilities, no inheritance, exact floats; more map keys and <code>Set</code> are done on main); taint sources and sinks marked in std (ADR-0046 §2.2); inferred memory facts and <code>@noalloc</code> (ADR-0047); the foreign-code ledger; <code>stenopos/sqlite</code>, <code>yaml</code>, <code>mqtt</code>, <code>age</code> and <code>tls-legacy</code>; static builds; dependencies by URL and air-gapped use; <code>tagma toolchain</code></td>
+</tr>
+<tr>
+<td>After rc.9</td>
+<td>The runtime in Stenopos with no C library, and TLS in Stenopos (ADR-0048)</td>
 </tr>
 <tr>
 <td>1.0</td>

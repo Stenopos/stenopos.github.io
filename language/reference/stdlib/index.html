@@ -1566,6 +1566,8 @@
       
         
       
+        
+      
     
     
     
@@ -1685,6 +1687,34 @@
     
   
     Variables & Types
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/collections/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Collections
   
 
     
@@ -3320,7 +3350,7 @@ release (pinned by <code>std.lock</code>). Import what you use by name:</p>
 </tr>
 <tr>
 <td><code>std.math</code></td>
-<td>abs, min/max/clamp (generic), gcd/lcm, integer powers, floor/ceil/round, sqrt, π/e/τ</td>
+<td>abs, min/max/clamp (generic), gcd/lcm, integer powers, floor/ceil/round, sqrt, <code>isqrt</code> (the exact integer square root, from rc.9), π/e/τ</td>
 <td>✓</td>
 </tr>
 <tr>
@@ -3331,6 +3361,11 @@ release (pinned by <code>std.lock</code>). Import what you use by name:</p>
 <tr>
 <td><code>std.collections</code></td>
 <td>Typed list helpers: range, sum/min/max, count, concat, slice</td>
+<td>✓</td>
+</tr>
+<tr>
+<td><code>std.heap</code></td>
+<td>A binary heap kept in a <code>List[T]</code>: <code>heap_push(h, x, before)</code> and <code>heap_pop(h, before)</code>, where the closure <code>before(a, b)</code> says <code>a</code> comes out first (<code>\|a, b\| a &lt; b</code> is a min-heap); from rc.9</td>
 <td>✓</td>
 </tr>
 <tr>
@@ -3395,7 +3430,7 @@ release (pinned by <code>std.lock</code>). Import what you use by name:</p>
 </tr>
 <tr>
 <td><code>std.hash</code></td>
-<td>Non-cryptographic hashes: FNV-1a, djb2, CRC-32</td>
+<td>Non-cryptographic hashes: FNV-1a, djb2, CRC-32, and MD5 (<code>md5</code>, <code>md5_hex</code>; for checksums and formats that need it, not for security; from rc.9)</td>
 <td>✓</td>
 </tr>
 <tr>
@@ -3490,7 +3525,7 @@ release (pinned by <code>std.lock</code>). Import what you use by name:</p>
 </tr>
 <tr>
 <td><code>std.http</code></td>
-<td>HTTP/1.1 messages and server (<code>serve(conn, limits)</code>, keep-alive, size limits, a timeout per read); <code>parse_url</code>, <code>parse_response</code></td>
+<td>HTTP/1.1 messages and server (<code>serve(conn, limits)</code>, keep-alive, size limits, a timeout per read, deadlines for the head and the body); <code>parse_url</code>, <code>parse_response</code></td>
 <td>✓</td>
 </tr>
 <tr>
@@ -3510,12 +3545,12 @@ release (pinned by <code>std.lock</code>). Import what you use by name:</p>
 program must do itself:</p>
 <ul>
 <li><strong><code>std.http</code> server: slow clients and floods.</strong> <code>Limits.timeout_ms</code> bounds
-  each read, not a whole request: a client that sends one byte just inside the
-  timeout can hold a connection for a long time, and nothing caps how many
-  connections are open at once. Behind the public internet, put the server
-  behind a proxy that enforces both, or cap connections in your accept loop.
-  Deadlines for the header block and the body, and a connection cap, are
-  planned.</li>
+  each read; <code>head_timeout_ms</code> (10 s) and <code>body_timeout_ms</code> (60 s) bound the
+  whole header block and the whole body, so a client that sends one byte
+  just inside the read timeout is answered 408 and dropped. Nothing caps how
+  many connections are open at once: behind the public internet, put the
+  server behind a proxy that does, or cap connections in your accept loop.
+  A connection cap is planned.</li>
 <li><strong><code>std.http</code> output</strong> refuses a header name or value, a method or a path
   containing CR, LF or NUL, so a value from a request can't split a response
   or smuggle a second request.</li>

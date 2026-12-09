@@ -1555,6 +1555,8 @@
       
         
       
+        
+      
     
     
     
@@ -1671,6 +1673,34 @@
     
   
     Variables & Types
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../language/guide/collections/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Collections
   
 
     
@@ -2466,6 +2496,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#the-design-so-far" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The design so far
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#what-it-will-get-from-the-platform" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3160,6 +3201,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#the-design-so-far" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The design so far
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#what-it-will-get-from-the-platform" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3190,8 +3242,25 @@
       
         
       
+        
+      
     
   
+  
+  <nav class="sten-toc">
+    <h3 class="sten-toc__title">Table of Contents</h3>
+    <ul class="sten-toc__list">
+      
+      <li><a href="#the-design-so-far">The design so far</a>
+        
+      </li>
+      
+      <li><a href="#what-it-will-get-from-the-platform">What it will get from the platform</a>
+        
+      </li>
+      
+    </ul>
+  </nav>
   
   
                   
@@ -3206,10 +3275,27 @@
 
 <p><strong>Keryx</strong> is mail and messaging, named for the herald who carried messages between cities.</p>
 <div class="admonition info">
-<p class="admonition-title">Not started</p>
-<p>Keryx's name and role are decided; its design hasn't been written yet.
-This page will grow when it is.</p>
+<p class="admonition-title">First design: ADR-0052</p>
+<p>Keryx's first design was accepted on 2026-11-15 (ADR-0052). Its
+detailed design and wireframes come before Phase 5, the desktop.</p>
 </div>
+<h2 id="the-design-so-far">The design so far<a class="headerlink" href="#the-design-so-far" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Mail</strong>: IMAP, SMTP and JMAP. Messages are treated as hostile input:
+  rendered with no scripts and no remote content unless you allow it per
+  sender, and attachments open in the Viewer's compartment.</li>
+<li><strong>Messaging</strong>: one interface over several networks, each through a
+  protocol module in its own compartment, holding only its own network and
+  keys: Signal, Matrix, XMPP, and SMS/MMS on Trireme.</li>
+<li><strong>Our own conversations</strong>: two Stenopos users talk end-to-end encrypted,
+  with forward secrecy, using the same published protocol and no
+  third-party service.</li>
+<li><strong>Signal</strong>: the official Signal Desktop is installable from Agora as a
+  confined foreign app from the first desktop release. A native
+  Signal-compatible client inside Keryx, written in Stenopos from the
+  published protocol documents, is offered once it passes interop tests,
+  labelled plainly as an independent client that Signal does not support.</li>
+</ul>
 <h2 id="what-it-will-get-from-the-platform">What it will get from the platform<a class="headerlink" href="#what-it-will-get-from-the-platform" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Attachments are scanned on arrival by <a href="../../os/networking/#phalanx">Phalanx Scan</a>,

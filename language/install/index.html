@@ -1692,6 +1692,8 @@
       
         
       
+        
+      
     
     
     
@@ -1811,6 +1813,34 @@
     
   
     Variables & Types
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/collections/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Collections
   
 
     
@@ -3454,16 +3484,20 @@ needs configuring.</p>
 <p>Stenopos needs <strong><code>llc</code></strong> (LLVM 14 or newer) and <strong><code>cc</code></strong> (a C compiler) when
 it compiles:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>sudo<span class="w"> </span>apt-get<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>llvm<span class="w"> </span>clang<span class="w">     </span><span class="c1"># Debian and Ubuntu</span>
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>brew<span class="w"> </span>install<span class="w"> </span>llvm<span class="w">                      </span><span class="c1"># macOS</span>
 </code></pre></div>
+<p>Release bundles are for Linux only, and the installer refuses other
+systems.</p>
 <p>A program that uses TLS (<code>std.tls</code>, or <code>https</code> with <code>std.http.client</code>) is
 linked with OpenSSL 3 (<code>libssl.so.3</code> and <code>libcrypto.so.3</code>), so building and
 running it needs OpenSSL 3 installed (<code>libssl3</code> on Debian and Ubuntu, there
 by default). Programs that don't use TLS don't need it.</p>
 <h2 id="supported-systems">Supported systems<a class="headerlink" href="#supported-systems" title="Permanent link">&para;</a></h2>
 <p>Linux on six architectures: <strong>x86_64, aarch64, ppc64le, riscv64, armv7 and
-s390x</strong>, including 32-bit (<code>armv7</code>) and big-endian (<code>s390x</code>). Any of them can
-<a href="../reference/cross-compilation/">cross-compile</a> for the others.</p>
+s390x</strong>, including 32-bit (<code>armv7</code>) and big-endian (<code>s390x</code>). From any of
+these hosts, <code>--target</code> <a href="../reference/cross-compilation/">cross-compiles</a> for
+eleven Linux targets (these six plus i686, powerpc, mips, mipsel and
+mips64el, all tested on every change) and for bare-metal boards
+(<code>x86_64-none</code>, <code>aarch64-none</code>, <code>riscv64-none</code>).</p>
 <h2 id="by-hand">By hand<a class="headerlink" href="#by-hand" title="Permanent link">&para;</a></h2>
 <p>Each release has a bundle per architecture,
 <code>syntagma-&lt;version&gt;-linux-&lt;arch&gt;.tar.gz</code>, containing <code>bin/tagma</code>,

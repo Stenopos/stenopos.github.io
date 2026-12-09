@@ -1568,6 +1568,8 @@
       
         
       
+        
+      
     
     
     
@@ -1687,6 +1689,34 @@
     
   
     Variables & Types
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/collections/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Collections
   
 
     
@@ -3242,9 +3272,10 @@ like the platform, and its files are <code>.sten</code>.</p>
 <li><strong>Syntagma</strong> uses semantic versions (<code>v1.0.0-rc.8</code>, then <code>v1.0.0</code>,
   <code>v1.1.0</code>). <code>tagma</code> and <code>stenopos</code> always share that version, because they
   are built and tested together.</li>
-<li><strong>The language</strong> changes through <strong>editions</strong>, not version numbers. A
-  project names its edition in <code>Tagma.toml</code> (<code>edition = "2026"</code>, the first).
-  One compiler accepts every edition it knows, and breaking changes only
+<li><strong>The language</strong>: before 1.0, breaking changes land directly and are
+  listed in each release's notes. Editions start after 1.0
+  (ADR-0044 §3.1): a project already names its edition in <code>Tagma.toml</code>
+  (<code>edition = "2026"</code>, the first), and from 1.0 a breaking change will only
   come with a new edition that a project opts into.</li>
 <li><strong>The standard library</strong> has its own versions. Each Syntagma release
   bundles one, pinned.</li>
