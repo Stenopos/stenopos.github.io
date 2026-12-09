@@ -3602,7 +3602,7 @@ it is given to. A function's end lets go of its reference and never waits:
 the handle lives on while a task still holds it. (In rc.7 such a function
 waited for every task in the program, so a request handler that made a
 channel for its own use hung in a service;
-<a href="https://github.com/Stenopos/design/blob/main/adr/0045-tasks-handles-cancellation-and-exit.md">ADR-0045</a>.)
+ADR-0045.)
 Only the end of <code>main</code> waits for tasks.</p>
 <p>Keep a task to wait for it or stop it (from rc.8):</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">task</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">spawn</span><span class="w"> </span><span class="nf">worker</span><span class="p">(</span><span class="n">jobs</span><span class="p">)</span>

@@ -3424,7 +3424,7 @@ integers become strings without a copy. Measured by CI against rc.6, the
 <p>One number went the wrong way: the <code>map</code> binary grew from 14 KB to 18 KB.
 Binaries grow a page (4 KB) at a time, and this release's runtime
 additions put <code>map</code>'s code just past a page boundary, by about 340 bytes. rc.8 brings it back under, as the first step of the size
-work in <a href="https://github.com/Stenopos/design/blob/main/PLAN.md">the plan</a>.
+work in the plan.
 The compiler's own work grew 1.1%.</p>
 <p>Each program is written twice, in Stenopos and in C, and both must print
 the same output. Stenopos builds with <code>stenopos build --release</code>, C with
