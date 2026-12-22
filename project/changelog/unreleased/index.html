@@ -3516,6 +3516,27 @@ describe the latest release.</p>
 </ul>
 <h2 id="fixed">Fixed<a class="headerlink" href="#fixed" title="Permanent link">&para;</a></h2>
 <ul>
+<li>A struct variable pushed onto a <code>List[dyn T]</code> (or stored with <code>set</code>) was
+  freed twice, once by the list and once when the variable went out of
+  scope (rc.8 too). It now moves in as it does for a <code>List[T]</code>, and a
+  parameter or other borrowed value is copied. <code>set</code> on a <code>List[dyn T]</code>
+  drops the element it replaces, which leaked.</li>
+<li><code>import shapes.{Shape}</code> of a <code>pub trait</code> from another module was refused
+  ("has no <code>Shape</code> to import") since imports were checked: the trait was
+  recorded under the wrong module.</li>
+<li>A map of <code>dyn</code> values (<code>HashMap[str, dyn T]</code>) is refused with an error
+  that says so; it built invalid IR.</li>
+<li>A C binding can be imported by name: <code>pub extern "C" func labs(...)</code>
+  (or <code>pub extern "C" { ... }</code>, every function in it) in one module and
+  <code>import libc.{labs}</code> in another. The import was refused ("has no <code>labs</code>
+  to import"), so a package's bindings couldn't live in a module of their
+  own. An <code>extern "C"</code> without <code>pub</code> is private to its module, and an
+  import of it says so. <code>extern func</code> without an ABI says the ABI is
+  missing, where it reported a missing <code>func</code>.</li>
+<li><code>import self.x.{f}</code> or <code>import super.x.{f}</code> naming a module that doesn't
+  exist says "cannot find module <code>app.core.x</code>"; it was taken as an import of
+  the importing module itself, and the error came later as "unknown
+  function <code>f</code>".</li>
 <li>A generic function returning a nested container (<code>List[List[T]]</code>) or a
   map (<code>HashMap[K, V]</code>) broke every <code>List</code> declaration after its call
   ("unknown type <code>List</code>"): its result type was recorded as <code>List[List]</code>.
