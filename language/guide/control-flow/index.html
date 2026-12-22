@@ -3158,6 +3158,8 @@
       
         
       
+        
+      
     
     
     
@@ -3229,6 +3231,34 @@
     
   
     Syntagma changelog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../project/changelog/unreleased/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Coming next
   
 
     
@@ -3458,6 +3488,7 @@
 <h1 id="control-flow">Control Flow<a class="headerlink" href="#control-flow" title="Permanent link">&para;</a></h1>
 <h2 id="if-else">If / else<a class="headerlink" href="#if-else" title="Permanent link">&para;</a></h2>
 <p>Parentheses around the condition are required:</p>
+<!-- given: int32 x = -4 -->
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">x</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">    </span><span class="nf">println</span><span class="p">(</span><span class="s2">"positive"</span><span class="p">)</span>
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">x</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
@@ -3468,6 +3499,7 @@
 </code></pre></div>
 <h2 id="ternary">Ternary<a class="headerlink" href="#ternary" title="Permanent link">&para;</a></h2>
 <p><code>if</code> is also an expression, with both branches required:</p>
+<!-- given: int32 x = -4; int32 count = 3 -->
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kt">int32</span><span class="w"> </span><span class="n">abs_x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">x</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="o">-</span><span class="n">x</span>
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="kt">str</span><span class="w"> </span><span class="n">label</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">count</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="s2">"item"</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s2">"items"</span>
 </code></pre></div>
@@ -3489,14 +3521,20 @@ and a field or element needs <code>.clone()</code>.</p>
 <p>A range is half-open, as Python's <code>range</code>, Rust's <code>..</code> and Go's
 <code>for i := 0; i &lt; n</code> are: <code>0..n</code> runs <code>n</code> times, so <code>0..xs.len()</code> visits every
 index of a list. <code>a..=b</code> includes <code>b</code>; <code>a..&lt;b</code> means the same as <code>a..b</code>.
-The loop variable has the ends' type (<code>int64</code> for <code>0..xs.len()</code>).</p>
+The loop variable has the ends' type (<code>int64</code> for <code>0..xs.len()</code>). A range of
+two plain numbers counts in <code>int64</code> too, so <code>i * 7919</code> in <code>0..1000000</code> can't
+overflow on the way. Where an <code>int32</code> is wanted, as in <code>fib(n)</code> for a
+<code>func fib(int32 n)</code>, its loop variable converts by itself, the way a plain
+number does: the counter underneath is an <code>int32</code>.</p>
 <p>From rc.8 (ADR-0044 D8); before, <code>a..b</code> included <code>b</code>.</p>
 <h2 id="while">While<a class="headerlink" href="#while" title="Permanent link">&para;</a></h2>
+<!-- given: int32 counter = 0 -->
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">counter</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">100</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">    </span><span class="n">counter</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">counter</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
 <a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="p">}</span>
 </code></pre></div>
 <h2 id="do-while">Do-while<a class="headerlink" href="#do-while" title="Permanent link">&para;</a></h2>
+<!-- given: int32 counter = 0 -->
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">do</span><span class="w"> </span><span class="p">{</span>
 <a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">    </span><span class="n">counter</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">counter</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
 <a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="p">}</span><span class="w"> </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">counter</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">100</span><span class="p">)</span>
@@ -3512,6 +3550,7 @@ The loop variable has the ends' type (<code>int64</code> for <code>0..xs.len()</
 <p>A <code>case</code> uses the colon form: the statements after the <code>:</code> run until the next
 <code>case</code> or the closing <code>}</code>. Patterns are literals, enum variants, or <code>_</code> for the
 catch-all.</p>
+<!-- given: int32 status = 404 -->
 <div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="k">match</span><span class="w"> </span><span class="p">(</span><span class="n">status</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="mi">200</span><span class="p">:</span><span class="w"> </span><span class="nf">println</span><span class="p">(</span><span class="s2">"OK"</span><span class="p">)</span>
 <a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="mi">404</span><span class="p">:</span><span class="w"> </span><span class="nf">println</span><span class="p">(</span><span class="s2">"Not found"</span><span class="p">)</span>
@@ -3520,6 +3559,7 @@ catch-all.</p>
 </code></pre></div>
 <p>A pattern can also be a range, half-open like every range: <code>case 500..600:</code>
 matches 500 through 599, as does <code>case 500..=599:</code>.</p>
+<!-- given: int32 status = 503 -->
 <div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="k">match</span><span class="w"> </span><span class="p">(</span><span class="n">status</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="mi">200</span><span class="p">:</span><span class="w"> </span><span class="nf">println</span><span class="p">(</span><span class="s2">"OK"</span><span class="p">)</span>
 <a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="mi">500</span><span class="o">..=</span><span class="mi">599</span><span class="p">:</span><span class="w"> </span><span class="nf">println</span><span class="p">(</span><span class="s2">"Server error"</span><span class="p">)</span>
@@ -3528,6 +3568,7 @@ matches 500 through 599, as does <code>case 500..=599:</code>.</p>
 </code></pre></div>
 <p>A case can run several statements — they all belong to the case until the next
 <code>case</code>:</p>
+<!-- given: func log(str m) -> void { eprintln(m) }; int32 status = 200 -->
 <div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="k">match</span><span class="w"> </span><span class="p">(</span><span class="n">status</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="mi">200</span><span class="p">:</span>
 <a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="w">        </span><span class="nf">log</span><span class="p">(</span><span class="s2">"serving"</span><span class="p">)</span>
@@ -3544,11 +3585,13 @@ A variant with a payload lists its field types:</p>
 <a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="w">    </span><span class="nc">Empty</span>
 <a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a><span class="p">}</span>
 <a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a>
-<a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a><span class="k">match</span><span class="w"> </span><span class="p">(</span><span class="n">shape</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a><span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="nc">Shape</span><span class="p">.</span><span class="nc">Circle</span><span class="p">(</span><span class="n">r</span><span class="p">):</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="mf">3.14159</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">r</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">r</span>
-<a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a><span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="nc">Shape</span><span class="p">.</span><span class="nc">Rect</span><span class="p">(</span><span class="n">w</span><span class="p">,</span><span class="w"> </span><span class="n">h</span><span class="p">):</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">w</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">h</span>
-<a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a><span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="nc">Shape</span><span class="p">.</span><span class="nc">Empty</span><span class="p">:</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="mf">0.0</span>
-<a id="__codelineno-9-11" name="__codelineno-9-11" href="#__codelineno-9-11"></a><span class="p">}</span>
+<a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a><span class="kd">func</span><span class="w"> </span><span class="nf">area</span><span class="p">(</span><span class="nc">Shape</span><span class="w"> </span><span class="n">shape</span><span class="p">)</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">float64</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a><span class="w">    </span><span class="k">match</span><span class="w"> </span><span class="p">(</span><span class="n">shape</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a><span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="nc">Shape</span><span class="p">.</span><span class="nc">Circle</span><span class="p">(</span><span class="n">r</span><span class="p">):</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="mf">3.14159</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">r</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">r</span>
+<a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a><span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="nc">Shape</span><span class="p">.</span><span class="nc">Rect</span><span class="p">(</span><span class="n">w</span><span class="p">,</span><span class="w"> </span><span class="n">h</span><span class="p">):</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">w</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">h</span>
+<a id="__codelineno-9-11" name="__codelineno-9-11" href="#__codelineno-9-11"></a><span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="nc">Shape</span><span class="p">.</span><span class="nc">Empty</span><span class="p">:</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="mf">0.0</span>
+<a id="__codelineno-9-12" name="__codelineno-9-12" href="#__codelineno-9-12"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-9-13" name="__codelineno-9-13" href="#__codelineno-9-13"></a><span class="p">}</span>
 </code></pre></div>
 <h2 id="break-and-continue">Break and continue<a class="headerlink" href="#break-and-continue" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="mi">0</span><span class="o">..&lt;</span><span class="mi">100</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>

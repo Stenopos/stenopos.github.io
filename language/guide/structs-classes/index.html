@@ -3153,6 +3153,8 @@
       
         
       
+        
+      
     
     
     
@@ -3224,6 +3226,34 @@
     
   
     Syntagma changelog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../project/changelog/unreleased/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Coming next
   
 
     
@@ -3496,6 +3526,21 @@ collector.</p>
 <a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a><span class="p">}</span>
 </code></pre></div>
 <p>Use <code>parent</code> to call the parent class method:</p>
+<!-- given:
+class Animal {
+    pub str name
+
+    virtual func speak() -> void {
+        println("...")
+    }
+}
+
+class Dog : Animal {
+    override func speak() -> void {
+        println("Woof! I'm {this.name}")
+    }
+}
+-->
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kd">class</span><span class="w"> </span><span class="nc">Puppy</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="nc">Dog</span><span class="w"> </span><span class="p">{</span>
 <a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">    </span><span class="kr">override</span><span class="w"> </span><span class="kd">func</span><span class="w"> </span><span class="nf">speak</span><span class="p">()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="p">{</span>
 <a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">        </span><span class="bp">parent</span><span class="p">.</span><span class="nf">speak</span><span class="p">()</span>
@@ -3541,19 +3586,36 @@ module, as well as to its own module.</p>
 <a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a><span class="w">    </span><span class="p">}</span>
 <a id="__codelineno-6-14" name="__codelineno-6-14" href="#__codelineno-6-14"></a><span class="p">}</span>
 </code></pre></div>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="kd">module</span><span class="w"> </span><span class="nc">app</span>
-<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>
-<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="kn">import</span><span class="w"> </span><span class="n">bank</span><span class="p">.</span><span class="n">core</span><span class="p">.{</span><span class="nc">Account</span><span class="p">}</span>
-<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>
-<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="kr">pub</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">Savings</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="nc">Account</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="w">    </span><span class="kr">pub</span><span class="w"> </span><span class="kd">func</span><span class="w"> </span><span class="nf">charge</span><span class="p">()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a><span class="w">        </span><span class="n">balance</span><span class="w"> </span><span class="o">-=</span><span class="w"> </span><span class="nf">fee</span><span class="p">()</span><span class="w">            </span><span class="c1">// ok: a subclass method</span>
-<a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a><span class="w">    </span><span class="p">}</span>
-<a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a><span class="p">}</span>
-<a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a>
-<a id="__codelineno-7-11" name="__codelineno-7-11" href="#__codelineno-7-11"></a><span class="kd">func</span><span class="w"> </span><span class="nf">peek</span><span class="p">(</span><span class="nc">Account</span><span class="w"> </span><span class="n">a</span><span class="p">)</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">float64</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-7-12" name="__codelineno-7-12" href="#__codelineno-7-12"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">a</span><span class="p">.</span><span class="n">balance</span><span class="w">                </span><span class="c1">// error: `balance` is protected</span>
-<a id="__codelineno-7-13" name="__codelineno-7-13" href="#__codelineno-7-13"></a><span class="p">}</span>
+<!-- given:
+module bank.core
+
+pub class Account {
+    pub str owner
+    protected float64 balance
+
+    pub func deposit(float64 amount) -> void {
+        balance += amount
+    }
+
+    protected func fee() -> float64 {
+        return 2.0
+    }
+}
+-->
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="c1">// docs-snippet: error `balance` is protected</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="kd">module</span><span class="w"> </span><span class="nc">app</span>
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="kn">import</span><span class="w"> </span><span class="n">bank</span><span class="p">.</span><span class="n">core</span><span class="p">.{</span><span class="nc">Account</span><span class="p">}</span>
+<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>
+<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="kr">pub</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">Savings</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="nc">Account</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a><span class="w">    </span><span class="kr">pub</span><span class="w"> </span><span class="kd">func</span><span class="w"> </span><span class="nf">charge</span><span class="p">()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a><span class="w">        </span><span class="n">balance</span><span class="w"> </span><span class="o">-=</span><span class="w"> </span><span class="nf">fee</span><span class="p">()</span><span class="w">            </span><span class="c1">// ok: a subclass method</span>
+<a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a><span class="p">}</span>
+<a id="__codelineno-7-11" name="__codelineno-7-11" href="#__codelineno-7-11"></a>
+<a id="__codelineno-7-12" name="__codelineno-7-12" href="#__codelineno-7-12"></a><span class="kd">func</span><span class="w"> </span><span class="nf">peek</span><span class="p">(</span><span class="nc">Account</span><span class="w"> </span><span class="n">a</span><span class="p">)</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">float64</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-7-13" name="__codelineno-7-13" href="#__codelineno-7-13"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">a</span><span class="p">.</span><span class="n">balance</span><span class="w">                </span><span class="c1">// error: `balance` is protected</span>
+<a id="__codelineno-7-14" name="__codelineno-7-14" href="#__codelineno-7-14"></a><span class="p">}</span>
 </code></pre></div>
 <p>A struct literal of a class declared in the current module may set every
 field, inherited ones too: it is how that class is constructed.
@@ -3566,6 +3628,12 @@ parameter of the same name wins over the field (write <code>this.rate = rate</co
 set the field from a parameter called <code>rate</code>), and the class's method wins
 over a free function of the same name.</p>
 <h2 id="traits">Traits<a class="headerlink" href="#traits" title="Permanent link">&para;</a></h2>
+<!-- given:
+struct Point {
+    float64 x
+    float64 y
+}
+-->
 <div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="kd">trait</span><span class="w"> </span><span class="nc">Describe</span><span class="w"> </span><span class="p">{</span>
 <a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="w">    </span><span class="kd">func</span><span class="w"> </span><span class="nf">describe</span><span class="p">()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">str</span>
 <a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="p">}</span>
@@ -3578,6 +3646,20 @@ over a free function of the same name.</p>
 </code></pre></div>
 <p>A trait object, <code>dyn Describe</code>, holds any value whose type implements the
 trait:</p>
+<!-- given:
+struct Point {
+    float64 x
+    float64 y
+}
+trait Describe {
+    func describe() -> str
+}
+impl Describe for Point {
+    func describe() -> str {
+        return "({this.x}, {this.y})"
+    }
+}
+-->
 <div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="kr">dyn</span><span class="w"> </span><span class="nc">Describe</span><span class="w"> </span><span class="n">d</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">Point</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">x</span><span class="p">:</span><span class="w"> </span><span class="mf">1.0</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="p">:</span><span class="w"> </span><span class="mf">2.0</span><span class="w"> </span><span class="p">}</span>
 <a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="nf">println</span><span class="p">(</span><span class="n">d</span><span class="p">.</span><span class="nf">describe</span><span class="p">())</span>
 </code></pre></div>

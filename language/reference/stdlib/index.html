@@ -3109,6 +3109,8 @@
       
         
       
+        
+      
     
     
     
@@ -3180,6 +3182,34 @@
     
   
     Syntagma changelog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../project/changelog/unreleased/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Coming next
   
 
     
@@ -3485,7 +3515,7 @@ release (pinned by <code>std.lock</code>). Import what you use by name:</p>
 </tr>
 <tr>
 <td><code>std.crypto.chacha20poly1305</code></td>
-<td>ChaCha20-Poly1305 authenticated encryption (RFC 8439): <code>seal</code> and <code>open</code>, which throws on a forged or damaged message (from rc.8)</td>
+<td>ChaCha20-Poly1305 authenticated encryption (RFC 8439): <code>chacha20poly1305_seal</code> and <code>chacha20poly1305_open</code>, which throws on a forged or damaged message (from rc.8)</td>
 <td>✓</td>
 </tr>
 <tr>
@@ -3579,6 +3609,7 @@ program must do itself:</p>
 <code>byte_at</code> reads one byte, and <code>str_from_byte</code> makes a one-byte string from a
 value 0-255 (any other value stops the program, like an index out of bounds).</p>
 <p>Everything else is in <code>std.string</code>:</p>
+<!-- given: str s = "Hello, World" -->
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">import</span><span class="w"> </span><span class="n">std</span><span class="p">.</span><span class="n">string</span><span class="p">.{</span><span class="n">contains</span><span class="p">,</span><span class="w"> </span><span class="n">ends_with</span><span class="p">,</span><span class="w"> </span><span class="n">to_upper</span><span class="p">,</span><span class="w"> </span><span class="n">to_lower</span><span class="p">,</span><span class="w"> </span><span class="n">from_code_point</span><span class="p">}</span>
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
 <a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="kt">bool</span><span class="w"> </span><span class="n">has</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">contains</span><span class="p">(</span><span class="n">s</span><span class="p">,</span><span class="w"> </span><span class="s2">"World"</span><span class="p">)</span>

@@ -3125,6 +3125,8 @@
       
         
       
+        
+      
     
     
     
@@ -3196,6 +3198,34 @@
     
   
     Syntagma changelog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../project/changelog/unreleased/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Coming next
   
 
     
@@ -3406,6 +3436,15 @@ beside it:</p>
 <a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a><span class="p">}</span>
 </code></pre></div>
 <p><code>src/main.sten</code> is the program, which uses it:</p>
+<!-- given:
+module hello
+
+pub func greeting(str name) -> str {
+    return "Hello from {name}!"
+}
+
+module app
+-->
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="c1">/// hello: prints a greeting.</span>
 <a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="kn">import</span><span class="w"> </span><span class="n">hello</span><span class="p">.{</span><span class="n">greeting</span><span class="p">}</span>
 <a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>
@@ -3429,7 +3468,8 @@ beside it:</p>
 <li><code>func main() -&gt; int32 {</code> is the entry point. It returns the exit code;
   <code>-&gt; void</code> means "exit with 0".</li>
 <li><code>println(...)</code> prints a line. It is built in, so there is nothing to import,
-  and <code>{...}</code> inside a string interpolates a value.</li>
+  and <code>{...}</code> inside a string interpolates a value. <code>print(...)</code> is the same
+  without the line break, for building a line a piece at a time.</li>
 <li><code>return 0</code>: exit code 0 means success.</li>
 <li>Braces mark blocks; a new line ends a statement.</li>
 </ul>

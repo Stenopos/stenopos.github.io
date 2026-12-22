@@ -3158,6 +3158,8 @@
       
         
       
+        
+      
     
     
     
@@ -3229,6 +3231,34 @@
     
   
     Syntagma changelog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../project/changelog/unreleased/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Coming next
   
 
     
@@ -3590,6 +3620,11 @@ machine with one CPU.</p>
 <p><code>null</code> means "nothing arrived in time"; the empty string from a socket
 means the peer closed it.</p>
 <p>A function can start a task and hand back its channel:</p>
+<!-- given:
+func worker(chan[str] jobs) -> void {
+    discard jobs.recv()
+}
+-->
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kd">func</span><span class="w"> </span><span class="nf">start_worker</span><span class="p">()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">chan</span><span class="p">[</span><span class="kt">str</span><span class="p">]</span><span class="w"> </span><span class="p">{</span>
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">    </span><span class="kt">chan</span><span class="p">[</span><span class="kt">str</span><span class="p">]</span><span class="w"> </span><span class="n">jobs</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">chan</span><span class="p">()</span>
 <a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">    </span><span class="k">spawn</span><span class="w"> </span><span class="nf">worker</span><span class="p">(</span><span class="n">jobs</span><span class="p">)</span>
@@ -3605,6 +3640,12 @@ channel for its own use hung in a service;
 ADR-0045.)
 Only the end of <code>main</code> waits for tasks.</p>
 <p>Keep a task to wait for it or stop it (from rc.8):</p>
+<!-- given:
+func worker(chan[str] jobs) -> void {
+    discard jobs.recv()
+}
+chan[str] jobs = chan()
+-->
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">task</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">spawn</span><span class="w"> </span><span class="nf">worker</span><span class="p">(</span><span class="n">jobs</span><span class="p">)</span>
 <a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="c1">// ...</span>
 <a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="n">t</span><span class="p">.</span><span class="nf">cancel</span><span class="p">()</span><span class="w">                  </span><span class="c1">// stop it: it unwinds at its next wait</span>
@@ -3665,12 +3706,15 @@ nothing is refused:</p>
 <h2 id="stopping">Stopping<a class="headerlink" href="#stopping" title="Permanent link">&para;</a></h2>
 <p>Kubernetes sends <strong>SIGTERM</strong>, waits (30 s by default), then sends SIGKILL.
 Deliver signals into a channel and finish what you are doing:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kt">chan</span><span class="p">[</span><span class="kt">int32</span><span class="p">]</span><span class="w"> </span><span class="n">stop</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">chan</span><span class="p">()</span>
-<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="nf">notify_signals</span><span class="p">([</span><span class="nc">SIGTERM</span><span class="p">,</span><span class="w"> </span><span class="nc">SIGINT</span><span class="p">],</span><span class="w"> </span><span class="n">stop</span><span class="p">)</span>
-<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="c1">// ... in the main loop:</span>
-<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">stop</span><span class="p">.</span><span class="nf">try_recv</span><span class="p">()</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">null</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="w">    </span><span class="n">running</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span>
-<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="p">}</span>
+<!-- given: bool running = true -->
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kn">import</span><span class="w"> </span><span class="n">std</span><span class="p">.</span><span class="n">os</span><span class="p">.{</span><span class="n">notify_signals</span><span class="p">,</span><span class="w"> </span><span class="nc">SIGTERM</span><span class="p">,</span><span class="w"> </span><span class="nc">SIGINT</span><span class="p">}</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="kt">chan</span><span class="p">[</span><span class="kt">int32</span><span class="p">]</span><span class="w"> </span><span class="n">stop</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">chan</span><span class="p">()</span>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="nf">notify_signals</span><span class="p">([</span><span class="nc">SIGTERM</span><span class="p">,</span><span class="w"> </span><span class="nc">SIGINT</span><span class="p">],</span><span class="w"> </span><span class="n">stop</span><span class="p">)</span>
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="c1">// ... in the main loop:</span>
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">stop</span><span class="p">.</span><span class="nf">try_recv</span><span class="p">()</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">null</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="w">    </span><span class="n">running</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span>
+<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="p">}</span>
 </code></pre></div>
 <p>Then end with <code>exit(0)</code>. Returning from <code>main</code> <strong>waits for every task</strong>,
 so work a program started is always finished, never cut off. A service's
