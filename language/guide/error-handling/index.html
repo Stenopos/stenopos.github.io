@@ -3568,7 +3568,8 @@ failure is retold with more context:</p>
 </code></pre></div>
 <p>std's own failures have kinds: <code>NetError</code> from <code>std.net</code> and <code>std.http</code>,
 <code>TlsError</code> from <code>std.tls</code>, <code>IoError</code> from <code>std.fs</code>, <code>OsError</code> from <code>std.os</code>
-and <code>ParseError</code> from <code>std.json</code>. <code>catch (str e)</code> from earlier releases is
+and <code>ParseError</code> from <code>std.json</code>; <code>Utf8Error</code> from <code>bytes.to_str()</code> and
+anything else that is handed bytes where it wants text. <code>catch (str e)</code> from earlier releases is
 an error now: write <code>catch (Error e)</code> and read <code>e.message</code>.</p>
 <p>A kind is any name: nothing declares one, so a misspelled <code>catch</code> clause
 matches nothing (and the error goes on to the next handler out).</p>

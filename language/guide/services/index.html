@@ -3600,7 +3600,7 @@ machine with one CPU.</p>
 <tr>
 <td>A socket</td>
 <td><code>recv(conn)</code></td>
-<td><code>recv_timeout(conn, ms)</code> → <code>str?</code></td>
+<td><code>recv_timeout(conn, ms)</code> → <code>bytes?</code></td>
 <td><code>poll(conns, 0)</code></td>
 </tr>
 <tr>
@@ -3617,8 +3617,10 @@ machine with one CPU.</p>
 </tr>
 </tbody>
 </table>
-<p><code>null</code> means "nothing arrived in time"; the empty string from a socket
-means the peer closed it.</p>
+<p><code>null</code> means "nothing arrived in time"; no bytes from a socket means the
+peer closed it. A socket carries <a href="../variables-types/#bytes">bytes</a>:
+<code>send(conn, b"PING\r\n")</code> or <code>send(conn, text.to_bytes())</code>, and
+<code>recv(conn).to_str()</code> for text.</p>
 <p>A function can start a task and hand back its channel:</p>
 <!-- given:
 func worker(chan[str] jobs) -> void {

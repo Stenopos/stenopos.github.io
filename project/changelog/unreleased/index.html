@@ -3397,6 +3397,25 @@ to that release's <a href="../syntagma/">changelog post</a> when the release shi
 describe the latest release.</p>
 <h2 id="added">Added<a class="headerlink" href="#added" title="Permanent link">&para;</a></h2>
 <ul>
+<li><strong><code>bytes</code></strong> (ADR-0044 D4): binary data, which a <code>str</code> is not. Write it
+  <code>b"\x89PNG\r\n"</code> (<code>\xNN</code> is any byte), make it with <code>s.to_bytes()</code> or
+  <code>bytes_of(list)</code>, and read it with <code>len()</code>, <code>get(i)</code>, <code>slice(a, b)</code>,
+  <code>concat</code>, <code>equals</code>, <code>index_of</code> and <code>to_list()</code>. <code>to_str()</code> makes text of
+  bytes that are UTF-8 and throws a <code>Utf8Error</code> for bytes that are not;
+  <code>is_text()</code> asks first. Every program has it without an import, like
+  <code>Error</code>, and a program that never names it builds as before.</li>
+<li><strong>A <code>str</code> is always UTF-8 text</strong> (ADR-0044 D4). A string literal whose
+  escapes make something else is an error (<code>"\xff"</code>: write <code>b"\xff"</code>).
+  <code>read_file</code>, <code>read_line</code>, <code>read_stdin</code>, <code>arg</code> and <code>getenv</code> throw a
+  <code>Utf8Error</code> for what is not text. <code>substring</code> with an end inside a
+  character throws a <code>Utf8Error</code> instead of splitting it; <code>char_at(i)</code> is
+  the whole character that starts at byte <code>i</code>. A program's
+  <code>str_from_byte(b)</code> takes 0 to 127 and throws past it (<code>from_code_point</code>
+  makes any character). A non-ASCII character outside a string or a comment
+  is named in the error. std keeps characters whole (<code>to_upper</code>, <code>pad_*</code>,
+  <code>trim_chars</code>, json, toml, time formats), <code>os.execute</code>, <code>os.environ</code> and
+  <code>fs.list_dir</code> check what the system gives them, and <code>bytes.to_str</code>
+  (std.bytes) throws for bytes that are not text.</li>
 <li><strong>Run-time errors say where</strong> (ADR-0082 L15): an index past the end of a
   list, string or array, an integer overflow, <code>!!</code> on null, <code>pop()</code> on an
   empty list and a shift past the width print
@@ -3476,6 +3495,35 @@ describe the latest release.</p>
 </ul>
 <h2 id="changed">Changed<a class="headerlink" href="#changed" title="Permanent link">&para;</a></h2>
 <ul>
+<li><strong>One failure model</strong> (ADR-0044 D2): what <code>throw</code> raises is an <code>Error</code>,
+  a type every program has: <code>kind</code> (what <code>catch (Kind e)</code> selects on),
+  <code>message</code> (<code>"{e}"</code> formats it) and <code>cause</code> (an <code>Error?</code>). <code>throw("...")</code>
+  raises kind <code>"Error"</code>; <code>throw(e)</code> throws an Error. Several <code>catch</code>
+  clauses are tried in order, and an error none of them takes goes on after
+  <code>finally</code>; a clause after <code>catch (Error e)</code> is an error, as is
+  <code>catch (str e)</code> (write <code>catch (Error e)</code> and read <code>e.message</code>). An
+  uncaught error prints its kind: <code>uncaught exception: NetError: ...</code>.
+  <code>std.error</code> makes them (<code>error</code>, <code>wrap</code>, <code>retold</code>, <code>chain</code>); std.net,
+  std.tls, std.fs, std.os and std.json throw <code>NetError</code>, <code>TlsError</code>,
+  <code>IoError</code>, <code>OsError</code> and <code>ParseError</code>. The host built-ins (<code>tcp_*</code>,
+  <code>net_*</code>, <code>fs_*</code>, <code>os_*</code>, <code>sig_*</code>, <code>tls_*</code>) are std's (and the
+  toolchain's) to call: a program uses the std module that wraps them.</li>
+<li><strong>Effects are derived</strong> (ADR-0044 D5): <code>@io</code> and <code>@net</code> are gone (an
+  error says why). A function performs I/O when it prints, reads the clock,
+  holds a capability, calls C, or calls a function that does, however far
+  down; the compiler works that out after parsing. <code>@pure</code> stays as a
+  checked promise, and now through unannotated helpers too: a <code>@pure</code>
+  function may call any function that does no I/O (it used to need every
+  callee annotated), and calling one that does is an error naming the
+  chain (<code>`f` is @pure, but `helper` performs I/O (it calls `log_it`,
+  which prints)</code>). A <code>@pure</code> function can't hold a capability or call C.</li>
+<li><strong>Floats print exactly</strong> (ADR-0044 D10): <code>println</code> and <code>"{x}"</code> write a
+  <code>float64</code> as the shortest decimal that reads back to the same value, where
+  <code>%g</code> gave six digits: <code>0.1 + 0.2</code> prints <code>0.30000000000000004</code>, <code>1.0 / 3.0</code>
+  <code>0.3333333333333333</code>, <code>1234567.0</code> <code>1234567</code>. Positional from <code>0.0001</code> up to
+  below <code>1e+16</code>, else <code>1e+16</code>, <code>1e-05</code>; a whole number still has no <code>.0</code>.
+  Boards print the same, worked out in software. <code>std.fmt.fixed(x, places)</code>
+  rounds for display.</li>
 <li><strong>No implementation inheritance</strong> (ADR-0044 D6, breaking). <code>class</code> is a
   struct written with another keyword. <code>class Dog : Animal</code>, <code>virtual</code>,
   <code>override</code>, <code>parent.m()</code> and <code>protected</code> are refused, each with what to
@@ -3528,6 +3576,13 @@ describe the latest release.</p>
 </ul>
 <h2 id="fixed">Fixed<a class="headerlink" href="#fixed" title="Permanent link">&para;</a></h2>
 <ul>
+<li>An uncaught error whose kind is longer than seven bytes left the kind
+  allocated at exit.</li>
+<li><strong><code>return f()</code> inside a <code>try</code></strong>: what <code>f</code> threw went past that try's own
+  <code>catch</code>, because the try was left (its <code>finally</code> run, its handler
+  dropped) before the value was made. The value is made first now, so the
+  catch takes the throw and the <code>finally</code> runs once, after it. Since at
+  least rc.8.</li>
 <li>A struct variable pushed onto a <code>List[dyn T]</code> (or stored with <code>set</code>) was
   freed twice, once by the list and once when the variable went out of
   scope (rc.8 too). It now moves in as it does for a <code>List[T]</code>, and a
