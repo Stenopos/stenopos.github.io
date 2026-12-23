@@ -3768,6 +3768,13 @@ literal must fit (<code>uint8 b = 300</code> is an error), they widen on their o
 a wider integer of the same signedness (<code>uint32 c = b</code>), and they convert
 otherwise with <code>cast</code> (to <code>float64</code> through <code>int32</code>). A list or map of them
 isn't supported yet. <code>float32</code> is reserved for later.</p>
+<p>A <code>float64</code> prints (with <code>println</code> or in <code>"{x}"</code>) as the shortest decimal
+that reads back to the same value (ADR-0044 D10): <code>0.1</code> prints <code>0.1</code>,
+<code>0.1 + 0.2</code> prints <code>0.30000000000000004</code>, and <code>1.0 / 3.0</code> prints
+<code>0.3333333333333333</code>. A whole number has no <code>.0</code> (<code>3.0</code> prints <code>3</code>), and
+from <code>1e+16</code> up, or below <code>0.0001</code>, the exponent is written out (<code>1e-05</code>).
+To round for display, <code>std.fmt.fixed(x, places)</code> gives a fixed number of
+decimals: <code>fixed(2.675, 2)</code> is <code>"2.68"</code>.</p>
 <p>Unsigned types are unsigned everywhere: comparison, <code>/</code>, <code>%</code> and <code>&gt;&gt;</code> treat the
 top bit as part of the value. An unsigned value can't be negated, and going
 below zero is an overflow.</p>

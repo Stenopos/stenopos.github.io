@@ -4038,7 +4038,8 @@ FPU. This is how kernels are built.</p>
 arithmetic, and every interrupt entry saves the FP/SIMD state as well.
 The start code must enable the FPU before any float64 runs: <code>mstatus.FS</code>
 on RISC-V, <code>CPACR_EL1.FPEN</code> on ARM64, <code>CR4.OSFXSR</code> on x86-64. <code>println</code>
-and <code>"{x}"</code> print a float64 as a host program does (C's <code>%g</code>) either way,
+and <code>"{x}"</code> print a float64 as a host program does (the shortest decimal
+that reads back to it) either way,
 and <code>tagma board</code> shows which a board uses.</p>
 <p>On ARM64 the compiler never emits an unaligned access (memory is device
 memory until the program turns the MMU on).</p>

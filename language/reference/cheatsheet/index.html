@@ -4128,8 +4128,8 @@ when their owner leaves scope. Owning values move; <code>.clone()</code> copies;
 <td>Declare a capability; callers must declare it too</td>
 </tr>
 <tr>
-<td><code>@pure</code> / <code>@io</code> / <code>@net</code></td>
-<td>Effects</td>
+<td><code>@pure</code></td>
+<td>No I/O, directly or through a call (checked; other effects are derived)</td>
 </tr>
 <tr>
 <td><code>@tainted</code> / <code>@sanitizer</code> / <code>@sink</code></td>

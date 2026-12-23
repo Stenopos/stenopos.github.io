@@ -3689,8 +3689,8 @@ the function's contract, and a caller relies on them.</p>
 <td>The function (and what it calls) uses only the capabilities it names; a caller must hold them too.</td>
 </tr>
 <tr>
-<td><code>@pure</code> / <code>@io</code> / <code>@net</code></td>
-<td>Its effects: <code>@pure</code> does no I/O at all, <code>@io</code> touches files and the console, <code>@net</code> the network.</td>
+<td><code>@pure</code></td>
+<td>It does no I/O, directly or through any call (the compiler checks). Other effects aren't declared: they follow from what a function does.</td>
 </tr>
 <tr>
 <td><code>@no_return</code></td>

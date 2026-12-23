@@ -3435,7 +3435,12 @@ release (pinned by <code>std.lock</code>). Import what you use by name:</p>
 </tr>
 <tr>
 <td><code>std.fmt</code></td>
-<td>Number and string formatting, radix conversion</td>
+<td>Number and string formatting, radix conversion, <code>fixed(x, places)</code> (a float rounded for display; from rc.9)</td>
+<td>✓</td>
+</tr>
+<tr>
+<td><code>std.error</code></td>
+<td>Making Errors with a kind (ADR-0044 D2): <code>error(kind, message)</code>, <code>wrap(kind, message, cause)</code>, <code>retold</code>, <code>chain</code>; from rc.9</td>
 <td>✓</td>
 </tr>
 <tr>
@@ -3545,7 +3550,7 @@ release (pinned by <code>std.lock</code>). Import what you use by name:</p>
 </tr>
 <tr>
 <td><code>std.net</code></td>
-<td>TCP by name, IPv4 or IPv6: <code>connect</code>, <code>connect_timeout</code>, <code>listen</code>, <code>accept</code>, <code>recv_timeout</code>, <code>poll</code>, <code>resolve</code>; failures throw with the reason</td>
+<td>TCP by name, IPv4 or IPv6: <code>connect</code>, <code>connect_timeout</code>, <code>listen</code>, <code>accept</code>, <code>recv_timeout</code>, <code>poll</code>, <code>resolve</code>; failures throw a <code>NetError</code> with the reason</td>
 <td>✓</td>
 </tr>
 <tr>
