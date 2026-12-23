@@ -3476,6 +3476,18 @@ describe the latest release.</p>
 </ul>
 <h2 id="changed">Changed<a class="headerlink" href="#changed" title="Permanent link">&para;</a></h2>
 <ul>
+<li><strong>No implementation inheritance</strong> (ADR-0044 D6, breaking). <code>class</code> is a
+  struct written with another keyword. <code>class Dog : Animal</code>, <code>virtual</code>,
+  <code>override</code>, <code>parent.m()</code> and <code>protected</code> are refused, each with what to
+  write instead; <code>dyn</code> takes a trait, so a class no longer has an implicit
+  one. Shared behaviour is a trait's default methods, which a type replaces
+  in its <code>impl</code> with no marker; shared fields go in a field of their own.
+  <code>parent</code> is an ordinary name again (a tree's <code>parent</code> field). The
+  compiler's inheritance machinery (inherited fields copied in as a prefix,
+  inherited methods re-parsed per subclass, a subclass flowing where its
+  parent is expected) is removed. Our code moved over: the smoke tests,
+  examples and audit probes, the course (CS102, CS105, CS106), and the
+  examples repository.</li>
 <li><strong>A range of two literals counts in <code>int64</code></strong> (ADR-0082 L1): in
   <code>for (i in 0..1000000)</code>, <code>i * 7919</code> no longer overflows <code>int32</code>. Where an
   <code>int32</code> is wanted (<code>fib(n)</code> with <code>fib(int32 n)</code>, <code>total += i</code> into an
