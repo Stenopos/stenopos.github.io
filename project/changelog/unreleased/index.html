@@ -3111,6 +3111,24 @@
         
       
       
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Coming next
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
       <a href="./" class="md-nav__link md-nav__link--active">
         
   
@@ -3127,6 +3145,36 @@
   
 
       </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#changed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Changed
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
       
     </li>
   
@@ -3168,6 +3216,25 @@
     
   
   
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#changed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Changed
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
 </nav>
                   </div>
                 </div>
@@ -3183,6 +3250,8 @@
   
   
     
+      
+        
       
     
   
@@ -3203,7 +3272,13 @@ this site is built (at least nightly), so it is never behind. Each entry moves
 to that release's <a href="../syntagma/">changelog post</a> when the release ships.</p>
 <p>Until then these are on <code>main</code>, not in a release: the rest of these docs
 describe the latest release.</p>
-<p><em>Nothing has changed in Syntagma since its last release.</em></p>
+<h2 id="changed">Changed<a class="headerlink" href="#changed" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong><code>main</code> builds from rc.9's seed</strong>: <code>runtime/seed/</code>, rc.8's runtime kept
+  for the rc.8 seed's two-word <code>str</code>, is gone, and every stage links against
+  <code>runtime/stenopos_runtime.c</code>. The compiler's own source may now use
+  everything rc.9 has (<code>Set</code>, <code>bytes</code>, <code>catch (Kind e)</code>).</li>
+</ul>
 
 
 
