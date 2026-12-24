@@ -3296,6 +3296,15 @@ Below 1× means Stenopos uses less than C.</p>
 </thead>
 <tbody>
 <tr>
+<td><a href="https://github.com/Stenopos/Syntagma/releases/tag/v1.0.0-rc.9">v1.0.0-rc.9</a></td>
+<td>2026-12-24</td>
+<td>1.06×</td>
+<td>0.68×</td>
+<td>0.93×</td>
+<td>0.92×</td>
+<td>0.56×</td>
+</tr>
+<tr>
 <td><a href="https://github.com/Stenopos/Syntagma/releases/tag/v1.0.0-rc.8">v1.0.0-rc.8</a></td>
 <td>2026-12-04</td>
 <td>1.03×</td>
@@ -3346,9 +3355,9 @@ program, and what moved since the release before.</p>
   run, peak heap and peak memory within 1.5× of C, build within 2×. The
   release notes list every program over its budget. A budget becomes a
   hard gate once it's met: since rc.6, size, build and run are gates. Peak
-  heap isn't met in rc.8 (up to 9.8× C, on <code>map</code>). On main it now is
+  heap wasn't met in rc.8 (up to 9.8× C, on <code>map</code>). In rc.9 it is
   (<code>map</code> 0.82× C, <code>structs</code> 0.72×, <code>strings</code> 1.00×, after the one-word
-  <code>str</code>), and rc.9 will make it a gate.</li>
+  <code>str</code>); it is reported and becomes a gate next.</li>
 </ul>
 <p>The programs, the scripts and the recorded numbers are in the
 <a href="https://github.com/Stenopos/Syntagma/tree/main/tests/bench">Syntagma repository</a>.</p>

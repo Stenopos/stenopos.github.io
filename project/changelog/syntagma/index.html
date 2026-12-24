@@ -3138,6 +3138,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#rc9-errors-have-kinds-text-is-text-and-memory-is-cs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        rc.9: errors have kinds, text is text, and memory is C's
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#rc8-values-move-and-nothing-is-copied-without-saying-so" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3230,17 +3241,6 @@
     <span class="md-ellipsis">
       
         Stenopos v1.0.0-beta.12: Safer, and Faster
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#stenopos-v100-beta11-the-compiler-catches-more-of-your-mistakes" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Stenopos v1.0.0-beta.11: The Compiler Catches More of Your Mistakes
       
     </span>
   </a>
@@ -3326,6 +3326,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#rc9-errors-have-kinds-text-is-text-and-memory-is-cs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        rc.9: errors have kinds, text is text, and memory is C's
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#rc8-values-move-and-nothing-is-copied-without-saying-so" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3424,17 +3435,6 @@
   
 </li>
       
-        <li class="md-nav__item">
-  <a href="#stenopos-v100-beta11-the-compiler-catches-more-of-your-mistakes" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Stenopos v1.0.0-beta.11: The Compiler Catches More of Your Mistakes
-      
-    </span>
-  </a>
-  
-</li>
-      
     </ul>
   
 </nav>
@@ -3452,6 +3452,57 @@
 files for each release, and how to verify them, are on
 <a href="../../../language/downloads/">Downloads</a>.</p>
       </header>
+      
+        <article class="md-post md-post--excerpt">
+  <header class="md-post__header">
+    
+      <nav class="md-post__authors md-typeset">
+        
+          <span class="md-author">
+            <img src="https://github.com/Stenopos.png" alt="Stenopos Team">
+          </span>
+        
+      </nav>
+    
+    <div class="md-post__meta md-meta">
+      <ul class="md-meta__list">
+        <li class="md-meta__item">
+          <time datetime="2026-12-23 18:00:00+00:00">December 23, 2026</time></li>
+        
+        
+          
+          <li class="md-meta__item">
+            
+              8 min read
+            
+          </li>
+        
+        
+      </ul>
+      
+    </div>
+  </header>
+  <div class="md-post__content md-typeset">
+    <h2 id="rc9-errors-have-kinds-text-is-text-and-memory-is-cs"><a class="toclink" href="rc9-errors-have-kinds-text-is-text-and-memory-is-cs/">rc.9: errors have kinds, text is text, and memory is C's</a></h2>
+<p><code>v1.0.0-rc.9</code> settles most of the language before 1.0. What <code>throw</code>
+raises is an <code>Error</code> with a kind you catch by. Binary data is <code>bytes</code>, and
+a <code>str</code> is always UTF-8. The compiler works out which functions do I/O
+instead of asking you to say. Classes no longer inherit. Floats print
+exactly. And the release holds no more memory than C does on our
+benchmarks: a <code>str</code> is one word, the size of C's <code>char *</code>.</p>
+<p>It changes how code is written. Read
+<a href="rc9-errors-have-kinds-text-is-text-and-memory-is-cs/#upgrading-from-rc8">Upgrading from rc.8</a> before you install it.</p>
+
+    
+      <nav class="md-post__action">
+        <a href="rc9-errors-have-kinds-text-is-text-and-memory-is-cs/">
+          Continue reading
+        </a>
+      </nav>
+    
+    
+  </div>
+</article>
       
         <article class="md-post md-post--excerpt">
   <header class="md-post__header">
@@ -3883,53 +3934,6 @@ the code it produces got noticeably faster.</p>
   </div>
 </article>
       
-        <article class="md-post md-post--excerpt">
-  <header class="md-post__header">
-    
-      <nav class="md-post__authors md-typeset">
-        
-          <span class="md-author">
-            <img src="https://github.com/Stenopos.png" alt="Stenopos Team">
-          </span>
-        
-      </nav>
-    
-    <div class="md-post__meta md-meta">
-      <ul class="md-meta__list">
-        <li class="md-meta__item">
-          <time datetime="2026-08-24 18:00:00+00:00">August 24, 2026</time></li>
-        
-        
-          
-          <li class="md-meta__item">
-            
-              2 min read
-            
-          </li>
-        
-        
-      </ul>
-      
-    </div>
-  </header>
-  <div class="md-post__content md-typeset">
-    <h2 id="stenopos-v100-beta11-the-compiler-catches-more-of-your-mistakes"><a class="toclink" href="stenopos-v100-beta11-the-compiler-catches-more-of-your-mistakes/">Stenopos v1.0.0-beta.11: The Compiler Catches More of Your Mistakes</a></h2>
-<p>The whole promise of Stenopos is that the compiler catches your mistakes before
-your users do. beta.11 makes it catch a few more — the shipped compiler now
-rejects the same bad programs the reference compiler always has, and explains
-them the same way.</p>
-
-    
-      <nav class="md-post__action">
-        <a href="stenopos-v100-beta11-the-compiler-catches-more-of-your-mistakes/">
-          Continue reading
-        </a>
-      </nav>
-    
-    
-  </div>
-</article>
-      
       
         
           
@@ -3937,7 +3941,7 @@ them the same way.</p>
 
 
 <nav class="md-pagination">
-  <span class="md-pagination__current">1</span> <a class="md-pagination__link" href="page/2/">2</a> <a class="md-pagination__link" href="page/3/">3</a>
+  <span class="md-pagination__current">1</span> <a class="md-pagination__link" href="page/2/">2</a> <a class="md-pagination__link" href="page/3/">3</a> <a class="md-pagination__link" href="page/4/">4</a>
 </nav>
         
       

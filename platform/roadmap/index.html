@@ -3330,11 +3330,15 @@ seed, checked by an IR fixpoint on every build.</p>
 <td>Values move and copies are written (<code>.clone()</code>, <code>.take()</code>); tasks you can join and cancel, and <code>exit</code> that unwinds them; every value checked against its type; a toolchain without a shell; device registers, interrupts and firmware projects; <code>tagma dependency</code>; the FFI (all but nested <code>@repr("C")</code> structs)</td>
 </tr>
 <tr>
-<td>rc.9 (next)</td>
-<td>Peak heap cut towards C's (done on main); the rest of the language changes before 1.0 (ADR-0044: visible mutation, one failure model, <code>bytes</code>, effects derived from capabilities, no inheritance, exact floats; more map keys and <code>Set</code> are done on main); taint sources and sinks marked in std (ADR-0046 §2.2); inferred memory facts and <code>@noalloc</code> (ADR-0047); the foreign-code ledger; <code>stenopos/sqlite</code>, <code>yaml</code>, <code>mqtt</code>, <code>age</code> and <code>tls-legacy</code>; static builds; dependencies by URL and air-gapped use; <code>tagma toolchain</code></td>
+<td>rc.9</td>
+<td>Peak heap at or under C's (<code>str</code> is one word); one failure model (<code>Error</code> with a kind); <code>bytes</code>, and a <code>str</code> that is always UTF-8; effects derived, not declared; no implementation inheritance; floats that print exactly; integer and enum map keys, <code>Set</code>, keyed hashing; closures that borrow; run-time errors that say where; <code>tagma toolchain</code> (local installs, <code>[toolchain] version</code>)</td>
 </tr>
 <tr>
-<td>After rc.9</td>
+<td>rc.10 (next)</td>
+<td>Visible mutation (ADR-0044 D1); taint sources and sinks marked in std (ADR-0046 §2.2); inferred memory facts and <code>@noalloc</code> (ADR-0047); the foreign-code ledger; <code>stenopos/sqlite</code>, <code>yaml</code>, <code>mqtt</code>, <code>age</code> and <code>tls-legacy</code>; static builds; dependencies by URL and air-gapped use; toolchains installed from signed channels</td>
+</tr>
+<tr>
+<td>After rc.10</td>
 <td>The runtime in Stenopos with no C library, and TLS in Stenopos (ADR-0048)</td>
 </tr>
 <tr>

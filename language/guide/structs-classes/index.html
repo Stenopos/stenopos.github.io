@@ -3519,11 +3519,11 @@ writes its own in its <code>impl</code>, with no marker. A method without a body
 every type must write. For polymorphism over several types, use <code>dyn</code> (see
 <a href="#traits">Traits</a>).</p>
 <div class="admonition note">
-<p class="admonition-title">What D6 removed (on <code>main</code>, released in rc.9)</p>
+<p class="admonition-title">What D6 removed (rc.9)</p>
 <p><code>class Dog : Animal</code>, <code>virtual</code>, <code>override</code>, <code>parent.speak()</code> and
 <code>protected</code> are refused, each with an error that says what to write
 instead, and <code>dyn</code> takes a trait (a class no longer has an implicit
-one). rc.8 still accepts the old form. To move a program over, turn the
+one). rc.8 and earlier accept the old form. To move a program over, turn the
 parent class into a trait whose methods are default methods, give each
 type the fields it used to inherit (or a field holding them), and move
 each <code>override func</code> into the type's <code>impl</code>. <code>parent</code> is an ordinary name
