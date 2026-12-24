@@ -3787,8 +3787,9 @@ independent copy instead:</p>
 <a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a><span class="p">}</span>
 </code></pre></div>
 <p>Passing a collection to a function doesn't copy it either: the parameter
-borrows it, and a function that changes it changes the caller's
-(<a href="../memory-safety/#parameters-borrow">Parameters borrow</a>).</p>
+borrows it. A function that changes it changes the caller's, so that
+parameter is declared <code>mut</code> and the call writes <code>mut</code> before the argument
+(<code>fill(mut xs)</code>; <a href="../memory-safety/#parameters-borrow-mut-says-which-change">Parameters borrow</a>).</p>
 
 
 

@@ -3395,7 +3395,7 @@ release (pinned by <code>std.lock</code>). Import what you use by name:</p>
 </tr>
 <tr>
 <td><code>std.heap</code></td>
-<td>A binary heap kept in a <code>List[T]</code>: <code>heap_push(h, x, before)</code> and <code>heap_pop(h, before)</code>, where the closure <code>before(a, b)</code> says <code>a</code> comes out first (<code>\|a, b\| a &lt; b</code> is a min-heap); from rc.9</td>
+<td>A binary heap kept in a <code>List[T]</code>: <code>heap_push(mut h, x, before)</code> and <code>heap_pop(mut h, before)</code>, where the closure <code>before(a, b)</code> says <code>a</code> comes out first (<code>\|a, b\| a &lt; b</code> is a min-heap); from rc.9</td>
 <td>✓</td>
 </tr>
 <tr>
