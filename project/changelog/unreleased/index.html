@@ -3172,6 +3172,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#fixed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fixed
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -3233,6 +3244,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#fixed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fixed
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -3253,8 +3275,25 @@
       
         
       
+        
+      
     
   
+  
+  <nav class="sten-toc">
+    <h3 class="sten-toc__title">Table of Contents</h3>
+    <ul class="sten-toc__list">
+      
+      <li><a href="#changed">Changed</a>
+        
+      </li>
+      
+      <li><a href="#fixed">Fixed</a>
+        
+      </li>
+      
+    </ul>
+  </nav>
   
   
                   
@@ -3274,10 +3313,37 @@ to that release's <a href="../syntagma/">changelog post</a> when the release shi
 describe the latest release.</p>
 <h2 id="changed">Changed<a class="headerlink" href="#changed" title="Permanent link">&para;</a></h2>
 <ul>
+<li><strong>Visible mutation</strong> (ADR-0044 D1). A parameter is read-only unless it is
+  declared <code>mut</code> (<code>func fill(mut List[int32] xs)</code>), and a call writes <code>mut</code>
+  before each argument whose parameter is (<code>fill(mut xs)</code>); a method that
+  changes <code>this</code> is a <code>mut func</code>. The compiler already worked out which
+  parameters each function changes (a field set, a list or map changed, a
+  <code>mut func</code> called on it, or passed on to a <code>mut</code> parameter, through every
+  call) and now refuses a change the signature doesn't declare, naming it
+  (<code>`transfer` passes `from` to `withdraw`, which changes it: declare it
+  `mut Account from`</code>). A missing or extra <code>mut</code> at a call is an error;
+  <code>mut</code> on a number, <code>bool</code> or <code>str</code> (passed as a copy) is too, and a value
+  the caller doesn't keep (<code>fill(make())</code>) needs none. A trait method its
+  types change <code>this</code> in is <code>mut func</code> in the trait, so a <code>dyn</code> call shows
+  it; a function type says which parameters are <code>mut</code> (<code>fn(mut List[int32])
+  -&gt;void</code>), a lambda writes <code>|mut xs|</code>, and a call through a function value
+  writes <code>mut</code> like a direct one. <code>mut</code> is now a reserved word. Migrated:
+  std, tagma, the examples, the course, the docs, the OS and dotenv, from
+  the compiler's own report (<code>STENOPOS_D1_REPORT=1</code> lists every place that
+  needs <code>mut</code> instead of stopping at the first). The compiler's own modules
+  keep their old form until a released seed reads <code>mut</code> (rc.10): they are
+  built by rc.9's seed.</li>
 <li><strong><code>main</code> builds from rc.9's seed</strong>: <code>runtime/seed/</code>, rc.8's runtime kept
   for the rc.8 seed's two-word <code>str</code>, is gone, and every stage links against
   <code>runtime/stenopos_runtime.c</code>. The compiler's own source may now use
   everything rc.9 has (<code>Set</code>, <code>bytes</code>, <code>catch (Kind e)</code>).</li>
+</ul>
+<h2 id="fixed">Fixed<a class="headerlink" href="#fixed" title="Permanent link">&para;</a></h2>
+<ul>
+<li>A call of a generic function was not seen by the borrow checks: passing
+  the same list twice to a generic function that changes it compiled, and
+  growing the list a loop walks through one left the loop variable pointing
+  into freed memory. Generic calls are checked like any other now.</li>
 </ul>
 
 

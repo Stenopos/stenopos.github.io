@@ -3502,9 +3502,12 @@
 <td><code>dyn Trait</code></td>
 <td>A trait object</td>
 </tr>
+<tr>
+<td><code>(T, U)</code></td>
+<td>A tuple of two to six values (<code>(int32, str) t = (1, "one")</code>)</td>
+</tr>
 </tbody>
 </table>
-<p><em>Coming in 1.0:</em> tuples <code>(T, U)</code>.</p>
 <h2 id="generic-types">Generic types<a class="headerlink" href="#generic-types" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kd">struct</span><span class="w"> </span><span class="nc">Pair</span><span class="p">[</span><span class="nc">A</span><span class="p">,</span><span class="w"> </span><span class="nc">B</span><span class="p">]</span><span class="w"> </span><span class="p">{</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">    </span><span class="nc">A</span><span class="w"> </span><span class="n">first</span>
@@ -3514,8 +3517,27 @@
 <a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="kd">func</span><span class="w"> </span><span class="nf">identity</span><span class="p">[</span><span class="nc">T</span><span class="p">](</span><span class="nc">T</span><span class="w"> </span><span class="n">val</span><span class="p">)</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="nc">T</span><span class="w"> </span><span class="p">{</span>
 <a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">val</span>
 <a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="p">}</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="kd">enum</span><span class="w"> </span><span class="nc">Option</span><span class="p">[</span><span class="nc">T</span><span class="p">]</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="w">    </span><span class="nc">Some</span><span class="p">(</span><span class="nc">T</span><span class="p">)</span>
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="w">    </span><span class="nc">None</span>
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="p">}</span>
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>
+<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="kd">func</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">int32</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="w">    </span><span class="nc">Pair</span><span class="p">[</span><span class="kt">int32</span><span class="p">,</span><span class="w"> </span><span class="kt">str</span><span class="p">]</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">Pair</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">first</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">second</span><span class="p">:</span><span class="w"> </span><span class="s2">"one"</span><span class="w"> </span><span class="p">}</span>
+<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a><span class="w">    </span><span class="kt">int32</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">identity</span><span class="p">[</span><span class="kt">int32</span><span class="p">](</span><span class="mi">5</span><span class="p">)</span><span class="w">      </span><span class="c1">// type arguments written out</span>
+<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a><span class="w">    </span><span class="nc">Option</span><span class="p">[</span><span class="kt">str</span><span class="p">]</span><span class="w"> </span><span class="n">o</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">Option</span><span class="p">.</span><span class="nc">Some</span><span class="p">(</span><span class="s2">"x"</span><span class="p">)</span><span class="w">  </span><span class="c1">// a constructor takes the expected type</span>
+<a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a><span class="w">    </span><span class="k">match</span><span class="w"> </span><span class="p">(</span><span class="n">o</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a><span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="nc">Option</span><span class="p">.</span><span class="nc">Some</span><span class="p">(</span><span class="n">v</span><span class="p">):</span><span class="w"> </span><span class="nf">println</span><span class="p">(</span><span class="n">v</span><span class="p">)</span>
+<a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a><span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="nc">Option</span><span class="p">.</span><span class="nc">None</span><span class="p">:</span><span class="w"> </span><span class="nf">println</span><span class="p">(</span><span class="s2">"none"</span><span class="p">)</span>
+<a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span>
+<a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a><span class="p">}</span>
 </code></pre></div>
-<p><em>Coming in 1.0:</em> generic enums such as <code>enum Option[T] { Some(T) None }</code>.</p>
+<p>Type arguments are usually inferred; write them (<code>identity[int32](5)</code>,
+<code>Pair[int32, str] { .. }</code>) where nothing else says them. A generic enum's
+constructor (<code>Option.None</code>) takes the instance expected where it stands: a
+declaration's type, a parameter's, or the function's return type.</p>
 <h2 id="casting">Casting<a class="headerlink" href="#casting" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c1">// docs-snippet: fragment (the form, for any numeric T)</span>
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="ow">cast</span><span class="p">[</span><span class="nc">T</span><span class="p">](</span><span class="n">val</span><span class="p">)</span><span class="w">              </span><span class="c1">// numeric conversion between integer and float types</span>
@@ -3528,14 +3550,23 @@ one. Where two integer types meet (an operator, an assignment, an argument, a
 return, a range's ends), the narrower widens; when neither holds every value
 of the other (<code>int32</code> and <code>uint32</code>, <code>int64</code> and <code>uint64</code>), it is an error that
 says so.</p>
-<p><em>Coming in 1.0:</em> <code>unsafe_cast[T](val)</code>: the bits of a value read as
-another type of the same size (<code>float64</code> and <code>uint64</code>, say), inside
-<code>unsafe</code>.</p>
+<p><code>unsafe_cast[T](val)</code> reads the bits of a number as another number type of
+the same size (<code>float64</code> and <code>uint64</code>, say), inside <code>unsafe</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kd">func</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">int32</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">    </span><span class="kt">float64</span><span class="w"> </span><span class="n">f</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1.0</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">    </span><span class="kt">uint64</span><span class="w"> </span><span class="n">bits</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">    </span><span class="kr">unsafe</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="w">        </span><span class="n">bits</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">unsafe_cast</span><span class="p">[</span><span class="kt">uint64</span><span class="p">](</span><span class="n">f</span><span class="p">)</span><span class="w">   </span><span class="c1">// 4607182418800017408</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="w">    </span><span class="nf">println</span><span class="p">(</span><span class="s2">"</span><span class="si">{</span><span class="n">bits</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span>
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="p">}</span>
+</code></pre></div>
 <h2 id="type-aliases">Type aliases<a class="headerlink" href="#type-aliases" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kd">type</span><span class="w"> </span><span class="nc">Meters</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">float64</span>
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="kd">type</span><span class="w"> </span><span class="nc">NodeId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">uint64</span>
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="kd">type</span><span class="w"> </span><span class="nc">Index</span><span class="p">[</span><span class="nc">V</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">HashMap</span><span class="p">[</span><span class="kt">str</span><span class="p">,</span><span class="w"> </span><span class="nc">V</span><span class="p">]</span>
-<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="kr">pub</span><span class="w"> </span><span class="kd">type</span><span class="w"> </span><span class="nc">Edges</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">List</span><span class="p">[</span><span class="nc">NodeId</span><span class="p">]</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kd">type</span><span class="w"> </span><span class="nc">Meters</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">float64</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="kd">type</span><span class="w"> </span><span class="nc">NodeId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">uint64</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="kd">type</span><span class="w"> </span><span class="nc">Index</span><span class="p">[</span><span class="nc">V</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">HashMap</span><span class="p">[</span><span class="kt">str</span><span class="p">,</span><span class="w"> </span><span class="nc">V</span><span class="p">]</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="kr">pub</span><span class="w"> </span><span class="kd">type</span><span class="w"> </span><span class="nc">Edges</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">List</span><span class="p">[</span><span class="nc">NodeId</span><span class="p">]</span>
 </code></pre></div>
 <p>An alias is transparent: it names an existing type and is interchangeable
 with it. It is declared at module level, private unless <code>pub</code>, imported by

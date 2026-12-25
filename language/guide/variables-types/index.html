@@ -4011,8 +4011,9 @@ indices. For those, ask for wrapping explicitly with <code>wrapping_add</code>,
 <a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="kt">int64</span><span class="w"> </span><span class="n">first</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">numbers</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
 </code></pre></div>
 <p>Every index is bounds-checked: an index out of range stops the program instead
-of reading or writing memory it shouldn't. The C-style declaration
-<code>int64 numbers[5] = ...</code> is coming in 1.0.</p>
+of reading or writing memory it shouldn't. The C form <code>int64 numbers[5] = [..]</code>
+declares the same array, and <code>int64[5] zeros = zeroed()</code> sets every element
+to its type's zero.</p>
 <h2 id="nullable-types">Nullable types<a class="headerlink" href="#nullable-types" title="Permanent link">&para;</a></h2>
 <p>Any type <code>T</code> has a nullable form <code>T?</code> that holds either a value or <code>null</code>. The
 compiler will not let you use a <code>T?</code> as a <code>T</code> until you have ruled out null.</p>

@@ -3858,8 +3858,8 @@ optimized, stripped and anonymized (the binary reads as a generic C program).</p
 <a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="s2">    """</span>
 </code></pre></div>
 <p><strong>Mutable by default</strong>; <code>const</code> for immutability. Type aliases:
-<code>type Meters = float64</code>, <code>type Index[V] = HashMap[str, V]</code>. <em>(1.0)</em>:
-<code>auto n = 42</code>.</p>
+<code>type Meters = float64</code>, <code>type Index[V] = HashMap[str, V]</code>. <code>auto n = 42</code>
+takes the value's type.</p>
 <hr />
 <h2 id="functions">Functions<a class="headerlink" href="#functions" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kd">func</span><span class="w"> </span><span class="nf">add</span><span class="p">(</span><span class="kt">int32</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="kt">int32</span><span class="w"> </span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">int32</span><span class="w"> </span><span class="p">{</span>
@@ -3889,7 +3889,8 @@ optimized, stripped and anonymized (the binary reads as a generic C program).</p
 changes (ADR-0044 D1, from rc.10). <code>fn(mut T)-&gt;R</code> is the type of such a
 function.</p>
 <p><strong>Return values are must-use</strong>: use the result, <code>discard f()</code>, or mark the
-function <code>@ignore_discard</code>. <em>(1.0)</em>: tuples.</p>
+function <code>@ignore_discard</code>. Several results: <code>-&gt; (int32, str)</code>, <code>return (n,
+s)</code>, <code>(int32 n, str s) = f()</code>.</p>
 <hr />
 <h2 id="operators">Operators<a class="headerlink" href="#operators" title="Permanent link">&para;</a></h2>
 <table>
@@ -4043,7 +4044,8 @@ Color color = Color.Red
 <a id="__codelineno-4-30" name="__codelineno-4-30" href="#__codelineno-4-30"></a><span class="nc">Point</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">Point</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">x</span><span class="p">:</span><span class="w"> </span><span class="mf">1.0</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="p">:</span><span class="w"> </span><span class="mf">2.0</span><span class="w"> </span><span class="p">}</span>
 </code></pre></div>
 <p>Inside a method, <code>field</code> and <code>method()</code> mean <code>this.field</code> and <code>this.method()</code>.</p>
-<p><em>(1.0)</em>: generic enums. There is no implementation inheritance (ADR-0044
+<p>Generic enums: <code>enum Option[T] { Some(T), None }</code>; type arguments may be
+written out (<code>identity[int32](5)</code>). There is no implementation inheritance (ADR-0044
 D6, from rc.9): <code>class A : B</code>, <code>virtual</code>, <code>override</code>, <code>parent</code> and
 <code>protected</code> are refused; share behaviour with a trait's default methods.</p>
 <hr />
@@ -4078,8 +4080,8 @@ func close_log() -> void {
 </code></pre></div>
 <p><code>sizeof(T)</code> is the bytes a <code>T</code> takes in memory on the target, as C lays
 it out (<code>int64</code>; a struct's fields with their padding; a <code>str</code> is one
-pointer-sized word). <em>(1.0)</em>: <code>unsafe_cast[T](v)</code>, the same bits as another type of the same
-size, inside <code>unsafe</code>.</p>
+pointer-sized word). <code>unsafe_cast[T](v)</code> gives the same bits as another number
+type of the same size, inside <code>unsafe</code>.</p>
 <hr />
 <h2 id="nullable-types">Nullable types<a class="headerlink" href="#nullable-types" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="kt">str</span><span class="p">?</span><span class="w"> </span><span class="n">maybe</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span>
