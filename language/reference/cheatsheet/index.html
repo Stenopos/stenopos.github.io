@@ -4150,6 +4150,10 @@ when their owner leaves scope. Owning values move; <code>.clone()</code> copies;
 <td>Taint tracking</td>
 </tr>
 <tr>
+<td><code>@derive(Equal, Hash)</code></td>
+<td>On a struct: <code>==</code> and <code>!=</code>, and use as a map key or set member (ADR-0080)</td>
+</tr>
+<tr>
 <td><code>@requires(cond)</code> / <code>@ensures(cond)</code></td>
 <td>Contracts (<code>result</code> is the return value); several are joined with <code>&amp;&amp;</code></td>
 </tr>
