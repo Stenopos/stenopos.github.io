@@ -3857,14 +3857,22 @@ command. <code>tagma version</code> says exactly which build you have:
 <code>main</code> after it.</p>
 <p>From rc.10, <code>tagma toolchain install main</code> (or <code>release</code>) and
 <code>tagma toolchain update</code> install straight from a channel. Each channel's
-manifest is part of the registry index. It is signed by a toolchain key
-that the registry's root key approves, and the registry's signed snapshot
-covers it, so a manifest can't be forged, held back for more than a week,
-or replayed. tagma downloads the bundle for your machine with <code>curl</code> (or
-<code>wget</code>), checks its SHA-256 against the manifest before unpacking anything,
-and installs it the way <code>install --from</code> does: made, run and tested, then
-put in place. A build older than the one the channel already has is
-refused, and so is a manifest that names another channel.</p>
+manifest lives in its own repository, <code>Stenopos/toolchains</code>, apart from the
+package registry. It is signed by the same key that signs Stenopos's own
+packages, which the registry's root key approves. Each manifest carries a
+counter and an expiry date, and CI re-signs it daily, so a manifest can't be
+forged, held back for more than a week, or replayed: tagma refuses one that
+has expired, or one older than a manifest it has already seen. tagma
+downloads the bundle for your machine with <code>curl</code> (or <code>wget</code>), checks its
+SHA-256 against the manifest before unpacking anything, and installs it the
+way <code>install --from</code> does: made, run and tested, then put in place. A build
+older than the one the channel already has is refused, and so is a manifest
+that names another channel.</p>
+<p>To install from a copy of the manifests (a mirror, or a machine without the
+network), point <code>toolchains = "&lt;url or directory&gt;"</code> in
+<code>~/.config/stenopos/tagma.toml</code> (or <code>$STENOPOS_TOOLCHAINS_URL</code>) at it.
+<code>tagma toolchain verify &lt;dir&gt;</code> checks the manifests in a directory as
+<code>install</code> would.</p>
 <p>CI doesn't publish builds to the channels yet (ADR-0066). Until it does,
 <code>install --from</code> with a build of your own is the way to get <code>main</code>.</p>
 <h2 id="tab-completion">Tab completion<a class="headerlink" href="#tab-completion" title="Permanent link">&para;</a></h2>

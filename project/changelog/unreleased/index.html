@@ -3372,6 +3372,50 @@ follow <code>main</code> too, so what is listed here is documented but not yet i
 release you can install.</p>
 <h2 id="added">Added<a class="headerlink" href="#added" title="Permanent link">&para;</a></h2>
 <ul>
+<li><strong>The claims ledger</strong> (review RV-D7): <code>tests/claims/claims.toml</code> lists
+  every guarantee the docs make about the language, 16 of them, each with
+  the tests that show it. CI runs them all. It fails when a guarantee has no
+  test, when a test stops showing what it should, or when the docs'
+  Guarantees page and the ledger list different claims. A test of a value
+  used after it was sent on a channel is new.</li>
+<li><strong><code>--static</code></strong> (ADR-0043 §3.14), for <code>stenopos build</code> and <code>tagma build</code>:
+  the program and the runtime are linked statically against musl
+  (<code>x86_64-linux-musl</code>; needs <code>musl-gcc</code>, Debian's <code>musl-tools</code>). The
+  binary needs no library and no loader, and runs in an empty (<code>scratch</code>)
+  container: a release build of a program with a task, a channel and a map
+  is 80 KB. Every example builds and runs the same way. A program using
+  <code>std.tls</code> is refused for now: it needs OpenSSL built for musl. x86_64
+  only for now.</li>
+<li><strong><code>tagma toolchain install main|release</code>, <code>update</code> and <code>check</code></strong>
+  (ADR-0066 §4.4, §4.5): a toolchain installed from its channel. The
+  channel's manifest (<code>toolchain/&lt;channel&gt;.toml</code> in the registry index) is
+  signed by a toolchain key the registry's root approves. The snapshot
+  covers its hash, so it is fresh and can't be replayed. tagma downloads the
+  bundle for this machine with curl (or wget) and checks its SHA-256 before
+  unpacking it. It then installs the bundle as <code>install --from</code> does:
+  checked first (new, run, test), then renamed into place. It refuses a
+  build older than the channel's current one, and a manifest that names
+  another channel. <code>tagma registry check</code> checks the manifests and the new
+  <code>toolchain</code> key role. Builds aren't published to the channels yet: that
+  needs the toolchain key, approved by the root key.</li>
+<li><strong>The foreign-code ledger's check</strong> (ADR-0048 §3.7):
+  <code>scripts/ledger-check.sh</code>, run by CI on every build against the design
+  repository's FOREIGN-CODE.toml. It fails when the compiler or tagma needs
+  a library the ledger doesn't list, or when a compiled program needs more
+  or less than glibc (plus OpenSSL 3 for one using <code>std.tls</code>). It also fails
+  when the runtime's lines of C rise above the ceiling the ledger records.
+  On a tag, it fails a release bundle holding a file that isn't ours.</li>
+<li><strong><code>tagma mirror &lt;dir&gt; [&lt;ns/name&gt;...]</code></strong> (ADR-0049 §3.1): air-gapped use.
+  On a connected machine it writes a mirror: the checked registry index and
+  the files of every version of the named packages and what they depend on
+  (by default, what the project's Tagma.lock needs), stored by content hash.
+  On a machine with no network, <code>registry = "&lt;dir&gt;"</code> in
+  <code>~/.config/stenopos/tagma.toml</code> (or <code>/etc/stenopos/tagma.toml</code>, or
+  <code>STENOPOS_REGISTRY_URL</code>) makes every command take the index and every
+  package from the mirror and nothing from the network. Signatures and
+  hashes are checked as before; the index is checked as of when the mirror
+  was taken, so its snapshot may expire after that, and a mirror is never
+  replaced by one with an older index.</li>
 <li><strong><code>@noalloc</code></strong> (ADR-0047 §4.1): a function that never allocates on the
   heap, checked through every call (as <code>@pure</code> is for I/O). Building a
   struct or a string, making or growing a list or map, a copy, a <code>dyn</code> box,
@@ -3413,6 +3457,11 @@ release you can install.</p>
 </ul>
 <h2 id="changed">Changed<a class="headerlink" href="#changed" title="Permanent link">&para;</a></h2>
 <ul>
+<li><code>tagma dependency fetch</code> in a vendored project whose lock still fits
+  Tagma.toml no longer reaches for the registry: its packages are in
+  vendor/, checked by hash. A failed fetch of the index or a package now says
+  how to work without the network (<code>--offline</code>, <code>tagma dependency vendor</code>, a
+  mirror).</li>
 <li>The benchmark gate enforces peak heap against C (PLAN MP): a workload
   whose peak heap is more than 1.1x C's fails CI. Every workload has been at
   or under C's since rc.9 (worst: sort, 1.01x).</li>
