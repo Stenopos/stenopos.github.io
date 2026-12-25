@@ -3261,9 +3261,9 @@ semicolons, and it makes security part of the type system:</p>
   planned, not yet checked.</li>
 <li><strong>Taint tracking.</strong> For functions you mark <code>@tainted</code> (sources) and <code>@sink</code>,
   the compiler refuses a path from one to the other that doesn't pass a
-  <code>@sanitizer</code>. The standard library's own sources and sinks (arguments,
-  environment, stdin, files, sockets, the shell) are not marked yet; they
-  are planned for rc.10.</li>
+  <code>@sanitizer</code>. What comes from outside (arguments, the environment,
+  standard input, the network) is tainted without an annotation, and the
+  shell is a sink (from rc.10).</li>
 <li><strong>Effects and capabilities.</strong> A function declares what it may do
   (<code>@cap(File)</code>, <code>@cap(Network)</code>…), and the compiler holds it to that.</li>
 <li><strong>Constant-time secrets.</strong> <code>secret[T]</code> values cannot steer branches or

@@ -3773,6 +3773,10 @@ the function's contract, and a caller relies on them.</p>
 <td>It does no I/O, directly or through any call (the compiler checks). Other effects aren't declared: they follow from what a function does.</td>
 </tr>
 <tr>
+<td><code>@noalloc</code></td>
+<td>It never allocates on the heap, and nor does anything it calls: no struct, string, list or map is built, grown or copied. Checked through every call; for interrupt handlers and real-time code (ADR-0047).</td>
+</tr>
+<tr>
 <td><code>@no_return</code></td>
 <td>It never returns: a <code>return</code> in it is a compile error, and running off its end stops the program rather than continuing.</td>
 </tr>

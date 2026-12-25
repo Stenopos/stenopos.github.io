@@ -3594,9 +3594,9 @@ program must do itself:</p>
   that fails stops the connection instead of continuing unverified. A closed
   connection's handle is dead: using it again fails rather than reaching
   another connection. There is no client-certificate or server support yet.</li>
-<li><strong>Taint.</strong> Data read from a socket, a request or a response is not marked
-  tainted yet (see <a href="../../security/taint-tracking/">Taint tracking</a>); check it
-  before it reaches a shell, a path or a query.</li>
+<li><strong>Taint.</strong> Data read from a socket, a request or a response is tainted
+  (see <a href="../../security/taint-tracking/">Taint tracking</a>): it can't reach the
+  shell without <code>std.os.shell_quote</code>, and a path built from it warns.</li>
 </ul>
 <h2 id="built-into-every-str">Built into every <code>str</code><a class="headerlink" href="#built-into-every-str" title="Permanent link">&para;</a></h2>
 <p>No import needed:</p>

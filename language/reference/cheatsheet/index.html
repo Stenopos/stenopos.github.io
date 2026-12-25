@@ -4146,8 +4146,8 @@ when their owner leaves scope. Owning values move; <code>.clone()</code> copies;
 <td>No I/O, directly or through a call (checked; other effects are derived)</td>
 </tr>
 <tr>
-<td><code>@tainted</code> / <code>@sanitizer</code> / <code>@sink</code></td>
-<td>Taint tracking</td>
+<td><code>@tainted</code> / <code>@sanitizer</code> / <code>@sink</code> / <code>@sink(param)</code> / <code>@sink_warn(param)</code></td>
+<td>Taint tracking: a source, a sanitizer, a sink (all its parameters, or those named), a sink that warns</td>
 </tr>
 <tr>
 <td><code>@derive(Equal, Hash)</code></td>
@@ -4180,6 +4180,10 @@ when their owner leaves scope. Owning values move; <code>.clone()</code> copies;
 <tr>
 <td><code>@inline</code> / <code>@hot</code> / <code>@cold</code></td>
 <td>Inlining and code-placement hints</td>
+</tr>
+<tr>
+<td><code>@noalloc</code></td>
+<td>The function, and everything it calls, never allocates (checked)</td>
 </tr>
 <tr>
 <td><code>@no_return</code></td>

@@ -3342,6 +3342,13 @@ follow <code>main</code> too, so what is listed here is documented but not yet i
 release you can install.</p>
 <h2 id="added">Added<a class="headerlink" href="#added" title="Permanent link">&para;</a></h2>
 <ul>
+<li><strong><code>@noalloc</code></strong> (ADR-0047 §4.1): a function that never allocates on the
+  heap, checked through every call (as <code>@pure</code> is for I/O). Building a
+  struct or a string, making or growing a list or map, a copy, a <code>dyn</code> box,
+  a lock or channel, or a built-in that returns a new value allocates; the
+  error names the chain (<code>`slow` is @noalloc, but it may allocate: it calls
+  `helper`, which calls `label`, which formats a string</code>). For interrupt
+  handlers, real-time paths and kernel code.</li>
 <li><strong>Tuples</strong> (ADR-0042 §3.1, ADR-0082 L2): <code>(int32, str)</code> types, <code>(a, b)</code>
   values, <code>(int32 q, int32 r) = divmod(17, 5)</code>, and <code>for ((a, b) in pairs)</code>
   (<code>for (i, x in xs)</code> stays the index and the element). A tuple holds two to
@@ -3376,6 +3383,18 @@ release you can install.</p>
 </ul>
 <h2 id="changed">Changed<a class="headerlink" href="#changed" title="Permanent link">&para;</a></h2>
 <ul>
+<li><strong>Taint sources and sinks in std</strong> (ADR-0046 §2.2). What comes from
+  outside is tainted without an annotation: <code>arg</code>, <code>getenv</code>, <code>read_line</code>,
+  <code>read_stdin</code>, std.os's <code>args</code>/<code>arg_at</code>/<code>program_name</code>/<code>environ</code>, socket and
+  TLS reads, std.http's <code>HttpConn.next</code> and its client's responses, and
+  <code>std.fs.read_untrusted</code> (new; a program's own files stay trusted). The
+  shell (<code>exec</code>, <code>std.os.run</code>/<code>run_ok</code>) is a sink; a path given to a std.fs
+  function that writes or removes warns. New sanitizers: <code>std.os.shell_quote</code>,
+  <code>std.fs.base_name</code>, <code>std.http.url_encode</code>. <code>@sink(cmd)</code> checks only the
+  parameters it names and <code>@sink_warn(path)</code> warns instead of failing. Taint
+  now follows a value into a variable it is assigned to, a field or element
+  read from it, a string method's result, a copy and a struct built from it
+  (it was lost at each of those).</li>
 <li><strong>Visible mutation</strong> (ADR-0044 D1). A parameter is read-only unless it is
   declared <code>mut</code> (<code>func fill(mut List[int32] xs)</code>), and a call writes <code>mut</code>
   before each argument whose parameter is (<code>fill(mut xs)</code>); a method that
