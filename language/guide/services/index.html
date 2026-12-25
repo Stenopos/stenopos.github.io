@@ -3700,10 +3700,16 @@ time is stopped by two deadlines on whole messages: <code>head_timeout_ms</code>
 for the request line and headers, from their first byte) and
 <code>body_timeout_ms</code> (60 s for the body, from the end of the headers). A
 request that misses either is answered 408 and the connection is closed; 0
-turns a deadline off. Nothing yet caps how many connections are open at
-once: on the public internet, run the service behind a proxy or load
-balancer that does, or cap connections in your accept loop. A connection
-cap is planned.</p>
+turns a deadline off.</p>
+<p>From rc.10, <code>admit</code> and <code>release</code> cap how many connections a server holds
+open at once. Without a cap, enough clients that connect and then say
+nothing each hold a task until their read timeout. Keep the count in an
+<code>atomic[int32]</code> that the accept loop and the handlers share:
+- the accept loop calls <code>admit(open, 256, c)</code> for each new connection and
+  spawns its handler only when that returns true;
+- each handler calls <code>release(open)</code> after it closes its connection.</p>
+<p>A connection over the cap is answered <code>503 Service Unavailable</code> with
+<code>Retry-After: 1</code> and closed.</p>
 <p>A handler that throws ends the whole program
 (<a href="../error-handling/#an-error-nobody-catches">an error nobody catches</a>): catch
 errors around each request when one bad request shouldn't stop the service.</p>

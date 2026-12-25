@@ -3590,7 +3590,7 @@ release (pinned by <code>std.lock</code>). Import what you use by name:</p>
 </tr>
 <tr>
 <td><code>std.http</code></td>
-<td>HTTP/1.1 messages and server (<code>serve(conn, limits)</code>, keep-alive, size limits, a timeout per read, deadlines for the head and the body); <code>parse_url</code>, <code>parse_response</code></td>
+<td>HTTP/1.1 messages and server (<code>serve(conn, limits)</code>, keep-alive, size limits, a timeout per read, deadlines for the head and the body, a cap on open connections with <code>admit</code> and <code>release</code>); <code>parse_url</code>, <code>parse_response</code></td>
 <td>✓</td>
 </tr>
 <tr>
