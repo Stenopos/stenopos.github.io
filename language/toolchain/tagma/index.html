@@ -2156,6 +2156,8 @@
       
         
       
+        
+      
     
     
     
@@ -2219,6 +2221,34 @@
     
   
     Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../security/guarantees/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guarantees
   
 
     
@@ -3785,8 +3815,20 @@ on your <code>PATH</code>.</p>
 <td>The installed toolchains, the default, each channel's build, and what this project needs</td>
 </tr>
 <tr>
+<td><code>tagma toolchain install main\|release</code></td>
+<td>Install the channel's newest build, from its signed manifest (from rc.10; see below)</td>
+</tr>
+<tr>
 <td><code>tagma toolchain install --from &lt;prefix&gt;</code></td>
 <td>Install a toolchain built on this machine. It must make, run and test a new project before it is put in place</td>
+</tr>
+<tr>
+<td><code>tagma toolchain update [main\|release]</code></td>
+<td>Install the newest build of each channel you have installed (from rc.10)</td>
+</tr>
+<tr>
+<td><code>tagma toolchain check [main\|release]</code></td>
+<td>Say whether a channel has a newer build, installing nothing (from rc.10)</td>
 </tr>
 <tr>
 <td><code>tagma toolchain default &lt;name&gt;</code></td>
@@ -3813,9 +3855,18 @@ and tells you what to install. <code>--toolchain &lt;name&gt;</code> picks one f
 command. <code>tagma version</code> says exactly which build you have:
 <code>1.0.0-rc.8</code> is a release, <code>1.0.0-rc.8+main.20261221.5d64535</code> a build of
 <code>main</code> after it.</p>
-<p>Installing straight from a channel (<code>tagma toolchain install main</code>,
-<code>tagma toolchain update</code>) is coming next, once CI publishes signed builds
-of <code>main</code> (ADR-0066).</p>
+<p>From rc.10, <code>tagma toolchain install main</code> (or <code>release</code>) and
+<code>tagma toolchain update</code> install straight from a channel. Each channel's
+manifest is part of the registry index. It is signed by a toolchain key
+that the registry's root key approves, and the registry's signed snapshot
+covers it, so a manifest can't be forged, held back for more than a week,
+or replayed. tagma downloads the bundle for your machine with <code>curl</code> (or
+<code>wget</code>), checks its SHA-256 against the manifest before unpacking anything,
+and installs it the way <code>install --from</code> does: made, run and tested, then
+put in place. A build older than the one the channel already has is
+refused, and so is a manifest that names another channel.</p>
+<p>CI doesn't publish builds to the channels yet (ADR-0066). Until it does,
+<code>install --from</code> with a build of your own is the way to get <code>main</code>.</p>
 <h2 id="tab-completion">Tab completion<a class="headerlink" href="#tab-completion" title="Permanent link">&para;</a></h2>
 <div class="admonition info">
 <p class="admonition-title">New in rc.8</p>

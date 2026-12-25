@@ -1603,6 +1603,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#static-binaries" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Static binaries
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#bare-metal" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2062,6 +2073,8 @@
       
         
       
+        
+      
     
     
     
@@ -2125,6 +2138,34 @@
     
   
     Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../security/guarantees/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guarantees
   
 
     
@@ -3325,6 +3366,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#static-binaries" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Static binaries
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#bare-metal" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3387,6 +3439,8 @@
       
         
       
+        
+      
     
   
   
@@ -3403,6 +3457,10 @@
       </li>
       
       <li><a href="#what-you-need">What you need</a>
+        
+      </li>
+      
+      <li><a href="#static-binaries">Static binaries</a>
         
       </li>
       
@@ -3567,6 +3625,21 @@ not silently break.</p>
 </table>
 <p>If the toolchain is missing, the compiler names the missing cross compiler
 (for example <code>aarch64-linux-gnu-gcc</code>); the table above gives its package.</p>
+<h2 id="static-binaries">Static binaries<a class="headerlink" href="#static-binaries" title="Permanent link">&para;</a></h2>
+<p>From rc.10, <code>--static</code> builds one self-contained binary: the program and
+the runtime linked statically against musl (<code>x86_64-linux-musl</code>). It needs
+no C library and no dynamic loader, so it runs in an empty container (a
+<code>FROM scratch</code> image) or on any x86_64 Linux machine:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>stenopos<span class="w"> </span>build<span class="w"> </span>server.sten<span class="w"> </span>server<span class="w"> </span>--static<span class="w"> </span>--release
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>tagma<span class="w"> </span>build<span class="w"> </span>--static<span class="w"> </span>--release
+</code></pre></div>
+<p>It needs <code>musl-gcc</code> (Debian/Ubuntu: <code>musl-tools</code>). For now:
+- it builds for x86_64 only;
+- a program that uses <code>std.tls</code> is refused, because it would need OpenSSL
+  built for musl. That goes away once TLS is written in Stenopos.</p>
+<p>A static binary keeps the same hardening as any other build (full RELRO,
+non-executable stack, stack canaries), except that it isn't a PIE: it is
+loaded at the address it was linked for.</p>
 <h2 id="bare-metal">Bare metal<a class="headerlink" href="#bare-metal" title="Permanent link">&para;</a></h2>
 <p>Three more targets build for a board with no operating system:
 <code>x86_64-none</code>, <code>aarch64-none</code> and <code>riscv64-none</code>. There is no C library:
@@ -3579,8 +3652,8 @@ build</code> is the way to build one: see <a href="../../toolchain/tagma/#firmwa
 <h2 id="running-the-result">Running the result<a class="headerlink" href="#running-the-result" title="Permanent link">&para;</a></h2>
 <p>A cross-built binary runs on the real target device. To try it on your build
 machine, use an emulator:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>stenopos<span class="w"> </span>build<span class="w"> </span>main.sten<span class="w"> </span>app-arm64<span class="w"> </span>--target<span class="w"> </span>aarch64
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>qemu-aarch64-static<span class="w"> </span>-L<span class="w"> </span>/usr/aarch64-linux-gnu<span class="w"> </span>./app-arm64
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>stenopos<span class="w"> </span>build<span class="w"> </span>main.sten<span class="w"> </span>app-arm64<span class="w"> </span>--target<span class="w"> </span>aarch64
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>qemu-aarch64-static<span class="w"> </span>-L<span class="w"> </span>/usr/aarch64-linux-gnu<span class="w"> </span>./app-arm64
 </code></pre></div>
 <h2 id="notes">Notes<a class="headerlink" href="#notes" title="Permanent link">&para;</a></h2>
 <ul>
