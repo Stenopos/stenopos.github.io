@@ -3352,6 +3352,13 @@ release you can install.</p>
   <code>Result[T, E]</code>; a constructor takes the instance expected where it stands
   (a declaration's type, a parameter's, the return type), and <code>match</code> works
   on them as on any enum with payloads.</li>
+<li><strong><code>@derive(Equal, Hash)</code></strong> (ADR-0080 §3.4, the rest of ADR-0044 D9): a
+  struct that derives <code>Equal</code> has <code>==</code> and <code>!=</code>, comparing its fields in
+  order; one that also derives <code>Hash</code> is a <code>HashMap</code> key or <code>Set</code> member
+  (<code>HashMap[Point, int32]</code>, <code>Set[State]</code>), iterated back as the struct. A
+  field is an integer, <code>bool</code>, <code>str</code>, an enum or a struct that derives the
+  same; a <code>float64</code> compares but is not part of a key (NaN is not equal to
+  itself).</li>
 <li><strong>Type arguments written out</strong> (L9): <code>identity[int32](5)</code>,
   <code>Pair[int32, str] { .. }</code>. A generic struct's type arguments may be any
   type (<code>Pair[str, List[int32]]</code>), and a generic struct's instance may be a
