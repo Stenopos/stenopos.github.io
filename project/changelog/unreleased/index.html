@@ -3383,6 +3383,9 @@ release you can install.</p>
 </ul>
 <h2 id="changed">Changed<a class="headerlink" href="#changed" title="Permanent link">&para;</a></h2>
 <ul>
+<li>The benchmark gate enforces peak heap against C (PLAN MP): a workload
+  whose peak heap is more than 1.1x C's fails CI. Every workload has been at
+  or under C's since rc.9 (worst: sort, 1.01x).</li>
 <li><strong>Taint sources and sinks in std</strong> (ADR-0046 §2.2). What comes from
   outside is tainted without an annotation: <code>arg</code>, <code>getenv</code>, <code>read_line</code>,
   <code>read_stdin</code>, std.os's <code>args</code>/<code>arg_at</code>/<code>program_name</code>/<code>environ</code>, socket and

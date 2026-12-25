@@ -1580,6 +1580,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#working-without-a-network" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Working without a network
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#publishing" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3419,6 +3430,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#working-without-a-network" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Working without a network
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#publishing" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3513,6 +3535,8 @@
       
         
       
+        
+      
     
   
   
@@ -3541,6 +3565,10 @@
       </li>
       
       <li><a href="#vendoring">Vendoring</a>
+        
+      </li>
+      
+      <li><a href="#working-without-a-network">Working without a network</a>
         
       </li>
       
@@ -3705,7 +3733,10 @@ versions and rewrites the lock first (<code>tagma dependency fetch</code> does j
   same way); unset, there is no mirror.</li>
 <li><code>STENOPOS_CACHE</code> moves the cache. <code>STENOPOS_REGISTRY_URL</code> and
   <code>STENOPOS_REGISTRY_ROOT</code> (a file with the root public key) point tagma at
-  another registry, such as a private one.</li>
+  another registry, such as a private one; from rc.10, <code>registry = "..."</code>
+  in <code>~/.config/stenopos/tagma.toml</code> or <code>/etc/stenopos/tagma.toml</code> does
+  the same, and either can name a mirror (see
+  <a href="#working-without-a-network">Working without a network</a>).</li>
 </ul>
 <h2 id="vendoring">Vendoring<a class="headerlink" href="#vendoring" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="gp">$ </span>tagma<span class="w"> </span>dependency<span class="w"> </span>vendor
@@ -3715,16 +3746,52 @@ versions and rewrites the lock first (<code>tagma dependency fetch</code> does j
 <code>vendor/&lt;namespace&gt;/&lt;name&gt;/&lt;version&gt;</code>. A project with a <code>vendor/</code> directory
 builds from it alone, with no network and no cache, and still checks each
 package against the content hash in <code>Tagma.lock</code>, so an edited vendored file
-is refused. <code>add</code>, <code>remove</code> and <code>update</code> keep <code>vendor/</code> in step.</p>
+is refused. <code>add</code>, <code>remove</code> and <code>update</code> keep <code>vendor/</code> in step. From
+rc.10, <code>tagma dependency fetch</code> in a vendored project whose <code>Tagma.lock</code>
+still fits <code>Tagma.toml</code> doesn't reach for the registry either.</p>
+<h2 id="working-without-a-network">Working without a network<a class="headerlink" href="#working-without-a-network" title="Permanent link">&para;</a></h2>
+<p>From rc.10, a machine with no network (an air-gapped site, a ship, a lab)
+uses a <strong>mirror</strong> of the registry, made on a connected machine:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="gp">$ </span>tagma<span class="w"> </span>mirror<span class="w"> </span>/media/usb/stenopos-mirror
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="go">    Mirrored the index (snapshot 412) and 3 package version(s), 3 new, into /media/usb/stenopos-mirror</span>
+</code></pre></div>
+<p>Run in a project, <code>tagma mirror &lt;dir&gt;</code> takes what its <code>Tagma.lock</code> needs.
+Naming packages (<code>tagma mirror &lt;dir&gt; stenopos/json stenopos/dotenv</code>) takes
+every version of each, and of what they depend on, instead. The directory
+holds:</p>
+<ul>
+<li><code>registry/</code>: the index, checked before it is copied, as a git repository;</li>
+<li><code>src/&lt;hash&gt;/</code>: each package version's files, by content hash;</li>
+<li><code>MIRROR.toml</code>: when it was taken, and the index snapshot's counter.</li>
+</ul>
+<p>Writing to the same directory again adds what is new. A mirror is never
+replaced by one with an older index.</p>
+<p>On the machine with no network, name the mirror as the registry, in
+<code>~/.config/stenopos/tagma.toml</code> (or <code>/etc/stenopos/tagma.toml</code> for every
+user, or <code>STENOPOS_REGISTRY_URL</code>):</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="n">registry</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"/srv/stenopos-mirror"</span>
+</code></pre></div>
+<p>From then on every tagma command takes the index and every package from
+the mirror, and nothing from the network. The checks don't change:
+- The index must chain to the root key.
+- Each package's files must match the content hash in <code>Tagma.lock</code>.
+- A snapshot older than one already seen is refused.</p>
+<p>One rule does change: the index is checked as of when the mirror was
+taken. Its snapshot may expire after that, which is the point of a mirror.
+A package the mirror lacks is named in the error, and the way to add it is
+to run <code>tagma mirror</code> again on a connected machine.</p>
+<p>When the network is unreachable and no mirror is set, the error names the
+ways to work without it: <code>--offline</code> with the cache from an earlier fetch,
+<code>tagma dependency vendor</code>, or a mirror.</p>
 <h2 id="publishing">Publishing<a class="headerlink" href="#publishing" title="Permanent link">&para;</a></h2>
 <p>A package is a library (<code>src/lib.sten</code>) with a namespace and a repository
 in <code>Tagma.toml</code>:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="k">[package]</span>
-<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"dotenv"</span>
-<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="n">namespace</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"stenopos"</span>
-<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="n">version</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"1.0.0"</span>
-<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="n">edition</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"2026"</span>
-<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="n">repository</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"https://github.com/Stenopos/dotenv"</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="k">[package]</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"dotenv"</span>
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="n">namespace</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"stenopos"</span>
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="n">version</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"1.0.0"</span>
+<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="n">edition</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"2026"</span>
+<a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a><span class="n">repository</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"https://github.com/Stenopos/dotenv"</span>
 </code></pre></div>
 <p>To release a version, raise <code>version</code>, commit, and tag the commit
 <code>v&lt;version&gt;</code>. The package's CI then runs <code>tagma publish</code>, which:</p>
@@ -3763,10 +3830,10 @@ revoked. Because the registry only accepts entries dated the day they are
 published, a stolen key can't slip in a version dated before its
 revocation.</p>
 <h3 id="what-a-packages-code-uses">What a package's code uses<a class="headerlink" href="#what-a-packages-code-uses" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="gp">$ </span>tagma<span class="w"> </span>caps
-<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="go">caps = ["File"]</span>
-<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="gp">$ </span>tagma<span class="w"> </span>check<span class="w"> </span>--allow<span class="w"> </span>none
-<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="go">error[E0400]: this function's `@cap(File)` needs the File capability, but this package is granted no capabilities</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="gp">$ </span>tagma<span class="w"> </span>caps
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="go">caps = ["File"]</span>
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="gp">$ </span>tagma<span class="w"> </span>check<span class="w"> </span>--allow<span class="w"> </span>none
+<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="go">error[E0400]: this function's `@cap(File)` needs the File capability, but this package is granted no capabilities</span>
 </code></pre></div>
 <p><code>tagma check --allow &lt;A,B&gt;</code> holds every file of the package to those
 capabilities, exactly as a project's grant would. <code>tagma caps</code> finds the
@@ -3799,6 +3866,10 @@ smallest set the package compiles within: what its registry entry records.</p>
 <tr>
 <td><code>tagma dependency vendor</code></td>
 <td>Copy the packages into <code>vendor/</code> for builds with no network</td>
+</tr>
+<tr>
+<td><code>tagma mirror &lt;dir&gt; [&lt;ns/name&gt;...]</code></td>
+<td>Write a registry mirror for machines with no network (from rc.10; see <a href="#working-without-a-network">Working without a network</a>)</td>
 </tr>
 <tr>
 <td><code>tagma caps</code></td>
