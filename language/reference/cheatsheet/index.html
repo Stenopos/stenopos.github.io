@@ -3857,7 +3857,7 @@ optimized, stripped and anonymized (the binary reads as a generic C program).</p
 <a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="s2">    indent dropped</span>
 <a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="s2">    """</span>
 </code></pre></div>
-<p><strong>Mutable by default</strong>; <code>const</code> for immutability. Type aliases:
+<p><strong>Locals are mutable</strong>, parameters read-only unless <code>mut</code>; <code>const</code> for immutability. Type aliases:
 <code>type Meters = float64</code>, <code>type Index[V] = HashMap[str, V]</code>. <code>auto n = 42</code>
 takes the value's type.</p>
 <hr />
@@ -4070,7 +4070,8 @@ func close_log() -> void {
 <a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a><span class="k">defer</span><span class="w"> </span><span class="nf">close_log</span><span class="p">()</span><span class="w">           </span><span class="c1">// runs when the block exits, by any path</span>
 <a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a><span class="nf">throw</span><span class="p">(</span><span class="s2">"something failed"</span><span class="p">)</span>
 </code></pre></div>
-<p>No <code>?</code> operator. <em>(1.0)</em>: typed errors and several <code>catch</code> clauses.</p>
+<p>No <code>?</code> operator. A <code>try</code> takes several <code>catch</code> clauses, tried in order: <code>catch
+(NetError e)</code> before <code>catch (Error e)</code> handles a network failure first.</p>
 <hr />
 <h2 id="casts">Casts<a class="headerlink" href="#casts" title="Permanent link">&para;</a></h2>
 <!-- given: int32 x = 7 -->
@@ -4157,6 +4158,14 @@ when their owner leaves scope. Owning values move; <code>.clone()</code> copies;
 <td>Wipe the value's memory when it is freed</td>
 </tr>
 <tr>
+<td><code>@secret</code></td>
+<td>The value may not decide a branch (that would leak it through timing)</td>
+</tr>
+<tr>
+<td><code>@keeps(param)</code></td>
+<td>The function keeps that parameter (a callback, say) past the call</td>
+</tr>
+<tr>
 <td><code>@ignore_discard</code></td>
 <td>Callers may drop the return value</td>
 </tr>
@@ -4175,6 +4184,14 @@ when their owner leaves scope. Owning values move; <code>.clone()</code> copies;
 <tr>
 <td><code>@section("name")</code></td>
 <td>Place the function in a linker section</td>
+</tr>
+<tr>
+<td><code>@naked</code></td>
+<td>No prologue or epilogue (start-up code such as <code>_start</code>)</td>
+</tr>
+<tr>
+<td><code>@interrupt</code></td>
+<td>A function the hardware runs: no result, no parameters or the <code>Board</code></td>
 </tr>
 <tr>
 <td><code>@module_init</code> / <code>@module_exit</code></td>

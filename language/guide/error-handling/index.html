@@ -3581,9 +3581,8 @@ matches nothing (and the error goes on to the next handler out).</p>
 in <code>main</code> or in any Hemerodrome (a <code>spawn</code>ed task). The program prints</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>stenopos: uncaught exception in a task: NetError: connect db:5432: connection refused
 </code></pre></div>
-<p>(An error of kind <code>Error</code>, what <code>throw("...")</code> raises, prints just its
-message.)</p>
-<p>on stderr, flushes what it had printed, and exits with code <strong>70</strong>. It does
+<p>on stderr, flushes what it had printed, and exits with code <strong>70</strong>. (An
+error of kind <code>Error</code>, what <code>throw("...")</code> raises, prints just its message.) It does
 not carry on with one task silently gone: a server whose request handler
 throws stops, so a supervisor (Kubernetes, systemd) restarts it and the
 failure shows. To keep running, catch the error where you can handle it,

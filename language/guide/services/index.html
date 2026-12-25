@@ -3489,7 +3489,8 @@
 <p>A service is a program that runs until it is told to stop: it answers
 requests, does work in the background, and finishes cleanly when Kubernetes
 (or systemd, or Ctrl-C) says so. This page builds one and explains each
-part. Everything here is in the standard library from <strong>rc.7</strong>.</p>
+part. Everything here is in the standard library from <strong>rc.7</strong>, and sockets
+carry <code>bytes</code> from <strong>rc.9</strong>.</p>
 <h2 id="the-whole-service">The whole service<a class="headerlink" href="#the-whole-service" title="Permanent link">&para;</a></h2>
 <p>An HTTP endpoint that queues jobs, a worker that does them one at a time,
 health probes, and a clean stop on SIGTERM:</p>

@@ -1360,17 +1360,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#trying-whats-on-main" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Trying what's on main
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#how-the-compiler-is-built" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3347,17 +3336,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#trying-whats-on-main" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Trying what's on main
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#how-the-compiler-is-built" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3409,8 +3387,6 @@
       
         
       
-        
-      
     
   
   
@@ -3431,10 +3407,6 @@
       </li>
       
       <li><a href="#check-the-install">Check the install</a>
-        
-      </li>
-      
-      <li><a href="#trying-whats-on-main">Trying what's on main</a>
         
       </li>
       
@@ -3541,25 +3513,14 @@ your <code>PATH</code>:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>tagma<span class="w"> </span>version
 <a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>stenopos<span class="w"> </span>version
 </code></pre></div>
-<h2 id="trying-whats-on-main">Trying what's on main<a class="headerlink" href="#trying-whats-on-main" title="Permanent link">&para;</a></h2>
-<p>To try work that isn't released yet, build Syntagma's <code>main</code> from source
-beside the release you have. From a checkout of
-<a href="https://github.com/Stenopos/Syntagma">Syntagma</a> (with
-<a href="https://github.com/Stenopos/std">std</a> next to it):</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>scripts/install-main.sh<span class="w">                 </span><span class="c1"># into ~/.local/stenopos-main</span>
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="nb">export</span><span class="w"> </span><span class="nv">PATH</span><span class="o">=</span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/.local/stenopos-main/bin:</span><span class="nv">$PATH</span><span class="s2">"</span>
-</code></pre></div>
-<p>It builds with your installed release's compiler as the seed, and the new
-toolchain must build, run and test a new project before it replaces an
-older build, so a failed build leaves the last one working. Run it again
-to update; it does nothing when <code>main</code> hasn't moved. Take the directory
-off <code>PATH</code> to go back to the release.</p>
 <h2 id="how-the-compiler-is-built">How the compiler is built<a class="headerlink" href="#how-the-compiler-is-built" title="Permanent link">&para;</a></h2>
 <p>The compiler is written in Stenopos and builds itself. Each release also
 publishes the <em>seed</em> compiler that its bootstrap starts from
 (<code>stenopos-bootstrap-seed-x86_64</code>), and every build checks that the
-compiler, rebuilt by itself, produces identical output. The source is on
-<a href="https://github.com/Stenopos/Syntagma">GitHub</a>, under MIT OR Apache-2.0.</p>
+compiler, rebuilt by itself, produces identical output. The compiler's source
+is hosted privately; the release binaries, the installer, the standard
+library, the examples and this documentation are public, under MIT OR
+Apache-2.0.</p>
 <h2 id="next-steps">Next steps<a class="headerlink" href="#next-steps" title="Permanent link">&para;</a></h2>
 <ul>
 <li><a href="../hello-world/">Hello World</a></li>

@@ -3162,6 +3162,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#added" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Added
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#changed" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3234,6 +3245,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#added" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Added
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#changed" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3277,12 +3299,18 @@
       
         
       
+        
+      
     
   
   
   <nav class="sten-toc">
     <h3 class="sten-toc__title">Table of Contents</h3>
     <ul class="sten-toc__list">
+      
+      <li><a href="#added">Added</a>
+        
+      </li>
       
       <li><a href="#changed">Changed</a>
         
@@ -3309,8 +3337,36 @@ the standard library) since its last release. It is read from the
 <code>[Unreleased]</code> section of Syntagma's changelog on its main branch, every time
 this site is built (at least nightly), so it is never behind. Each entry moves
 to that release's <a href="../syntagma/">changelog post</a> when the release ships.</p>
-<p>Until then these are on <code>main</code>, not in a release: the rest of these docs
-describe the latest release.</p>
+<p>Until then these are on <code>main</code>, not in a release. The rest of these docs
+follow <code>main</code> too, so what is listed here is documented but not yet in a
+release you can install.</p>
+<h2 id="added">Added<a class="headerlink" href="#added" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Tuples</strong> (ADR-0042 §3.1, ADR-0082 L2): <code>(int32, str)</code> types, <code>(a, b)</code>
+  values, <code>(int32 q, int32 r) = divmod(17, 5)</code>, and <code>for ((a, b) in pairs)</code>
+  (<code>for (i, x in xs)</code> stays the index and the element). A tuple holds two to
+  six values; it is a struct of the core (<code>Tuple2</code>..<code>Tuple6</code>, fields <code>_0</code>..)
+  that a program gets only when it writes one. A tuple value takes the type
+  expected where it stands, or else its values' types.</li>
+<li><strong>Generic enums</strong> (PLAN M5 L9): <code>enum Option[T] { Some(T), None }</code> and
+  <code>Result[T, E]</code>; a constructor takes the instance expected where it stands
+  (a declaration's type, a parameter's, the return type), and <code>match</code> works
+  on them as on any enum with payloads.</li>
+<li><strong>Type arguments written out</strong> (L9): <code>identity[int32](5)</code>,
+  <code>Pair[int32, str] { .. }</code>. A generic struct's type arguments may be any
+  type (<code>Pair[str, List[int32]]</code>), and a generic struct's instance may be a
+  list's element or a struct's field.</li>
+<li><strong><code>auto</code></strong> (ADR-0042 §3.1): <code>auto n = 42</code> takes the value's type; a value
+  with no type of its own (<code>null</code>, an empty <code>list_new()</code>) is an error.</li>
+<li><strong><code>unsafe_cast[T](v)</code></strong> (ADR-0042 §5): the bits of a number read as another
+  number type of the same size (<code>float64</code> and <code>uint64</code>), inside <code>unsafe</code>.</li>
+<li><strong>C-style array declarations</strong> <code>int64 numbers[5] = [..]</code>, and
+  <code>int32[4] a = zeroed()</code> for an array (every element its type's zero).</li>
+<li><strong><code>with (File f = create(path)) { .. }</code></strong>: <code>with</code> takes any value with a
+  <code>close()</code> method and closes it when the block ends, on every path; std.fs
+  has <code>File</code> (<code>open</code>, <code>create</code>, <code>open_append</code>; <code>read_line</code>, <code>read_all</code>,
+  <code>write</code>, <code>close</code>) for a file read or written a part at a time.</li>
+</ul>
 <h2 id="changed">Changed<a class="headerlink" href="#changed" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong>Visible mutation</strong> (ADR-0044 D1). A parameter is read-only unless it is
@@ -3340,6 +3396,8 @@ describe the latest release.</p>
 </ul>
 <h2 id="fixed">Fixed<a class="headerlink" href="#fixed" title="Permanent link">&para;</a></h2>
 <ul>
+<li>A <code>bool</code> array's elements are <code>bool</code>s: <code>println("{flags[0]}")</code> printed
+  <code>0</code> or <code>1</code>, not <code>false</code> or <code>true</code>.</li>
 <li>A call of a generic function was not seen by the borrow checks: passing
   the same list twice to a generic function that changes it compiled, and
   growing the list a loop walks through one left the loop variable pointing

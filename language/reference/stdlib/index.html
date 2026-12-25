@@ -3430,7 +3430,7 @@ release (pinned by <code>std.lock</code>). Import what you use by name:</p>
 </tr>
 <tr>
 <td><code>std.convert</code></td>
-<td>Primitives to and from strings: parse_int, is_int, …_to_str</td>
+<td>Primitives to and from strings: <code>parse_int32</code>, <code>parse_int64</code>, <code>parse_int_base</code> (null when not a number), <code>is_int</code>, <code>…_to_str</code></td>
 <td>✓</td>
 </tr>
 <tr>
@@ -3445,12 +3445,12 @@ release (pinned by <code>std.lock</code>). Import what you use by name:</p>
 </tr>
 <tr>
 <td><code>std.bytes</code></td>
-<td>Byte buffers: building, little/big-endian reads and writes</td>
+<td>Byte lists (<code>List[int32]</code>, each 0-255; the built-in <code>bytes</code> type is separate): building, little/big-endian reads and writes</td>
 <td>✓</td>
 </tr>
 <tr>
 <td><code>std.hex</code>, <code>std.base64</code></td>
-<td>Encoding and decoding byte buffers</td>
+<td>Encoding and decoding byte lists (<code>List[int32]</code>)</td>
 <td>✓</td>
 </tr>
 <tr>
@@ -3623,8 +3623,9 @@ character from an ASCII value, 0-127 (past it, a <code>Utf8Error</code>).</p>
 <a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="kt">str</span><span class="w"> </span><span class="n">loud</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">to_upper</span><span class="p">(</span><span class="n">s</span><span class="p">)</span>
 <a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="kt">str</span><span class="w"> </span><span class="n">owl</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">from_code_point</span><span class="p">(</span><span class="mh">0x1F989</span><span class="p">)</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="s2">""</span><span class="w">   </span><span class="c1">// a Unicode character as UTF-8 (null if not one)</span>
 </code></pre></div>
-<p><code>std.bytes.to_str</code> turns a byte list back into a string (any bytes), the
-inverse of <code>std.bytes.from_str</code>.</p>
+<p><code>std.bytes.to_str</code> turns a byte list back into a string, and throws a
+<code>Utf8Error</code> for bytes that are not UTF-8 text; it is the inverse of
+<code>std.bytes.from_str</code>.</p>
 <p>After <code>import std.string</code> its functions are also methods on <code>str</code>, and so
 is a function imported from it by name: <code>s.m(x)</code> calls <code>m(s, x)</code>. Without
 the import, the method form is an error that names it (ADR-0042).</p>
