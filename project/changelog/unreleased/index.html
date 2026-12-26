@@ -3372,6 +3372,14 @@ follow <code>main</code> too, so what is listed here is documented but not yet i
 release you can install.</p>
 <h2 id="added">Added<a class="headerlink" href="#added" title="Permanent link">&para;</a></h2>
 <ul>
+<li><strong><code>stenopos doc --html</code> and <code>tagma doc --html</code></strong>: the public API as one
+  self-contained page (no scripts, nothing fetched from elsewhere), with a
+  contents list linking each item, light or dark to match the reader.
+  <code>tagma doc --html</code> writes <code>target/doc/&lt;name&gt;.html</code>.</li>
+<li><strong>A failed contract says where</strong>: a precondition names the <code>@requires</code>
+  line and its function (<code>at src/main.sten:1 (in factorial)</code>), a
+  postcondition the <code>return</code> it checked. Before, a failed <code>@requires</code> said
+  only "precondition failed". Two run-fail tests keep it so.</li>
 <li><strong>The claims ledger</strong> (review RV-D7): <code>tests/claims/claims.toml</code> lists
   every guarantee the docs make about the language, 16 of them, each with
   the tests that show it. CI runs them all. It fails when a guarantee has no

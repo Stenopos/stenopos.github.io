@@ -3578,7 +3578,12 @@ functions, structs, enums, traits, and type aliases, with full signatures and
 the prose from their <code>///</code> doc comments.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>stenopos<span class="w"> </span>doc<span class="w"> </span>src/vector.sten<span class="w">              </span><span class="c1"># print to stdout</span>
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>stenopos<span class="w"> </span>doc<span class="w"> </span>src/vector.sten<span class="w"> </span>-o<span class="w"> </span>vector.md<span class="w"> </span><span class="c1"># write a file</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>stenopos<span class="w"> </span>doc<span class="w"> </span>--html<span class="w"> </span>src/vector.sten<span class="w"> </span>-o<span class="w"> </span>vector.html<span class="w">   </span><span class="c1"># a page (from rc.10)</span>
 </code></pre></div>
+<p><code>--html</code> writes the same reference as one self-contained page: no scripts
+and nothing fetched from elsewhere, with a contents list linking each item,
+in light or dark to match the reader's setting. <code>tagma doc --html</code> writes
+<code>target/doc/&lt;name&gt;.html</code>.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="c1">/// Computes the area of a circle given its radius.</span>
 <a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="kr">pub</span><span class="w"> </span><span class="kd">func</span><span class="w"> </span><span class="nf">circle_area</span><span class="p">(</span><span class="kt">float64</span><span class="w"> </span><span class="n">radius</span><span class="p">)</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">float64</span><span class="w"> </span><span class="p">{</span>
 <a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mf">3.14159</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">radius</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">radius</span>
