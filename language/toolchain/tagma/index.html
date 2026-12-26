@@ -3819,6 +3819,10 @@ on your <code>PATH</code>.</p>
 <td>Install the channel's newest build, from its signed manifest (from rc.10; see below)</td>
 </tr>
 <tr>
+<td><code>tagma toolchain install main@&lt;version&gt;</code></td>
+<td>Install a recent build of <code>main</code> (by version or commit) or a release (<code>release@&lt;version&gt;</code>), while its channel keeps it (from rc.10)</td>
+</tr>
+<tr>
 <td><code>tagma toolchain install --from &lt;prefix&gt;</code></td>
 <td>Install a toolchain built on this machine. It must make, run and test a new project before it is put in place</td>
 </tr>
@@ -3868,13 +3872,20 @@ SHA-256 against the manifest before unpacking anything, and installs it the
 way <code>install --from</code> does: made, run and tested, then put in place. A build
 older than the one the channel already has is refused, and so is a manifest
 that names another channel.</p>
-<p>To install from a copy of the manifests (a mirror, or a machine without the
-network), point <code>toolchains = "&lt;url or directory&gt;"</code> in
-<code>~/.config/stenopos/tagma.toml</code> (or <code>$STENOPOS_TOOLCHAINS_URL</code>) at it.
+<p>Each manifest also lists earlier builds whose bundles are still
+published: the last 9 builds of <code>main</code> (the newest 10 are kept) and every
+release. <code>tagma toolchain install main@1.0.0-rc.9+main.20261226.a328563</code>
+(or <code>main@a328563</code>, or <code>release@1.0.0-rc.10</code>) installs one of them, beside
+the others.</p>
+<p>A <a href="../packages/#working-without-a-network">registry mirror</a> carries the
+channels too, so with <code>registry</code> set to a mirror, <code>install</code> and <code>update</code>
+work with no network. To read the manifests from somewhere else, point
+<code>toolchains = "&lt;url or directory&gt;"</code> in <code>~/.config/stenopos/tagma.toml</code> (or
+<code>$STENOPOS_TOOLCHAINS_URL</code>) at it.
 <code>tagma toolchain verify &lt;dir&gt;</code> checks the manifests in a directory as
 <code>install</code> would.</p>
-<p>CI doesn't publish builds to the channels yet (ADR-0066). Until it does,
-<code>install --from</code> with a build of your own is the way to get <code>main</code>.</p>
+<p>CI publishes every green build of <code>main</code> to the <code>main</code> channel, and each
+release to <code>release</code>.</p>
 <h2 id="tab-completion">Tab completion<a class="headerlink" href="#tab-completion" title="Permanent link">&para;</a></h2>
 <div class="admonition info">
 <p class="admonition-title">New in rc.8</p>

@@ -3792,6 +3792,10 @@ holds:</p>
 <ul>
 <li><code>registry/</code>: the index, checked before it is copied, as a git repository;</li>
 <li><code>src/&lt;hash&gt;/</code>: each package version's files, by content hash;</li>
+<li><code>toolchains/</code>: the toolchain channels' signed manifests and this
+  machine's bundle of each channel's current build, so the machine with no
+  network can install and update tagma too (<code>--no-toolchains</code> leaves them
+  out);</li>
 <li><code>MIRROR.toml</code>: when it was taken, and the index snapshot's counter.</li>
 </ul>
 <p>Writing to the same directory again adds what is new. A mirror is never
@@ -3802,12 +3806,14 @@ user, or <code>STENOPOS_REGISTRY_URL</code>):</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="n">registry</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"/srv/stenopos-mirror"</span>
 </code></pre></div>
 <p>From then on every tagma command takes the index and every package from
-the mirror, and nothing from the network. The checks don't change:
+the mirror, and nothing from the network. <code>tagma toolchain install main</code>
+(or <code>release</code>, or <code>update</code>) installs from the mirror's <code>toolchains/</code> the
+same way. The checks don't change:
 - The index must chain to the root key.
 - Each package's files must match the content hash in <code>Tagma.lock</code>.
 - A snapshot older than one already seen is refused.</p>
-<p>One rule does change: the index is checked as of when the mirror was
-taken. Its snapshot may expire after that, which is the point of a mirror.
+<p>One rule does change: the index, and the toolchain manifests, are checked
+as of when the mirror was taken. Its snapshot may expire after that, which is the point of a mirror.
 A package the mirror lacks is named in the error, and the way to add it is
 to run <code>tagma mirror</code> again on a connected machine.</p>
 <p>When the network is unreachable and no mirror is set, the error names the
@@ -3899,7 +3905,7 @@ smallest set the package compiles within: what its registry entry records.</p>
 </tr>
 <tr>
 <td><code>tagma mirror &lt;dir&gt; [&lt;ns/name&gt;...]</code></td>
-<td>Write a registry mirror for machines with no network (from rc.10; see <a href="#working-without-a-network">Working without a network</a>)</td>
+<td>Write a registry mirror, with the toolchain channels, for machines with no network (from rc.10; see <a href="#working-without-a-network">Working without a network</a>)</td>
 </tr>
 <tr>
 <td><code>tagma caps</code></td>

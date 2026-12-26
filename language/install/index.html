@@ -3463,10 +3463,10 @@
 <h2 id="the-installer-recommended">The installer (recommended)<a class="headerlink" href="#the-installer-recommended" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>curl<span class="w"> </span>-fsSL<span class="w"> </span>https://raw.githubusercontent.com/Stenopos/Syntagma/main/install.sh<span class="w"> </span><span class="p">|</span><span class="w"> </span>sh
 </code></pre></div>
-<p>The installer finds your CPU architecture, downloads the newest
-<strong>Syntagma</strong> release (pre-releases included), <strong>checks its signature</strong>
-against the Stenopos release key built into the installer, checks the
-SHA-256 checksum, and installs:</p>
+<p>The installer finds your CPU architecture (x86_64, aarch64, armv7,
+ppc64le, riscv64 or s390x), downloads the newest <strong>Syntagma</strong> release
+(pre-releases included), <strong>checks its signatures</strong>, checks the SHA-256
+checksum, and installs:</p>
 <table>
 <thead>
 <tr>
@@ -3491,6 +3491,14 @@ SHA-256 checksum, and installs:</p>
 </table>
 <p>Both commands find the runtime and library beside themselves, so nothing
 needs configuring.</p>
+<p>Two signatures are checked, each against a key built into the installer:
+- The channel's manifest, which names the build and its SHA-256, signed by
+  the key that signs Stenopos's packages (checked with <code>ssh-keygen</code>, from
+  OpenSSH 8.1). This is the same manifest <code>tagma toolchain install</code> uses.
+- For a release, its <code>SHA256SUMS</code>, signed by the Stenopos release key
+  (checked with <code>gpg</code>).</p>
+<p>A check whose tool is missing is skipped with a warning, unless
+<code>STENOPOS_REQUIRE_SIGNATURE=1</code> is set.</p>
 <table>
 <thead>
 <tr>
@@ -3500,8 +3508,12 @@ needs configuring.</p>
 </thead>
 <tbody>
 <tr>
+<td><code>STENOPOS_CHANNEL=main</code></td>
+<td>Install the newest build of <code>main</code> instead of a release (from rc.10)</td>
+</tr>
+<tr>
 <td><code>STENOPOS_VERSION=v1.0.0-rc.9</code></td>
-<td>Install a specific release</td>
+<td>Install a specific release, or with <code>STENOPOS_CHANNEL=main</code> a recent build of <code>main</code> by its version or commit</td>
 </tr>
 <tr>
 <td><code>STENOPOS_INSTALL=$HOME/.local/bin</code></td>
@@ -3509,7 +3521,11 @@ needs configuring.</p>
 </tr>
 <tr>
 <td><code>STENOPOS_REQUIRE_SIGNATURE=1</code></td>
-<td>Refuse to install if <code>gpg</code> is missing and the signature can't be checked</td>
+<td>Refuse to install if <code>ssh-keygen</code> or (for a release) <code>gpg</code> is missing and a signature can't be checked</td>
+</tr>
+<tr>
+<td><code>STENOPOS_TOOLCHAINS_URL=&lt;url&gt;</code></td>
+<td>Read the channel manifests from a mirror or a copy</td>
 </tr>
 </tbody>
 </table>

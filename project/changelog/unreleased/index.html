@@ -3388,16 +3388,45 @@ release you can install.</p>
   only for now.</li>
 <li><strong><code>tagma toolchain install main|release</code>, <code>update</code> and <code>check</code></strong>
   (ADR-0066 §4.4, §4.5): a toolchain installed from its channel. The
-  channel's manifest (<code>toolchain/&lt;channel&gt;.toml</code> in the registry index) is
-  signed by a toolchain key the registry's root approves. The snapshot
-  covers its hash, so it is fresh and can't be replayed. tagma downloads the
+  channel's manifest (<code>&lt;channel&gt;.toml</code> in its own repository,
+  <code>Stenopos/toolchains</code>, apart from the package registry, so released tagmas
+  aren't disturbed by it) is signed by the registry's <code>stenopos</code> publisher
+  key, the one Stenopos CI signs its packages with. It carries a <code>counter</code>
+  and an <code>expires</code> time: tagma refuses an expired manifest, and one older
+  than a manifest it has already seen, so it can't be replayed or held
+  back. <code>toolchains</code> in tagma.toml (or <code>$STENOPOS_TOOLCHAINS_URL</code>) points at
+  a copy. tagma downloads the
   bundle for this machine with curl (or wget) and checks its SHA-256 before
   unpacking it. It then installs the bundle as <code>install --from</code> does:
   checked first (new, run, test), then renamed into place. It refuses a
   build older than the channel's current one, and a manifest that names
-  another channel. <code>tagma registry check</code> checks the manifests and the new
-  <code>toolchain</code> key role. Builds aren't published to the channels yet: that
-  needs the toolchain key, approved by the root key.</li>
+  another channel. <code>tagma toolchain verify &lt;dir&gt;</code> checks the manifests and their
+  signatures.</li>
+<li><strong>The <code>main</code> channel is published</strong> (ADR-0066 §4.9): every green build of
+  <code>main</code> cross-builds all six architectures, packages a bundle for each
+  (with a <code>BUILD-INFO</code> naming its version, <code>X+main.&lt;date&gt;.&lt;commit&gt;</code>, and the
+  commits it came from), uploads them to the rolling <code>main-builds</code>
+  pre-release on GitHub (the newest 10 builds are kept), and writes, signs
+  and commits <code>main.toml</code> to <code>Stenopos/toolchains</code>. <code>tagma toolchain
+  install main</code> installs it. Release bundles carry a <code>BUILD-INFO</code> too.</li>
+<li><strong>Earlier builds stay installable</strong> (ADR-0066 §4.4): each channel
+  manifest lists the builds before the current one whose bundles are still
+  published (<code>[[history]]</code>: the last 9 of <code>main</code>, every release), signed
+  with the rest. <code>tagma toolchain install main@&lt;version or commit&gt;</code> (or
+  <code>release@&lt;version&gt;</code>) installs one.</li>
+<li><strong><code>install.sh</code> reads the signed channel manifests</strong>: it takes the build
+  and its SHA-256 from <code>release.toml</code> (or <code>main.toml</code> with
+  <code>STENOPOS_CHANNEL=main</code>), checked with <code>ssh-keygen</code> against the publisher
+  key it carries, on top of the release key's gpg signature. It installs on
+  all six architectures, installs a recent build of <code>main</code> by version or
+  commit (<code>STENOPOS_VERSION</code>), and keeps the bundle's <code>BUILD-INFO</code> (in
+  <code>lib/stenopos/</code>, where tagma reads it), so <code>tagma version</code> names a main
+  build as one.</li>
+<li><strong><code>tagma mirror</code> carries the toolchain channels</strong>: the manifests and this
+  machine's bundle of each channel's current build go in the mirror's
+  <code>toolchains/</code>, and with <code>registry</code> set to the mirror, <code>tagma toolchain
+  install</code> and <code>update</code> work with no network (the manifests checked as of
+  when the mirror was taken). <code>--no-toolchains</code> leaves them out.</li>
 <li><strong>The foreign-code ledger's check</strong> (ADR-0048 §3.7):
   <code>scripts/ledger-check.sh</code>, run by CI on every build against the design
   repository's FOREIGN-CODE.toml. It fails when the compiler or tagma needs
