@@ -3378,9 +3378,14 @@ program, and what moved since the release before.</p>
 <li><strong>C at its usual settings.</strong> C builds with <code>cc -O2 -s</code>, and Stenopos with
   <code>stenopos build --release</code>.</li>
 <li><strong>A gate on every commit.</strong> CI compares every commit, not only releases,
-  with recorded numbers: size, run, build and peak heap. A regression
-  fails the build until its cost is removed: recording keeps the lower of
-  the baseline and the new number, so a baseline only ever tightens.</li>
+  with recorded numbers: binary size, run, peak heap, the compiler's own
+  instructions to build each program, and the size of the LLVM IR it
+  emits. LLVM and the C toolchain are left out of the compiler's count:
+  llc's count moves by tens of thousands with the libraries installed
+  beside it, and the IR size catches a change that would give LLVM more
+  to do, exactly. A regression fails the build until its cost is removed:
+  recording keeps the lower of the baseline and the new number, so a
+  baseline only ever tightens.</li>
 <li><strong>Budgets.</strong> Our targets relative to C are written down: binary size,
   run, peak heap and peak memory within 1.5× of C, build within 2×. The
   release notes list every program over its budget. A budget becomes a

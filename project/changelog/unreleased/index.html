@@ -3550,6 +3550,11 @@ release you can install.</p>
 </ul>
 <h2 id="fixed">Fixed<a class="headerlink" href="#fixed" title="Permanent link">&para;</a></h2>
 <ul>
+<li><strong>A program that isn't on PATH fails the same way everywhere</strong>:
+  <code>execute(["nope"])</code> throws <code>exec nope: no such file or directory</code> under
+  valgrind and qemu-user too, where spawning becomes a fork whose failed
+  exec could only exit 127. The runtime looks the program up on PATH
+  first, as <code>posix_spawnp</code> does.</li>
 <li><strong>Two forward references that failed to type-check</strong>, found writing
   <code>std.mqtt</code> and <code>std.yaml</code>. Both were types the signature pre-pass had read
   before they existed:</li>
