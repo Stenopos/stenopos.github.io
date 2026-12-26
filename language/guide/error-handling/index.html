@@ -3638,7 +3638,10 @@ than the value's width. Each prints what went wrong and where, then exits:</p>
 <a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>  at src/grid.sten:42 (in Grid.at)
 </code></pre></div>
 <p>The line is the statement that stopped; the function is named as you wrote
-it (<code>Grid.at</code> for a method). <code>fail("bad line: {line}")</code> is different: it is
+it (<code>Grid.at</code> for a method). The program ends as <code>abort()</code> does (SIGABRT,
+exit status 134), but from rc.10 it leaves no core file: the report already
+says where, and a core would hold the program's memory and fill the disk of
+whatever runs it. A debugger attached to the program still stops there. <code>fail("bad line: {line}")</code> is different: it is
 how a program stops on purpose, so it prints just its message (for whoever
 runs the program) and exits with code 1.</p>
 <h2 id="with-scoped-cleanup">With (scoped cleanup)<a class="headerlink" href="#with-scoped-cleanup" title="Permanent link">&para;</a></h2>
