@@ -2009,6 +2009,28 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#mqtt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MQTT
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#configuration-in-yaml" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Configuration in YAML
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#stopping" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3388,6 +3410,28 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#mqtt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MQTT
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#configuration-in-yaml" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Configuration in YAML
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#stopping" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3465,6 +3509,10 @@
       
         
       
+        
+      
+        
+      
     
   
   
@@ -3485,6 +3533,14 @@
       </li>
       
       <li><a href="#tls">TLS</a>
+        
+      </li>
+      
+      <li><a href="#mqtt">MQTT</a>
+        
+      </li>
+      
+      <li><a href="#configuration-in-yaml">Configuration in YAML</a>
         
       </li>
       
@@ -3742,18 +3798,89 @@ nothing is refused:</p>
   <code>openssl x509 -noout -fingerprint -sha256</code> prints it. For devices with
   self-signed certificates. A wrong pin fails before anything is sent.</li>
 </ul>
+<h2 id="mqtt">MQTT<a class="headerlink" href="#mqtt" title="Permanent link">&para;</a></h2>
+<p><code>std.mqtt</code> is an MQTT 3.1.1 client. <code>next(ms)</code> waits for a message and
+sends the keep-alive pings while it does, so a service that calls it in a
+loop stays connected. A waiting task parks, and the others run:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kn">import</span><span class="w"> </span><span class="n">std</span><span class="p">.</span><span class="n">mqtt</span><span class="p">.{</span><span class="nc">Client</span><span class="p">,</span><span class="w"> </span><span class="nc">Options</span><span class="p">,</span><span class="w"> </span><span class="nc">Message</span><span class="p">,</span><span class="w"> </span><span class="n">options</span><span class="p">,</span><span class="w"> </span><span class="n">connect</span><span class="p">}</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="nd">@cap</span><span class="p">(</span><span class="nc">Network</span><span class="p">)</span>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="kd">func</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="w">    </span><span class="nc">Options</span><span class="w"> </span><span class="n">o</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">options</span><span class="p">(</span><span class="s2">"presence"</span><span class="p">)</span>
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="w">    </span><span class="n">o</span><span class="p">.</span><span class="n">username</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"tux"</span>
+<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="w">    </span><span class="n">o</span><span class="p">.</span><span class="n">password</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">getenv</span><span class="p">(</span><span class="s2">"MQTT_PASSWORD"</span><span class="p">)</span>
+<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="w">    </span><span class="nc">Client</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">connect</span><span class="p">(</span><span class="s2">"mosquitto"</span><span class="p">,</span><span class="w"> </span><span class="mi">1883</span><span class="p">,</span><span class="w"> </span><span class="n">o</span><span class="p">)</span>
+<a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a><span class="w">    </span><span class="k">discard</span><span class="w"> </span><span class="n">c</span><span class="p">.</span><span class="nf">subscribe</span><span class="p">(</span><span class="s2">"home/+/motion"</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span>
+<a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a><span class="w">    </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="kc">true</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a><span class="w">        </span><span class="nc">Message</span><span class="p">?</span><span class="w"> </span><span class="n">m</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">c</span><span class="p">.</span><span class="nf">next</span><span class="p">(</span><span class="mi">30000</span><span class="p">)</span>
+<a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">m</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">null</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-5-13" name="__codelineno-5-13" href="#__codelineno-5-13"></a><span class="w">            </span><span class="kt">str</span><span class="w"> </span><span class="n">room</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">m</span><span class="o">!!</span><span class="p">.</span><span class="n">topic</span><span class="p">.</span><span class="nf">split</span><span class="p">(</span><span class="s2">"/"</span><span class="p">).</span><span class="nf">get</span><span class="p">(</span><span class="mi">1</span><span class="p">).</span><span class="nf">clone</span><span class="p">()</span>
+<a id="__codelineno-5-14" name="__codelineno-5-14" href="#__codelineno-5-14"></a><span class="w">            </span><span class="n">c</span><span class="p">.</span><span class="nf">publish_str</span><span class="p">(</span><span class="s2">"home/"</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">room</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s2">"/occupied"</span><span class="p">,</span><span class="w"> </span><span class="s2">"true"</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="kc">true</span><span class="p">)</span>
+<a id="__codelineno-5-15" name="__codelineno-5-15" href="#__codelineno-5-15"></a><span class="w">        </span><span class="p">}</span>
+<a id="__codelineno-5-16" name="__codelineno-5-16" href="#__codelineno-5-16"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-5-17" name="__codelineno-5-17" href="#__codelineno-5-17"></a><span class="p">}</span>
+</code></pre></div>
+<ul>
+<li><strong>QoS 0 or 1.</strong> At QoS 1, <code>publish</code> returns once the broker has
+  acknowledged the message, and throws if no PUBACK comes within
+  <code>o.timeout_ms</code> (10 s). QoS 2 isn't supported.</li>
+<li><strong>Retained messages.</strong> <code>retain: true</code> asks the broker to keep the
+  message for later subscribers; an empty retained payload clears the
+  topic.</li>
+<li><strong>Reconnecting.</strong> When the connection is lost, the client connects
+  again: at once, then after 1 s, 2 s, 4 s... up to <code>o.max_backoff_ms</code>.
+  It then subscribes again and sends again any QoS 1 message that wasn't
+  acknowledged, marked as a duplicate. With <code>o.reconnect = false</code> the
+  loss throws instead.</li>
+<li><strong>A will.</strong> <code>o.will_topic</code> and <code>o.will_payload</code> are published by the
+  broker if the client disappears without <code>disconnect()</code>.</li>
+<li><strong>TLS.</strong> <code>std.mqtt.tls.connect_tls(host, 8883, verified(), o)</code> is the
+  same client over TLS. Over TCP the password crosses the network as it
+  is. It is a separate module so a program that only uses TCP doesn't
+  link OpenSSL.</li>
+</ul>
+<p>A refused login says why: <code>mqtt mosquitto:1883: the broker refused the
+connection: bad user name or password (4)</code>.</p>
+<h2 id="configuration-in-yaml">Configuration in YAML<a class="headerlink" href="#configuration-in-yaml" title="Permanent link">&para;</a></h2>
+<p><code>std.yaml</code> reads configuration files: maps, lists, flow style (<code>[a, b]</code>,
+<code>{name: Office}</code>), quoted and plain values, and comments. Look values up
+by path:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="kn">import</span><span class="w"> </span><span class="n">std</span><span class="p">.</span><span class="n">yaml</span><span class="p">.{</span><span class="nc">Yaml</span><span class="p">,</span><span class="w"> </span><span class="n">parse_yaml</span><span class="p">,</span><span class="w"> </span><span class="n">get_str</span><span class="p">,</span><span class="w"> </span><span class="n">get_int</span><span class="p">,</span><span class="w"> </span><span class="n">keys</span><span class="p">}</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="kn">import</span><span class="w"> </span><span class="n">std</span><span class="p">.</span><span class="n">fs</span><span class="p">.{</span><span class="n">read</span><span class="p">}</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="nd">@cap</span><span class="p">(</span><span class="nc">File</span><span class="p">)</span>
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="kd">func</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="w">    </span><span class="nc">Yaml</span><span class="w"> </span><span class="n">home</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">parse_yaml</span><span class="p">(</span><span class="nf">read</span><span class="p">(</span><span class="s2">"home.yaml"</span><span class="p">)</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="s2">""</span><span class="p">)</span>
+<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">room</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="nf">keys</span><span class="p">(</span><span class="n">home</span><span class="p">,</span><span class="w"> </span><span class="s2">"rooms"</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="w">        </span><span class="nf">println</span><span class="p">(</span><span class="n">room</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s2">": "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="nf">get_str</span><span class="p">(</span><span class="n">home</span><span class="p">,</span><span class="w"> </span><span class="s2">"rooms."</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">room</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s2">".name"</span><span class="p">)</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="n">room</span><span class="p">))</span>
+<a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a><span class="w">    </span><span class="kt">int64</span><span class="w"> </span><span class="n">level</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">get_int</span><span class="p">(</span><span class="n">home</span><span class="p">,</span><span class="w"> </span><span class="s2">"scenes.dinner.actions[0].set.brightness"</span><span class="p">)</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="mi">100</span>
+<a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a><span class="w">    </span><span class="nf">println</span><span class="p">(</span><span class="s2">"dinner brightness </span><span class="si">{</span><span class="n">level</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a><span class="p">}</span>
+</code></pre></div>
+<p>It reads YAML 1.2, so <code>yes</code>, <code>on</code> and <code>off</code> are strings and only
+<code>true</code> and <code>false</code> are booleans; <code>12:30</code> is a string. Anything it doesn't
+read is refused with the line named, never guessed at:</p>
+<ul>
+<li>anchors and aliases (<code>&amp;a</code>, <code>*a</code>), tags (<code>!x</code>) and block scalars
+  (<code>|</code>, <code>&gt;</code>);</li>
+<li>a second document;</li>
+<li>a key written twice;</li>
+<li>a value that continues on the next line;</li>
+<li>a float it can't read exactly.</li>
+</ul>
 <h2 id="stopping">Stopping<a class="headerlink" href="#stopping" title="Permanent link">&para;</a></h2>
 <p>Kubernetes sends <strong>SIGTERM</strong>, waits (30 s by default), then sends SIGKILL.
 Deliver signals into a channel and finish what you are doing:</p>
 <!-- given: bool running = true -->
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kn">import</span><span class="w"> </span><span class="n">std</span><span class="p">.</span><span class="n">os</span><span class="p">.{</span><span class="n">notify_signals</span><span class="p">,</span><span class="w"> </span><span class="nc">SIGTERM</span><span class="p">,</span><span class="w"> </span><span class="nc">SIGINT</span><span class="p">}</span>
-<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>
-<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="kt">chan</span><span class="p">[</span><span class="kt">int32</span><span class="p">]</span><span class="w"> </span><span class="n">stop</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">chan</span><span class="p">()</span>
-<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="nf">notify_signals</span><span class="p">([</span><span class="nc">SIGTERM</span><span class="p">,</span><span class="w"> </span><span class="nc">SIGINT</span><span class="p">],</span><span class="w"> </span><span class="n">stop</span><span class="p">)</span>
-<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="c1">// ... in the main loop:</span>
-<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">stop</span><span class="p">.</span><span class="nf">try_recv</span><span class="p">()</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">null</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="w">    </span><span class="n">running</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span>
-<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="p">}</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="kn">import</span><span class="w"> </span><span class="n">std</span><span class="p">.</span><span class="n">os</span><span class="p">.{</span><span class="n">notify_signals</span><span class="p">,</span><span class="w"> </span><span class="nc">SIGTERM</span><span class="p">,</span><span class="w"> </span><span class="nc">SIGINT</span><span class="p">}</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="kt">chan</span><span class="p">[</span><span class="kt">int32</span><span class="p">]</span><span class="w"> </span><span class="n">stop</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">chan</span><span class="p">()</span>
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="nf">notify_signals</span><span class="p">([</span><span class="nc">SIGTERM</span><span class="p">,</span><span class="w"> </span><span class="nc">SIGINT</span><span class="p">],</span><span class="w"> </span><span class="n">stop</span><span class="p">)</span>
+<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="c1">// ... in the main loop:</span>
+<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">stop</span><span class="p">.</span><span class="nf">try_recv</span><span class="p">()</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">null</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a><span class="w">    </span><span class="n">running</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span>
+<a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a><span class="p">}</span>
 </code></pre></div>
 <p>Then end with <code>exit(0)</code>. Returning from <code>main</code> <strong>waits for every task</strong>,
 so work a program started is always finished, never cut off. A service's
@@ -3790,14 +3917,14 @@ argument is ever interpreted.</p>
 doesn't declare, so <code>tagma caps</code> lists exactly what a service can do, and a
 dependency gets only the capabilities its <code>allow</code> grants it.</p>
 <h2 id="building-and-running-it-in-a-container">Building and running it in a container<a class="headerlink" href="#building-and-running-it-in-a-container" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>tagma<span class="w"> </span>build<span class="w"> </span>--release<span class="w">                     </span><span class="c1"># target/release/&lt;name&gt;, stripped and hardened</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>tagma<span class="w"> </span>build<span class="w"> </span>--release<span class="w">                     </span><span class="c1"># target/release/&lt;name&gt;, stripped and hardened</span>
 </code></pre></div>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="k">FROM</span><span class="w"> </span><span class="s">debian:bookworm-slim</span>
-<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="k">RUN</span><span class="w"> </span>apt-get<span class="w"> </span>update<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>apt-get<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>--no-install-recommends<span class="w"> </span>ca-certificates<span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>rm<span class="w"> </span>-rf<span class="w"> </span>/var/lib/apt/lists/*<span class="w">           </span>#<span class="w"> </span>libssl3<span class="w"> </span><span class="k">for</span><span class="w"> </span>std.tls<span class="w"> </span>comes<span class="w"> </span>with<span class="w"> </span>it
-<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="k">COPY</span><span class="w"> </span>target/release/myservice<span class="w"> </span>/usr/local/bin/myservice
-<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="k">USER</span><span class="w"> </span><span class="s">65534</span>
-<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="k">ENTRYPOINT</span><span class="w"> </span><span class="p">[</span><span class="s2">"/usr/local/bin/myservice"</span><span class="p">]</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="k">FROM</span><span class="w"> </span><span class="s">debian:bookworm-slim</span>
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="k">RUN</span><span class="w"> </span>apt-get<span class="w"> </span>update<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>apt-get<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>--no-install-recommends<span class="w"> </span>ca-certificates<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>rm<span class="w"> </span>-rf<span class="w"> </span>/var/lib/apt/lists/*<span class="w">           </span>#<span class="w"> </span>libssl3<span class="w"> </span><span class="k">for</span><span class="w"> </span>std.tls<span class="w"> </span>comes<span class="w"> </span>with<span class="w"> </span>it
+<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="k">COPY</span><span class="w"> </span>target/release/myservice<span class="w"> </span>/usr/local/bin/myservice
+<a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a><span class="k">USER</span><span class="w"> </span><span class="s">65534</span>
+<a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a><span class="k">ENTRYPOINT</span><span class="w"> </span><span class="p">[</span><span class="s2">"/usr/local/bin/myservice"</span><span class="p">]</span>
 </code></pre></div>
 <p>The binary needs only the C library (and libssl if it uses <code>std.tls</code> or
 <code>std.http.client</code>). Its output is flushed line by line when it goes to a

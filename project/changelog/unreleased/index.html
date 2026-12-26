@@ -3550,13 +3550,24 @@ release you can install.</p>
 </ul>
 <h2 id="fixed">Fixed<a class="headerlink" href="#fixed" title="Permanent link">&para;</a></h2>
 <ul>
-<li>A <code>bool</code> array's elements are <code>bool</code>s: <code>println("{flags[0]}")</code> printed
-  <code>0</code> or <code>1</code>, not <code>false</code> or <code>true</code>.</li>
-<li>A call of a generic function was not seen by the borrow checks: passing
+<li><strong>Two forward references that failed to type-check</strong>, found writing
+  <code>std.mqtt</code> and <code>std.yaml</code>. Both were types the signature pre-pass had read
+  before they existed:</li>
+<li>A named function that returns a struct, taken as a value, had the type
+    <code>fn(...)-&gt;int32</code>, so <code>fn(int32)-&gt;Point f = make</code> was refused. The return
+    type is now resolved again, as the parameter types already were.</li>
+<li>Assigning (not declaring) the result of a method defined later in the
+    same struct was refused when that result was an enum with payloads
+    ("cannot assign a value of a different type"). The pre-pass had read the
+    enum as a plain one; such a return is now resolved at the call.</li>
+</ul>
+<p><code>examples/fn_value_struct_and_forward_enum.sten</code> covers both.
+- A <code>bool</code> array's elements are <code>bool</code>s: <code>println("{flags[0]}")</code> printed
+  <code>0</code> or <code>1</code>, not <code>false</code> or <code>true</code>.
+- A call of a generic function was not seen by the borrow checks: passing
   the same list twice to a generic function that changes it compiled, and
   growing the list a loop walks through one left the loop variable pointing
-  into freed memory. Generic calls are checked like any other now.</li>
-</ul>
+  into freed memory. Generic calls are checked like any other now.</p>
 
 
 

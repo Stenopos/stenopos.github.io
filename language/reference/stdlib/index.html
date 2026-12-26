@@ -3494,6 +3494,11 @@ release (pinned by <code>std.lock</code>). Import what you use by name:</p>
 <td>✓</td>
 </tr>
 <tr>
+<td><code>std.yaml</code></td>
+<td>A YAML reader for configuration files: block and flow maps and lists, plain and quoted scalars, comments, read as YAML 1.2 (<code>yes</code> and <code>on</code> are strings); values by path (<code>get_str(doc, "scenes.dinner.actions[0].device")</code>). Anchors, tags, block scalars and multi-document files are refused with the line named (from rc.10)</td>
+<td>✓</td>
+</tr>
+<tr>
 <td><code>std.hash</code></td>
 <td>Non-cryptographic hashes: FNV-1a, djb2, CRC-32, and MD5 (<code>md5</code>, <code>md5_hex</code>; for checksums and formats that need it, not for security; from rc.9)</td>
 <td>✓</td>
@@ -3599,6 +3604,16 @@ release (pinned by <code>std.lock</code>). Import what you use by name:</p>
 <td>✓</td>
 </tr>
 <tr>
+<td><code>std.mqtt</code></td>
+<td>An MQTT 3.1.1 client: <code>connect</code> with a login, <code>publish</code> at QoS 0 or 1 (retained or not), <code>subscribe</code>, <code>next(ms)</code> (null when nothing came in time), keep-alive pings, and reconnecting with backoff (subscriptions made again, unacknowledged messages sent again); failures throw an <code>MqttError</code> (from rc.10)</td>
+<td>✓</td>
+</tr>
+<tr>
+<td><code>std.mqtt.tls</code></td>
+<td><code>connect_tls</code>: the same client over <code>std.tls</code>. A separate module so a program that uses MQTT over TCP only doesn't link OpenSSL (from rc.10)</td>
+<td>✓</td>
+</tr>
+<tr>
 <td><code>std.kernel</code></td>
 <td>Bindings for Linux kernel modules</td>
 <td>designed</td>
@@ -3624,6 +3639,10 @@ program must do itself:</p>
   that fails stops the connection instead of continuing unverified. A closed
   connection's handle is dead: using it again fails rather than reaching
   another connection. There is no client-certificate or server support yet.</li>
+<li><strong><code>std.mqtt</code></strong> sends the password as it is: off localhost, connect with
+  <code>std.mqtt.tls</code>. What the broker sends is bounded (<code>max_packet_bytes</code>, 1 MiB
+  by default) and checked (a topic is UTF-8, every length stays inside its
+  packet); a malformed packet throws. QoS 2 and MQTT 5 aren't supported.</li>
 <li><strong>Taint.</strong> Data read from a socket, a request or a response is tainted
   (see <a href="../../security/taint-tracking/">Taint tracking</a>): it can't reach the
   shell without <code>std.os.shell_quote</code>, and a path built from it warns.</li>
