@@ -4019,8 +4019,9 @@ arguments travel as C's default promotions do. Integer literals, and
 arithmetic on them (<code>0 - 7</code>), take the parameter's type. A variable widens
 to a wider parameter of the same signedness on its own (an <code>int32</code> to an
 <code>int64</code>); narrowing or changing the sign needs <code>cast[T]()</code>.</p>
-<p><strong>Structs by value.</strong> A <code>@repr("C")</code> struct whose fields are scalars,
-pointers or enums can be a C function's parameter or result. How C passes
+<p><strong>Structs by value.</strong> A <code>@repr("C")</code> struct (its fields scalars, pointers,
+enums or other <code>@repr("C")</code> structs) can be a C function's parameter or
+result. How C passes
 structs differs on every architecture, so the call goes through a small C
 wrapper that the compiler writes and the target's own C compiler builds:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="nd">@repr</span><span class="p">(</span><span class="s2">"C"</span><span class="p">)</span>
@@ -4031,9 +4032,37 @@ wrapper that the compiler writes and the target's own C compiler builds:</p>
 <a id="__codelineno-16-6" name="__codelineno-16-6" href="#__codelineno-16-6"></a>
 <a id="__codelineno-16-7" name="__codelineno-16-7" href="#__codelineno-16-7"></a><span class="kr">extern</span><span class="w"> </span><span class="s2">"C"</span><span class="w"> </span><span class="kd">func</span><span class="w"> </span><span class="nf">div</span><span class="p">(</span><span class="kt">int32</span><span class="w"> </span><span class="n">num</span><span class="p">,</span><span class="w"> </span><span class="kt">int32</span><span class="w"> </span><span class="n">den</span><span class="p">)</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="nc">DivT</span>
 </code></pre></div>
+<p><strong>Nested structs and <code>@packed</code>.</strong> A <code>@repr("C")</code> struct holds another
+<code>@repr("C")</code> struct inline, as C does (from rc.10), so <code>struct rusage</code>,
+with its two <code>timeval</code>s first, reads correctly through a <code>ptr[RUsage]</code>, and
+such a struct passes by value too. <code>@packed</code> lays a struct out with no
+padding between its fields (C's <code>__attribute__((packed))</code>); it implies
+<code>@repr("C")</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="nd">@repr</span><span class="p">(</span><span class="s2">"C"</span><span class="p">)</span>
+<a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="kd">struct</span><span class="w"> </span><span class="nc">TimeVal</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a><span class="w">    </span><span class="kt">int64</span><span class="w"> </span><span class="n">tv_sec</span>
+<a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a><span class="w">    </span><span class="kt">int64</span><span class="w"> </span><span class="n">tv_usec</span>
+<a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a><span class="p">}</span>
+<a id="__codelineno-17-6" name="__codelineno-17-6" href="#__codelineno-17-6"></a>
+<a id="__codelineno-17-7" name="__codelineno-17-7" href="#__codelineno-17-7"></a><span class="nd">@repr</span><span class="p">(</span><span class="s2">"C"</span><span class="p">)</span>
+<a id="__codelineno-17-8" name="__codelineno-17-8" href="#__codelineno-17-8"></a><span class="kd">struct</span><span class="w"> </span><span class="nc">Span</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-17-9" name="__codelineno-17-9" href="#__codelineno-17-9"></a><span class="w">    </span><span class="kt">int32</span><span class="w"> </span><span class="n">tag</span>
+<a id="__codelineno-17-10" name="__codelineno-17-10" href="#__codelineno-17-10"></a><span class="w">    </span><span class="nc">TimeVal</span><span class="w"> </span><span class="n">start</span><span class="w">                 </span><span class="c1">// inline: sizeof(Span) is 40, as in C</span>
+<a id="__codelineno-17-11" name="__codelineno-17-11" href="#__codelineno-17-11"></a><span class="w">    </span><span class="nc">TimeVal</span><span class="w"> </span><span class="n">end</span>
+<a id="__codelineno-17-12" name="__codelineno-17-12" href="#__codelineno-17-12"></a><span class="p">}</span>
+<a id="__codelineno-17-13" name="__codelineno-17-13" href="#__codelineno-17-13"></a>
+<a id="__codelineno-17-14" name="__codelineno-17-14" href="#__codelineno-17-14"></a><span class="nd">@packed</span>
+<a id="__codelineno-17-15" name="__codelineno-17-15" href="#__codelineno-17-15"></a><span class="kd">struct</span><span class="w"> </span><span class="nc">Header</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-17-16" name="__codelineno-17-16" href="#__codelineno-17-16"></a><span class="w">    </span><span class="kt">uint8</span><span class="w"> </span><span class="n">kind</span>
+<a id="__codelineno-17-17" name="__codelineno-17-17" href="#__codelineno-17-17"></a><span class="w">    </span><span class="kt">uint32</span><span class="w"> </span><span class="n">len</span><span class="w">                    </span><span class="c1">// at offset 1: sizeof(Header) is 7</span>
+<a id="__codelineno-17-18" name="__codelineno-17-18" href="#__codelineno-17-18"></a><span class="w">    </span><span class="kt">uint16</span><span class="w"> </span><span class="n">flags</span>
+<a id="__codelineno-17-19" name="__codelineno-17-19" href="#__codelineno-17-19"></a><span class="p">}</span>
+</code></pre></div>
+<p>Reading <code>s.start</code> copies the inner struct out when it is kept
+(<code>TimeVal t = s.start</code>), and <code>s.start.tv_sec = 5</code> changes it in place.</p>
 <p><strong>Callbacks.</strong> A parameter of a function type takes a named top-level
 function, which C calls through a plain function pointer:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="kr">extern</span><span class="w"> </span><span class="s2">"C"</span><span class="w"> </span><span class="kd">func</span><span class="w"> </span><span class="nf">qsort</span><span class="p">(</span><span class="kt">ptr</span><span class="p">[</span><span class="kt">int32</span><span class="p">]</span><span class="w"> </span><span class="n">base</span><span class="p">,</span><span class="w"> </span><span class="kt">uint64</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="kt">uint64</span><span class="w"> </span><span class="n">size</span><span class="p">,</span><span class="w"> </span><span class="kt">fn</span><span class="p">(</span><span class="kt">ptr</span><span class="p">[</span><span class="kt">int32</span><span class="p">],</span><span class="w"> </span><span class="kt">ptr</span><span class="p">[</span><span class="kt">int32</span><span class="p">])</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">int32</span><span class="w"> </span><span class="n">compare</span><span class="p">)</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">void</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="kr">extern</span><span class="w"> </span><span class="s2">"C"</span><span class="w"> </span><span class="kd">func</span><span class="w"> </span><span class="nf">qsort</span><span class="p">(</span><span class="kt">ptr</span><span class="p">[</span><span class="kt">int32</span><span class="p">]</span><span class="w"> </span><span class="n">base</span><span class="p">,</span><span class="w"> </span><span class="kt">uint64</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="kt">uint64</span><span class="w"> </span><span class="n">size</span><span class="p">,</span><span class="w"> </span><span class="kt">fn</span><span class="p">(</span><span class="kt">ptr</span><span class="p">[</span><span class="kt">int32</span><span class="p">],</span><span class="w"> </span><span class="kt">ptr</span><span class="p">[</span><span class="kt">int32</span><span class="p">])</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">int32</span><span class="w"> </span><span class="n">compare</span><span class="p">)</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">void</span>
 </code></pre></div>
 <p>Its parameters and result must be ones C can pass (integers, <code>float64</code>,
 <code>bool</code> and pointers), and a lambda isn't accepted: its captured variables have
@@ -4042,10 +4071,8 @@ so it ends the program (exit status 70) with its message.</p>
 <div class="admonition note">
 <p class="admonition-title">Limits today</p>
 <p>rc.7 and earlier: parameters and result all <code>int32</code>, or all <code>int64</code>, and
-none of the above. Still to come: a struct whose field is another struct
-is stored as a pointer to it, not inline as C stores it, so such a
-struct can't be passed by value yet, and reading one through a pointer
-isn't C's layout.</p>
+none of the above. rc.9 and earlier: a struct field of a <code>@repr("C")</code>
+struct was a pointer, not inline, and <code>@packed</code> was refused.</p>
 </div>
 <h2 id="no-null-dereferences">No null dereferences<a class="headerlink" href="#no-null-dereferences" title="Permanent link">&para;</a></h2>
 <p>Nullable values (<code>T?</code>) must be checked before use; the compiler narrows the
