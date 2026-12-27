@@ -3410,7 +3410,7 @@ release (pinned by <code>std.lock</code>). Import what you use by name:</p>
 </tr>
 <tr>
 <td><code>std.math</code></td>
-<td>abs, min/max/clamp (generic), gcd/lcm, integer powers, floor/ceil/round, sqrt, <code>isqrt</code> (the exact integer square root, from rc.9), π/e/τ</td>
+<td>abs, min/max/clamp (generic), gcd/lcm, integer powers, floor/ceil/round, sqrt, <code>isqrt</code> (the exact integer square root, from rc.9), π/e/τ, <code>popcount</code>/<code>floor_mod</code>/<code>mul_mod</code>/<code>power_mod</code>; <code>Fraction</code>, exact rationals over int64 in lowest terms (from rc.10)</td>
 <td>✓</td>
 </tr>
 <tr>
@@ -3420,7 +3420,7 @@ release (pinned by <code>std.lock</code>). Import what you use by name:</p>
 </tr>
 <tr>
 <td><code>std.collections</code></td>
-<td>Typed list helpers: range, sum/min/max, count, concat, slice</td>
+<td>Typed list helpers: range, sum/min/max, count, concat, slice; from rc.10 <code>Deque[T]</code> (push and pop at both ends in O(1)), <code>Counter</code> (how often each string was seen, <code>most_common(n)</code>) and <code>OrderedMap[V]</code> (string keys kept in insertion order, the same on every run)</td>
 <td>✓</td>
 </tr>
 <tr>
