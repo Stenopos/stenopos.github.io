@@ -3372,6 +3372,28 @@ follow <code>main</code> too, so what is listed here is documented but not yet i
 release you can install.</p>
 <h2 id="added">Added<a class="headerlink" href="#added" title="Permanent link">&para;</a></h2>
 <ul>
+<li><strong><code>Deque</code>, <code>Counter</code>, <code>OrderedMap</code> and <code>Fraction</code> in std</strong> (ADR-0082
+  S1, S2, S6; std.lock 120778c): <code>std.collections.Deque[T]</code> (both ends in
+  O(1), a ring that doubles), <code>Counter</code> (string counts, <code>most_common</code>),
+  <code>OrderedMap[V]</code> (string keys in insertion order, the same on every run),
+  and <code>std.math.Fraction</code> (exact rationals over int64, in lowest terms).
+  Example <code>collections_more</code>.</li>
+<li><strong>Nested C structs and <code>@packed</code></strong> (PLAN M8, ADR-0048): a <code>@repr("C")</code>
+  struct holds a <code>@repr("C")</code> struct field inline, as C does, where it was a
+  pointer to a block of its own; so <code>struct rusage</code> (two <code>timeval</code>s first)
+  reads right through a <code>ptr[RUsage]</code>, and a nested struct passes to C by
+  value. <code>@packed</code> lays a struct out with no padding between its fields
+  (LLVM's packed struct, <code>__attribute__((packed))</code> in the C wrapper) and
+  implies <code>@repr("C")</code>. Every audit probe passes (208), <code>ann-packed</code> the
+  last.</li>
+<li><strong><code>get_or(k, d)</code> on a map</strong> (ADR-0082 S3): the value, or <code>d</code> when the key
+  is absent; <code>get(k) ?? d</code> written shorter, and clearer when counting
+  (<code>counts.insert(w, counts.get_or(w, 0) + 1)</code>), since <code>??</code> binds looser
+  than <code>+</code>.</li>
+<li><strong><code>bool</code> and 8- and 16-bit integer keys</strong> (ADR-0071 §8, the rest of
+  ADR-0044 D9): <code>HashMap[bool, V]</code>, <code>HashMap[uint8, V]</code>, <code>Set[int16]</code> and
+  the rest, stored as their word like the other integer keys. A probe per
+  type joins the audit.</li>
 <li><strong>A safety stop leaves no core file</strong>: an out-of-bounds index, <code>pop()</code> on
   an empty list, a NUL byte passed to C, out of memory and the runtime's other
   fatal errors still end the program as <code>abort()</code> does (SIGABRT, status 134,
@@ -3503,6 +3525,17 @@ release you can install.</p>
 </ul>
 <h2 id="changed">Changed<a class="headerlink" href="#changed" title="Permanent link">&para;</a></h2>
 <ul>
+<li><strong><code>m.get(k)</code> gives <code>V?</code>: <code>null</code> when the key is absent</strong> (ADR-0082 S3).
+  It gave the type's zero (0, <code>false</code>, an empty string), so a mistyped key
+  passed for a real value. Use it as any nullable: <code>m.get(k) ?? d</code>,
+  <code>m.get(k)!!</code> where the key must be there (a missing one stops the
+  program, naming the line), or <code>if (v != null)</code>; <code>get_or(k, d)</code> is new. A
+  struct, list or map value is a view of the one the map holds, as before:
+  <code>!!</code> gives a struct copy to keep, <code>.clone()</code> a list or map. A map of
+  nullable values (<code>HashMap[K, T?]</code>) gives its <code>T?</code> as it is: null when the
+  key is absent or holds null. Every example,
+  test and docs snippet is migrated. The compiler's own modules keep the
+  old <code>get</code> until a released seed reads the new one (rc.10).</li>
 <li><code>tagma dependency fetch</code> in a vendored project whose lock still fits
   Tagma.toml no longer reaches for the registry: its packages are in
   vendor/, checked by hash. A failed fetch of the index or a package now says
@@ -3550,6 +3583,24 @@ release you can install.</p>
 </ul>
 <h2 id="fixed">Fixed<a class="headerlink" href="#fixed" title="Permanent link">&para;</a></h2>
 <ul>
+<li><strong>A <code>return</code> above a loop freed the loop's variable</strong>: in a <code>while</code>
+  loop, a <code>return</code> written before a <code>for (w in words)</code> of strings freed
+  <code>w</code> on the next pass as if it owned it, and the list freed it again (a
+  double free). Loop variables are views and are now known as such before
+  any statement is generated.</li>
+<li><strong>Generic structs across modules</strong>: <code>Deque[int64]</code> built in
+  std.collections and the same type written in a program were two types
+  that didn't match; an instance now belongs to its template's module. A
+  method of a generic struct called before its body was parsed took its
+  arguments unconverted (<code>b.put(-1)</code> on a <code>Box[int64]</code> stored 4294967295).</li>
+<li><strong><code>-&gt; List[T]?</code> above its caller</strong>: a function returning a nullable list
+  or map, called from above its definition, had its result wrapped in a
+  nullable again (invalid IR).</li>
+<li><strong><code>println(x)</code> of a nullable</strong> made invalid IR; it is now refused, as
+  <code>"{x}"</code> and <code>print(x)</code> are ("check it for null first").</li>
+<li><strong><code>x!!.clone()</code> copied twice</strong>: <code>!!</code> on a struct already gives a copy, and
+  <code>.clone()</code> copied that copy, losing the first (a leak per call). On a
+  nullable list or map it made invalid IR. Each now makes one copy.</li>
 <li><strong>A program that isn't on PATH fails the same way everywhere</strong>:
   <code>execute(["nope"])</code> throws <code>exec nope: no such file or directory</code> under
   valgrind and qemu-user too, where spawning becomes a fork whose failed
