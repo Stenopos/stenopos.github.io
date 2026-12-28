@@ -3372,6 +3372,19 @@ follow <code>main</code> too, so what is listed here is documented but not yet i
 release you can install.</p>
 <h2 id="added">Added<a class="headerlink" href="#added" title="Permanent link">&para;</a></h2>
 <ul>
+<li><strong>The bench reports Rust and start-up beside C</strong> (PLAN MP step 1): each
+  workload has a Rust version (<code>main.rs</code>, built with <code>rustc -O</code>, doing the
+  same work the same way as the C one), and the bench reports run, peak heap
+  and size against it, with how many allocations each program makes and
+  each run's wall-clock time outside valgrind (<code>hello</code>: start-up alone).
+  Reported in the release notes, not gated.</li>
+<li><strong>std.list's functions are methods on a list</strong> (ADR-0082 L11, S4; std.lock
+  163fcb8): after <code>import std.list</code> (or importing a name), <code>xs.m(a)</code> is
+  std.list's <code>m(xs, a)</code>, as std.string's functions are methods on a <code>str</code>.
+  New in std.list: <code>extend</code>, <code>any</code>, <code>all</code> (each stops at the first element
+  that settles it), <code>sum</code> and <code>truncate</code>; <code>fill</code> takes an <code>int64</code> count and
+  allocates once. A method that changes its list (<code>xs.extend(ys)</code>) needs no
+  <code>mut</code> before the receiver, as a method's <code>this</code> doesn't.</li>
 <li><strong><code>Deque</code>, <code>Counter</code>, <code>OrderedMap</code> and <code>Fraction</code> in std</strong> (ADR-0082
   S1, S2, S6; std.lock 120778c): <code>std.collections.Deque[T]</code> (both ends in
   O(1), a ring that doubles), <code>Counter</code> (string counts, <code>most_common</code>),
