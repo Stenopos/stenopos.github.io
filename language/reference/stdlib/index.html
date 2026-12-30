@@ -3519,6 +3519,11 @@ release (pinned by <code>std.lock</code>). Import what you use by name:</p>
 <td>✓</td>
 </tr>
 <tr>
+<td><code>std.crypto.age</code></td>
+<td>File encryption in the <a href="https://age-encryption.org/v1">age</a> format, interchangeable with the <code>age</code> tool: <code>generate</code> an identity (<code>AGE-SECRET-KEY-1…</code>) and give out its recipient (<code>age1…</code>); <code>encrypt</code> to recipients or <code>encrypt_passphrase</code>; <code>decrypt</code>, <code>decrypt_passphrase</code> (with a bound on the work a file may ask for). The binary format, not the ASCII armor (from rc.11)</td>
+<td>✓</td>
+</tr>
+<tr>
 <td><code>std.crypto.sha1</code></td>
 <td>SHA-1 (FIPS 180-4), for HOTP and other formats that require it; not for new signatures (from rc.8)</td>
 <td>✓</td>

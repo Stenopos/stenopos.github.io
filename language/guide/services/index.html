@@ -2031,6 +2031,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#encrypting-backups" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Encrypting backups
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#stopping" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3432,6 +3443,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#encrypting-backups" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Encrypting backups
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#stopping" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3513,6 +3535,8 @@
       
         
       
+        
+      
     
   
   
@@ -3541,6 +3565,10 @@
       </li>
       
       <li><a href="#configuration-in-yaml">Configuration in YAML</a>
+        
+      </li>
+      
+      <li><a href="#encrypting-backups">Encrypting backups</a>
         
       </li>
       
@@ -3869,6 +3897,17 @@ read is refused with the line named, never guessed at:</p>
 <li>a value that continues on the next line;</li>
 <li>a float it can't read exactly.</li>
 </ul>
+<h2 id="encrypting-backups">Encrypting backups<a class="headerlink" href="#encrypting-backups" title="Permanent link">&para;</a></h2>
+<p><code>std.crypto.age</code> (from rc.11) encrypts files in the
+<a href="https://age-encryption.org/v1">age</a> format, with no <code>age</code> binary. A service
+that writes backups needs only a <em>recipient</em> (<code>age1…</code>), the public half of
+an identity: whoever steals a backup can't read it without the identity
+(<code>AGE-SECRET-KEY-1…</code>), which can stay offline. <code>encrypt([recipient], data)</code>
+seals a backup, and <code>decrypt([identity], file)</code> opens one; <code>age -d</code> opens it
+too, on any machine. <code>encrypt_passphrase</code> and <code>decrypt_passphrase</code> do the
+same with a passphrase (scrypt). Data is a byte list (<code>List[int32]</code>), as
+everywhere in <code>std.crypto</code>; every failure (a wrong key, a changed or cut
+file) throws.</p>
 <h2 id="stopping">Stopping<a class="headerlink" href="#stopping" title="Permanent link">&para;</a></h2>
 <p>Kubernetes sends <strong>SIGTERM</strong>, waits (30 s by default), then sends SIGKILL.
 Deliver signals into a channel and finish what you are doing:</p>
