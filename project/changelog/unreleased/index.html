@@ -3401,6 +3401,12 @@ release you can install.</p>
 <ul>
 <li><strong><code>stenopos doc</code> lost the function after an <code>extern "C"</code> block</strong>: the
   block's bodiless <code>func</code>s sent it to the next function's body.</li>
+<li><strong>A lambda that returns nothing, with an expression body, never ran
+  it</strong>: <code>call(|| hello(x))</code> or <code>|| b.show(x)</code> was taken as <code>return
+  hello(x)</code>, and a void return evaluates nothing, so the lambda did
+  nothing, silently; <code>|| println(x)</code> was an unknown function. The
+  expression is the lambda's statement now. A value it drops must be
+  dropped on purpose, as a statement's must (<code>|| { discard f() }</code>).</li>
 <li><strong>A list literal of two integer widths</strong> (<code>[30, xs.len() - 5]</code>) took the
   first element's type and put the <code>int64</code> into an <code>int32</code> slot (invalid
   IR); it takes the wider type now. An <code>int32</code> value in a <code>List[int64]</code>
