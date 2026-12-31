@@ -3364,11 +3364,15 @@ seed, checked by an IR fixpoint on every build.</p>
 <td>Peak heap at or under C's (<code>str</code> is one word); one failure model (<code>Error</code> with a kind); <code>bytes</code>, and a <code>str</code> that is always UTF-8; effects derived, not declared; no implementation inheritance; floats that print exactly; integer and enum map keys, <code>Set</code>, keyed hashing; closures that borrow; run-time errors that say where; <code>tagma toolchain</code> (local installs, <code>[toolchain] version</code>)</td>
 </tr>
 <tr>
-<td>rc.10 (next)</td>
-<td>Visible mutation (ADR-0044 D1); taint sources and sinks marked in std (ADR-0046 §2.2); inferred memory facts and <code>@noalloc</code> (ADR-0047); the foreign-code ledger; <code>std.yaml</code> and <code>std.mqtt</code> (ADR-0084); the packages <code>stenopos/sqlite</code>, <code>age</code> and <code>tls-legacy</code>; static builds; dependencies by URL and air-gapped use; toolchains installed from signed channels</td>
+<td>rc.10</td>
+<td>Visible mutation (<code>mut</code> at the parameter and the call); <code>m.get(k)</code> gives null when the key is absent; taint sources and sinks marked in std; <code>@noalloc</code>; tuples, generic enums, <code>@derive(Equal, Hash)</code>, <code>auto</code>; nested C structs and <code>@packed</code>; <code>std.yaml</code>, <code>std.mqtt</code>, <code>Deque</code>, <code>Counter</code>, <code>OrderedMap</code>, <code>Fraction</code>; static builds (<code>--static</code>); <code>tagma mirror</code> for machines with no network; toolchains installed from signed channels; the foreign-code ledger checked in CI</td>
 </tr>
 <tr>
-<td>After rc.10</td>
+<td>rc.11 (next)</td>
+<td><code>std.crypto.age</code>; the compiler's own source on rc.10's language; the package <code>stenopos/sqlite</code> (a package that links a C library); <code>stenopos/tls-legacy</code>; dependencies by URL (ADR-0049); performance: larger workloads, <code>tagma build --report</code>, size</td>
+</tr>
+<tr>
+<td>After rc.11</td>
 <td>The runtime in Stenopos with no C library, and TLS in Stenopos (ADR-0048)</td>
 </tr>
 <tr>

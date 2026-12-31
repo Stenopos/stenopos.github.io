@@ -3326,6 +3326,15 @@ Below 1× means Stenopos uses less than C.</p>
 </thead>
 <tbody>
 <tr>
+<td><a href="https://github.com/Stenopos/Syntagma/releases/tag/v1.0.0-rc.10">v1.0.0-rc.10</a></td>
+<td>2026-12-31</td>
+<td>1.06×</td>
+<td>0.68×</td>
+<td>0.93×</td>
+<td>0.89×</td>
+<td>0.56×</td>
+</tr>
+<tr>
 <td><a href="https://github.com/Stenopos/Syntagma/releases/tag/v1.0.0-rc.9">v1.0.0-rc.9</a></td>
 <td>2026-12-24</td>
 <td>1.06×</td>
@@ -3392,7 +3401,10 @@ program, and what moved since the release before.</p>
   hard gate once it's met: since rc.6, size, build and run are gates. Peak
   heap wasn't met in rc.8 (up to 9.8× C, on <code>map</code>). In rc.9 it is
   (<code>map</code> 0.82× C, <code>structs</code> 0.72×, <code>strings</code> 1.00×, after the one-word
-  <code>str</code>); it is reported and becomes a gate next.</li>
+  <code>str</code>), and since rc.10 a gate: a program over 1.1× C's peak heap fails
+  CI. From rc.10 the release notes also put each program beside a Rust
+  version doing the same work, with its allocation count and wall-clock
+  time (reported, not gated).</li>
 </ul>
 <p>Each release's measured numbers are in its
 <a href="https://github.com/Stenopos/Syntagma/releases">release notes</a> and its

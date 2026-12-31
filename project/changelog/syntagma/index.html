@@ -3168,6 +3168,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#rc10-mutation-you-can-see-and-a-missing-key-is-null" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        rc.10: mutation you can see, and a missing key is null
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#rc9-errors-have-kinds-text-is-text-and-memory-is-cs" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3260,17 +3271,6 @@
     <span class="md-ellipsis">
       
         Stenopos compiles itself, and the Rust is gone
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#stenopos-v100-beta12-safer-and-faster" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Stenopos v1.0.0-beta.12: Safer, and Faster
       
     </span>
   </a>
@@ -3356,6 +3356,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#rc10-mutation-you-can-see-and-a-missing-key-is-null" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        rc.10: mutation you can see, and a missing key is null
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#rc9-errors-have-kinds-text-is-text-and-memory-is-cs" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3454,17 +3465,6 @@
   
 </li>
       
-        <li class="md-nav__item">
-  <a href="#stenopos-v100-beta12-safer-and-faster" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Stenopos v1.0.0-beta.12: Safer, and Faster
-      
-    </span>
-  </a>
-  
-</li>
-      
     </ul>
   
 </nav>
@@ -3482,6 +3482,58 @@
 files for each release, and how to verify them, are on
 <a href="../../../language/downloads/">Downloads</a>.</p>
       </header>
+      
+        <article class="md-post md-post--excerpt">
+  <header class="md-post__header">
+    
+      <nav class="md-post__authors md-typeset">
+        
+          <span class="md-author">
+            <img src="https://github.com/Stenopos.png" alt="Stenopos Team">
+          </span>
+        
+      </nav>
+    
+    <div class="md-post__meta md-meta">
+      <ul class="md-meta__list">
+        <li class="md-meta__item">
+          <time datetime="2026-12-30 18:00:00+00:00">December 30, 2026</time></li>
+        
+        
+          
+          <li class="md-meta__item">
+            
+              9 min read
+            
+          </li>
+        
+        
+      </ul>
+      
+    </div>
+  </header>
+  <div class="md-post__content md-typeset">
+    <h2 id="rc10-mutation-you-can-see-and-a-missing-key-is-null"><a class="toclink" href="rc10-mutation-you-can-see-and-a-missing-key-is-null/">rc.10: mutation you can see, and a missing key is null</a></h2>
+<p><code>v1.0.0-rc.10</code> finishes the language rows planned for 1.0. A function
+says which arguments it changes, and so does each call. A map's <code>get</code>
+gives <code>null</code> for a key that isn't there instead of a zero. Tuples,
+generic enums and struct keys arrive. std marks its own untrusted inputs.
+<code>@noalloc</code> is checked through every call. A program can be built as one
+static binary, and a toolchain or a package can be installed with no
+network.</p>
+<p>It changes how code is written. Read
+<a href="rc10-mutation-you-can-see-and-a-missing-key-is-null/#upgrading-from-rc9">Upgrading from rc.9</a> before you install it.</p>
+
+    
+      <nav class="md-post__action">
+        <a href="rc10-mutation-you-can-see-and-a-missing-key-is-null/">
+          Continue reading
+        </a>
+      </nav>
+    
+    
+  </div>
+</article>
       
         <article class="md-post md-post--excerpt">
   <header class="md-post__header">
@@ -3909,53 +3961,6 @@ in the same language — no Rust anywhere.</p>
     
       <nav class="md-post__action">
         <a href="stenopos-compiles-itself-and-the-rust-is-gone/">
-          Continue reading
-        </a>
-      </nav>
-    
-    
-  </div>
-</article>
-      
-        <article class="md-post md-post--excerpt">
-  <header class="md-post__header">
-    
-      <nav class="md-post__authors md-typeset">
-        
-          <span class="md-author">
-            <img src="https://github.com/Stenopos.png" alt="Stenopos Team">
-          </span>
-        
-      </nav>
-    
-    <div class="md-post__meta md-meta">
-      <ul class="md-meta__list">
-        <li class="md-meta__item">
-          <time datetime="2026-09-29 18:00:00+00:00">September 29, 2026</time></li>
-        
-        
-          
-          <li class="md-meta__item">
-            
-              2 min read
-            
-          </li>
-        
-        
-      </ul>
-      
-    </div>
-  </header>
-  <div class="md-post__content md-typeset">
-    <h2 id="stenopos-v100-beta12-safer-and-faster"><a class="toclink" href="stenopos-v100-beta12-safer-and-faster/">Stenopos v1.0.0-beta.12: Safer, and Faster</a></h2>
-<p>Two things a systems language owes you: it shouldn't let you write a memory bug,
-and it shouldn't make you pay for that safety in speed. beta.12 pushes on both —
-the compiler catches two more kinds of mistake before your program ever runs, and
-the code it produces got noticeably faster.</p>
-
-    
-      <nav class="md-post__action">
-        <a href="stenopos-v100-beta12-safer-and-faster/">
           Continue reading
         </a>
       </nav>

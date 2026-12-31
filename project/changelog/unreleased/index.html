@@ -3141,6 +3141,24 @@
         
       
       
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Coming next
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
       <a href="./" class="md-nav__link md-nav__link--active">
         
   
@@ -3157,6 +3175,47 @@
   
 
       </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#added" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Added
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fixed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fixed
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
       
     </li>
   
@@ -3198,6 +3257,36 @@
     
   
   
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#added" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Added
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fixed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fixed
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
 </nav>
                   </div>
                 </div>
@@ -3214,8 +3303,27 @@
   
     
       
+        
+      
+        
+      
     
   
+  
+  <nav class="sten-toc">
+    <h3 class="sten-toc__title">Table of Contents</h3>
+    <ul class="sten-toc__list">
+      
+      <li><a href="#added">Added</a>
+        
+      </li>
+      
+      <li><a href="#fixed">Fixed</a>
+        
+      </li>
+      
+    </ul>
+  </nav>
   
   
                   
@@ -3234,7 +3342,25 @@ to that release's <a href="../syntagma/">changelog post</a> when the release shi
 <p>Until then these are on <code>main</code>, not in a release. The rest of these docs
 follow <code>main</code> too, so what is listed here is documented but not yet in a
 release you can install.</p>
-<p><em>Nothing has changed in Syntagma since its last release.</em></p>
+<h2 id="added">Added<a class="headerlink" href="#added" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong><code>std.crypto.age</code></strong> (ADR-0084 §6; std.lock d9224b9): file encryption in
+  the age v1 format, interchangeable with the <code>age</code> tool (checked against
+  age 1.1.1 both ways), with no <code>age</code> binary and no C. Encrypt to X25519
+  recipients (<code>age1…</code>) or with a passphrase (scrypt); decrypting a
+  passphrase file bounds the work the file may ask for. It was planned as
+  the package <code>stenopos/age</code>; it needs nothing std doesn't have, so it is
+  in std.</li>
+</ul>
+<h2 id="fixed">Fixed<a class="headerlink" href="#fixed" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>A list literal of two integer widths</strong> (<code>[30, xs.len() - 5]</code>) took the
+  first element's type and put the <code>int64</code> into an <code>int32</code> slot (invalid
+  IR); it takes the wider type now. An <code>int32</code> value in a <code>List[int64]</code>
+  literal widens, and a value that doesn't fit the list's type is an error.</li>
+<li><strong><code>f(x!!)</code> with a nullable list leaked</strong>: <code>!!</code> copies the list, and the
+  copy, passed to a parameter that only reads it, was never freed.</li>
+</ul>
 
 
 
