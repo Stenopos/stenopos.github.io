@@ -3203,6 +3203,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#changed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Changed
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#fixed" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3275,6 +3286,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#changed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Changed
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#fixed" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3307,6 +3329,8 @@
       
         
       
+        
+      
     
   
   
@@ -3315,6 +3339,10 @@
     <ul class="sten-toc__list">
       
       <li><a href="#added">Added</a>
+        
+      </li>
+      
+      <li><a href="#changed">Changed</a>
         
       </li>
       
@@ -3351,6 +3379,14 @@ release you can install.</p>
   passphrase file bounds the work the file may ask for. It was planned as
   the package <code>stenopos/age</code>; it needs nothing std doesn't have, so it is
   in std.</li>
+</ul>
+<h2 id="changed">Changed<a class="headerlink" href="#changed" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>The compiler's own modules are held to rc.10's language</strong>: they are
+  built from rc.10's seed, which reads <code>mut</code>, so the exemption that kept
+  them from ADR-0044 D1 and from the nullable <code>get</code> (ADR-0082 S3) is gone.
+  Their parameters and calls write <code>mut</code> (from <code>STENOPOS_D1_REPORT</code>), and
+  the one map <code>get</code> they had is a <code>get_or</code>.</li>
 </ul>
 <h2 id="fixed">Fixed<a class="headerlink" href="#fixed" title="Permanent link">&para;</a></h2>
 <ul>
