@@ -3379,6 +3379,15 @@ release you can install.</p>
   passphrase file bounds the work the file may ask for. It was planned as
   the package <code>stenopos/age</code>; it needs nothing std doesn't have, so it is
   in std.</li>
+<li><strong><code>@link("name")</code> on an <code>extern "C"</code> block</strong> links the C library its
+  functions come from (<code>-lname</code>) into every program that imports the
+  module, so a package can bind one: <code>@link("sqlite3")</code> for SQLite. The
+  name is a library's, never a path or a linker flag. <code>stenopos check</code> and
+  <code>tagma caps</code> list each C library a program links, its dependencies'
+  included, with the module whose <code>@link</code> names it (ADR-0048 §3.6.2: a
+  project sees which foreign code it runs). An <code>extern</code> still needs the
+  System capability. A failed link names the library and asks whether its
+  development package is installed.</li>
 </ul>
 <h2 id="changed">Changed<a class="headerlink" href="#changed" title="Permanent link">&para;</a></h2>
 <ul>
@@ -3390,6 +3399,8 @@ release you can install.</p>
 </ul>
 <h2 id="fixed">Fixed<a class="headerlink" href="#fixed" title="Permanent link">&para;</a></h2>
 <ul>
+<li><strong><code>stenopos doc</code> lost the function after an <code>extern "C"</code> block</strong>: the
+  block's bodiless <code>func</code>s sent it to the next function's body.</li>
 <li><strong>A list literal of two integer widths</strong> (<code>[30, xs.len() - 5]</code>) took the
   first element's type and put the <code>int64</code> into an <code>int32</code> slot (invalid
   IR); it takes the wider type now. An <code>int32</code> value in a <code>List[int64]</code>

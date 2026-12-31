@@ -1983,6 +1983,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Calling C">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#linking-a-c-library" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Linking a C library
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -3474,6 +3491,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Calling C">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#linking-a-c-library" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Linking a C library
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -3557,6 +3591,12 @@
       </li>
       
       <li><a href="#calling-c">Calling C</a>
+        
+        <ul>
+          
+          <li><a href="#linking-a-c-library">Linking a C library</a></li>
+          
+        </ul>
         
       </li>
       
@@ -4073,6 +4113,43 @@ so it ends the program (exit status 70) with its message.</p>
 <p>rc.7 and earlier: parameters and result all <code>int32</code>, or all <code>int64</code>, and
 none of the above. rc.9 and earlier: a struct field of a <code>@repr("C")</code>
 struct was a pointer, not inline, and <code>@packed</code> was refused.</p>
+</div>
+<h3 id="linking-a-c-library">Linking a C library<a class="headerlink" href="#linking-a-c-library" title="Permanent link">&para;</a></h3>
+<p>A function from the C library itself, or from libm, links without help.
+One from another library names it with <code>@link</code> on the extern block:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="nd">@link</span><span class="p">(</span><span class="s2">"sqlite3"</span><span class="p">)</span>
+<a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a><span class="kr">extern</span><span class="w"> </span><span class="s2">"C"</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a><span class="w">    </span><span class="kd">func</span><span class="w"> </span><span class="nf">sqlite3_libversion_number</span><span class="p">()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">int32</span>
+<a id="__codelineno-19-4" name="__codelineno-19-4" href="#__codelineno-19-4"></a><span class="p">}</span>
+<a id="__codelineno-19-5" name="__codelineno-19-5" href="#__codelineno-19-5"></a>
+<a id="__codelineno-19-6" name="__codelineno-19-6" href="#__codelineno-19-6"></a><span class="nd">@cap</span><span class="p">(</span><span class="nc">System</span><span class="p">)</span>
+<a id="__codelineno-19-7" name="__codelineno-19-7" href="#__codelineno-19-7"></a><span class="kd">func</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-19-8" name="__codelineno-19-8" href="#__codelineno-19-8"></a><span class="w">    </span><span class="kr">unsafe</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-19-9" name="__codelineno-19-9" href="#__codelineno-19-9"></a><span class="w">        </span><span class="nf">println</span><span class="p">(</span><span class="s2">"SQLite </span><span class="si">{</span><span class="nf">sqlite3_libversion_number</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-19-10" name="__codelineno-19-10" href="#__codelineno-19-10"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-19-11" name="__codelineno-19-11" href="#__codelineno-19-11"></a><span class="p">}</span>
+</code></pre></div>
+<p>The library is linked (<code>-lsqlite3</code>) into every program that imports the
+module, so a package that binds a library carries its <code>@link</code> to the
+programs that use it. The name is the library's as the linker knows it,
+<code>sqlite3</code> for <code>libsqlite3.so</code>: letters, digits, <code>_</code>, <code>.</code>, <code>+</code> and <code>-</code>,
+never a path or a linker flag. Building needs the library's development
+package (<code>libsqlite3-dev</code> on Debian); a link that fails names the library
+and the module that asked for it. An extern block takes several <code>@link</code>s
+when its functions come from more than one library.</p>
+<p><code>stenopos check</code> lists each library a program links, and in a project
+<code>tagma caps</code> does, its dependencies' included:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a>$ tagma caps
+<a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a>caps = ["System"]
+<a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a>links: sqlite3 (`@link` in module sqlite)
+</code></pre></div>
+<p>Code in C runs with all of the program's rights, which is why an extern
+needs the System capability: a dependency binds C only if the project
+grants it System, and <code>tagma caps</code> shows what it links (ADR-0048 §3.6).</p>
+<div class="admonition note">
+<p class="admonition-title">From rc.11</p>
+<p><code>@link</code> is new in rc.11; until then only the C library and libm could
+be called.</p>
 </div>
 <h2 id="no-null-dereferences">No null dereferences<a class="headerlink" href="#no-null-dereferences" title="Permanent link">&para;</a></h2>
 <p>Nullable values (<code>T?</code>) must be checked before use; the compiler narrows the

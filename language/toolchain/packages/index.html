@@ -3874,6 +3874,12 @@ revocation.</p>
 <p><code>tagma check --allow &lt;A,B&gt;</code> holds every file of the package to those
 capabilities, exactly as a project's grant would. <code>tagma caps</code> finds the
 smallest set the package compiles within: what its registry entry records.</p>
+<p><code>tagma caps</code> also lists each C library the program links, from an
+<code>@link</code> in the package or in one of its dependencies (from rc.11; see
+<a href="../../guide/memory-safety/#linking-a-c-library">Linking a C library</a>):</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>links: sqlite3 (`@link` in module sqlite)
+</code></pre></div>
+<p>A dependency can bind C only when the project grants it System.</p>
 <h2 id="commands">Commands<a class="headerlink" href="#commands" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -3909,7 +3915,7 @@ smallest set the package compiles within: what its registry entry records.</p>
 </tr>
 <tr>
 <td><code>tagma caps</code></td>
-<td>The capabilities the package's own code uses</td>
+<td>The capabilities the package's own code uses, and the C libraries it links</td>
 </tr>
 <tr>
 <td><code>tagma check --allow &lt;A,B&gt;\|none</code></td>

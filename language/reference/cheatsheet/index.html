@@ -4246,6 +4246,10 @@ when their owner leaves scope. Owning values move; <code>.clone()</code> copies;
 <td>C's layout with no padding between fields (<code>__attribute__((packed))</code>); implies <code>@repr("C")</code></td>
 </tr>
 <tr>
+<td><code>@link("name")</code></td>
+<td>On an <code>extern "C"</code> block: link the C library its functions come from (<code>-lname</code>) into every program that imports the module (from rc.11)</td>
+</tr>
+<tr>
 <td><code>@test</code></td>
 <td>A test function</td>
 </tr>
