@@ -1,43 +1,49 @@
 /* ============================================
    Stenopos Documentation — Custom Theme
-   Stenopos palette: night, surface, stone, gold, crimson
-   #0E0D0B  #1A1814  #A89F8C  #C9A24A  #E5606A
+   The colours are the design language's roles (design ADR-0085), from
+   tokens.css, which brand's tools/tokens.py generates (stenopos-brand
+   sync): the dark scheme is the Bronze theme, the light one Parchment.
    ============================================ */
 
 :root {
-  --sten-surface: #1A1814;
-  --sten-surface-2: #24211B;
-  --sten-stone: #A89F8C;
-  --sten-gold: #C9A24A;
-  --sten-crimson: #E5606A;
-  --sten-crimson-dim: #B8323C;
+  --sten-surface: var(--sten-bronze-surface);
+  --sten-surface-2: var(--sten-bronze-surface-raised);
+  --sten-stone: var(--sten-bronze-text-muted);
+  --sten-gold: var(--sten-bronze-accent);
+  --sten-crimson: var(--sten-bronze-danger);
   --sten-glow: rgba(201, 162, 74, 0.08);
-  --sten-border: #3A342A;
+  --sten-border: var(--sten-bronze-divider);
   --md-primary-fg-color: var(--sten-surface);
   --md-primary-fg-color--light: var(--sten-surface-2);
-  --md-primary-fg-color--dark: #0E0D0B;
+  --md-primary-fg-color--dark: var(--sten-bronze-background);
   --md-accent-fg-color: var(--sten-crimson);
 }
 
-/* ---------- Dark scheme ---------- */
+/* ---------- Dark scheme: Bronze ---------- */
 [data-md-color-scheme="slate"] {
-  --md-default-bg-color: #0E0D0B;
-  --md-default-fg-color: #EDE6D6;
-  --md-default-fg-color--light: var(--sten-stone);
-  --md-accent-fg-color: var(--sten-crimson);
-  --md-code-bg-color: var(--sten-surface);
-  --md-typeset-a-color: var(--sten-gold);
-  --sten-link: var(--sten-gold);
-  --sten-border: #3A342A;
+  --md-default-bg-color: var(--sten-bronze-background);
+  --md-default-fg-color: var(--sten-bronze-text);
+  --md-default-fg-color--light: var(--sten-bronze-text-muted);
+  --md-accent-fg-color: var(--sten-bronze-danger);
+  --md-code-bg-color: var(--sten-bronze-surface);
+  --md-typeset-a-color: var(--sten-bronze-link);
+  --sten-link: var(--sten-bronze-link);
+  --sten-border: var(--sten-bronze-divider);
+  --sten-success: var(--sten-bronze-success);
+  --sten-muted: var(--sten-bronze-text-muted);
+  --sten-danger: var(--sten-bronze-danger);
 }
 
-/* ---------- Light scheme ---------- */
+/* ---------- Light scheme: Parchment ---------- */
 [data-md-color-scheme="default"] {
-  --md-accent-fg-color: #A8262F;
-  --md-typeset-a-color: #8A6A1E;
-  --sten-link: #8A6A1E;
-  --md-code-bg-color: #F6F1E6;
-  --sten-border: #DDD3C0;
+  --md-accent-fg-color: var(--sten-parchment-danger);
+  --md-typeset-a-color: var(--sten-parchment-link);
+  --sten-link: var(--sten-parchment-link);
+  --md-code-bg-color: var(--sten-parchment-background);
+  --sten-border: var(--sten-parchment-divider);
+  --sten-success: var(--sten-parchment-success);
+  --sten-muted: var(--sten-parchment-text-muted);
+  --sten-danger: var(--sten-parchment-danger);
 }
 
 /* ---------- Header & tabs ---------- */
@@ -47,7 +53,7 @@
 }
 
 .md-tabs {
-  background-color: #0E0D0B;
+  background-color: var(--sten-bronze-background);
   border-bottom: 1px solid var(--sten-surface-2);
 }
 
@@ -203,7 +209,7 @@
 }
 
 [data-md-color-scheme="slate"] ::-webkit-scrollbar-track {
-  background: #0E0D0B;
+  background: var(--sten-bronze-background);
 }
 
 [data-md-color-scheme="slate"] ::-webkit-scrollbar-thumb {
@@ -212,7 +218,7 @@
 }
 
 [data-md-color-scheme="slate"] ::-webkit-scrollbar-thumb:hover {
-  background: #3A342A;
+  background: var(--sten-bronze-divider);
 }
 
 /* ---------- Inline TOC (top of page) ---------- */
@@ -287,12 +293,10 @@
   white-space: nowrap;
   vertical-align: middle;
 }
-.sten-status--shipped     { color: #3F8F5A; }
-.sten-status--in-progress { color: var(--sten-gold); }
-.sten-status--designed    { color: var(--sten-stone); }
-.sten-status--not-started { color: var(--sten-crimson-dim); }
-[data-md-color-scheme="default"] .sten-status--in-progress { color: #8A6A1E; }
-[data-md-color-scheme="default"] .sten-status--designed    { color: #6B6455; }
+.sten-status--shipped     { color: var(--sten-success); }
+.sten-status--in-progress { color: var(--sten-link); }
+.sten-status--designed    { color: var(--sten-muted); }
+.sten-status--not-started { color: var(--sten-danger); }
 
 /* ---------- Release cards ---------- */
 .md-typeset .sten-release {
