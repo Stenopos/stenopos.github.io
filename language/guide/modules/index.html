@@ -3610,6 +3610,10 @@ func square(int32 n) -> int32 {
 <a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="w">    </span><span class="c1">// println("{square(3)}")       // compile error: square is private to math.internal</span>
 <a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="p">}</span>
 </code></pre></div>
+<p>A struct's fields and methods are private too unless marked <code>pub</code>. The
+methods of a trait's <code>impl</code> are the exception: a trait's methods are the
+type's public surface, so whoever can see the type and the trait may call
+them (from rc.11).</p>
 <p>This keeps a module's surface area deliberate: callers depend only on what you
 chose to expose, and you can refactor everything else freely.</p>
 <h2 id="importing">Importing<a class="headerlink" href="#importing" title="Permanent link">&para;</a></h2>

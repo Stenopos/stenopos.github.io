@@ -3718,6 +3718,8 @@
 </code></pre></div>
 <p>A <code>_</code> between two digits is ignored, in any number: <code>1_000_000</code>,
 <code>0.000_001</code>, <code>0xffff_0000</code>.</p>
+<p>A float may have an exponent: <code>1.5e300</code>, <code>2e-3</code>, <code>6.02E+23</code> (from
+rc.11).</p>
 <h2 id="mutable-by-default">Mutable by default<a class="headerlink" href="#mutable-by-default" title="Permanent link">&para;</a></h2>
 <p>Local variables are mutable; a function's parameters are read-only unless
 declared <code>mut</code> (see <a href="../functions/">Functions</a>). Use <code>const</code> to make something
