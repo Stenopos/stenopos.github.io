@@ -1557,6 +1557,8 @@
       
         
       
+        
+      
     
     
     
@@ -1897,6 +1899,34 @@
     
   
     Writing a service
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../language/guide/interfaces/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Interfaces between programs
   
 
     
@@ -3374,28 +3404,53 @@ follow <code>main</code> too, so what is listed here is documented but not yet i
 release you can install.</p>
 <h2 id="added">Added<a class="headerlink" href="#added" title="Permanent link">&para;</a></h2>
 <ul>
-<li><strong>Static structs</strong>: <code>static S name = zeroed()</code>, S a <code>@repr("C")</code>
+<li><strong>Interface declarations</strong> (design ADR-0086, Accepted; PLAN M11, first
+  slice). <code>interface Counter { func add(int64 by) -&gt; int64 ... }</code> expands,
+  before parsing, into ordinary Stenopos:</li>
+<li><code>trait Counter</code>, which a server implements;</li>
+<li><code>CounterClient[T: Transport]</code>, whose methods encode, call, check and
+    decode;</li>
+<li><code>counter_serve</code> and <code>counter_check</code>, the wire format's validator,
+    which reads the message once and refuses a bad header or length, a
+    bool that isn't 0 or 1, a string outside the tail or not UTF-8;</li>
+<li><code>COUNTER_ID</code>.</li>
+</ul>
+<p>A server's thrown error is re-thrown at the client with its kind; a
+  malformed message is refused with kind <code>Malformed</code> before any method
+  runs. Arguments and results: bool, the integers, str and bytes.
+  <code>@version(N)</code> sets the version. An interface names no capability: a
+  client needs what its transport does (below). <code>STENOPOS_SHOW_INTERFACES=1</code>
+  prints the generated code. <code>tests/interfaces/run.sh</code>: two processes
+  over TCP.
+- <strong>A generic instance's capabilities are inferred</strong> (ADR-0086
+  decision 5). The body of a generic function, or of a generic struct's
+  or impl's method, takes on every capability its calls need for its
+  type arguments, through other instances too; each other caller must
+  declare the whole set. <code>Holder[Net].get()</code> needs <code>Network</code> when
+  <code>Net.go</code> does, and <code>Holder[Local].get()</code> needs nothing. The error
+  names the call that needs it. A generic function may now carry <code>@cap</code>.
+- <strong>Static structs</strong>: <code>static S name = zeroed()</code>, S a <code>@repr("C")</code>
   struct, is zero-filled storage whose fields are read and written in
   place inside <code>unsafe</code> (<code>name.ticks += 1</code>); <code>&amp;name</code> is its address, as a
   <code>ptr[S]</code> (and <code>&amp;</code> of a scalar static is its address too). What a trap
   handler, which gets nothing but its frame, keeps between interrupts
-  (stenopos-os G2). A static struct is written a field at a time.</li>
-<li><strong>Fields through a pointer</strong>: inside <code>unsafe</code>, <code>p.field</code> reads and
+  (stenopos-os G2). A static struct is written a field at a time.
+- <strong>Fields through a pointer</strong>: inside <code>unsafe</code>, <code>p.field</code> reads and
   <code>p.field = v</code> writes a field of the <code>@repr("C")</code> struct a <code>ptr[S]</code>
   points at, in place, at C's offset (nested C structs too:
   <code>p.inner.x</code>). For a kernel's objects in frames and the tables firmware
   hands over, which were read by byte offset (stenopos-os G1). A struct
   that isn't <code>@repr("C")</code> is refused (its fields may own memory), and so
   is a method call through the pointer. Writing through a pointer
-  parameter needs no <code>mut</code>: the pointer doesn't change.</li>
-<li><strong><code>std.crypto.age</code></strong> (ADR-0084 §6; std.lock d9224b9): file encryption in
+  parameter needs no <code>mut</code>: the pointer doesn't change.
+- <strong><code>std.crypto.age</code></strong> (ADR-0084 §6; std.lock d9224b9): file encryption in
   the age v1 format, interchangeable with the <code>age</code> tool (checked against
   age 1.1.1 both ways), with no <code>age</code> binary and no C. Encrypt to X25519
   recipients (<code>age1…</code>) or with a passphrase (scrypt); decrypting a
   passphrase file bounds the work the file may ask for. It was planned as
   the package <code>stenopos/age</code>; it needs nothing std doesn't have, so it is
-  in std.</li>
-<li><strong><code>@link("name")</code> on an <code>extern "C"</code> block</strong> links the C library its
+  in std.
+- <strong><code>@link("name")</code> on an <code>extern "C"</code> block</strong> links the C library its
   functions come from (<code>-lname</code>) into every program that imports the
   module, so a package can bind one: <code>@link("sqlite3")</code> for SQLite. The
   name is a library's, never a path or a linker flag. <code>stenopos check</code> and
@@ -3403,8 +3458,7 @@ release you can install.</p>
   included, with the module whose <code>@link</code> names it (ADR-0048 §3.6.2: a
   project sees which foreign code it runs). An <code>extern</code> still needs the
   System capability. A failed link names the library and asks whether its
-  development package is installed.</li>
-</ul>
+  development package is installed.</p>
 <h2 id="changed">Changed<a class="headerlink" href="#changed" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong>Starting a program no longer walks the environment byte by byte</strong>: the
@@ -3421,6 +3475,9 @@ release you can install.</p>
 </ul>
 <h2 id="fixed">Fixed<a class="headerlink" href="#fixed" title="Permanent link">&para;</a></h2>
 <ul>
+<li>A generic struct's method with <code>@cap</code> could be called by a function
+  that didn't declare it: the instance's signature dropped the
+  capability. Its callers are now checked, with the inferred ones.</li>
 <li><strong>A failed link blamed every <code>@link</code>ed C library</strong>: the driver asked
   whether each was installed whatever had failed (an undefined function, a
   stale runtime). It now names a library only when the linker says it
