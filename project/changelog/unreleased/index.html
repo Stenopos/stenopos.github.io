@@ -3404,6 +3404,17 @@ follow <code>main</code> too, so what is listed here is documented but not yet i
 release you can install.</p>
 <h2 id="added">Added<a class="headerlink" href="#added" title="Permanent link">&para;</a></h2>
 <ul>
+<li><strong><code>@unique</code> types and destructors</strong> (design ADR-0087, Accepted; M12
+  stage 1). A struct marked <code>@unique</code> has one owner at a time: it moves
+  into variables, consuming parameters, lists and fields and out by
+  <code>return</code>, whatever its fields are; it has no <code>clone()</code>, and copying
+  one out of a field or an element is refused. <code>impl Drop for T { mut
+  func drop() }</code>, only on a <code>@unique</code> type, runs once when the owner lets
+  the value go without handing it on. A <code>@unique</code> argument to a
+  parameter the callee consumes is handed over, not copied: the callee
+  owns it, and drops it unless it hands it on. A value is dropped where
+  the block that declared it ends, including at a <code>break</code> or <code>continue</code>
+  that leaves the block (ADR-0087 §3.3).</li>
 <li><strong>Float literals with an exponent</strong>: <code>1.5e300</code>, <code>2e-3</code>, <code>6.02E+23</code>.</li>
 <li><strong>Negative enum values</strong>: <code>Under = -2</code>. A value that isn't an integer
   is refused with the member named.</li>
@@ -3484,6 +3495,13 @@ release you can install.</p>
 </ul>
 <h2 id="fixed">Fixed<a class="headerlink" href="#fixed" title="Permanent link">&para;</a></h2>
 <ul>
+<li><strong>A container of an imported generic type in a signature</strong>
+  (<code>List[Cap[Fd]]</code>) was a type mismatch at every call: the signature
+  pre-pass read <code>Fd</code> as int32 and made a <code>Cap[int32]</code>, whose methods then
+  failed to compile. Such a type is read at the call. And a generic
+  impl's method bodies resolved names in the module that made the
+  instance, so one reading its own type's private field failed; they
+  resolve in the impl's module now.</li>
 <li><strong>A trait impl's methods were private to their module</strong>: calling
   <code>q.area()</code> from another module asked for <code>pub</code> on a method of
   <code>impl Area for Square</code>. A trait's methods are the type's public

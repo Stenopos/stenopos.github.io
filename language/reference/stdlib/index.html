@@ -3626,6 +3626,11 @@ release (pinned by <code>std.lock</code>). Import what you use by name:</p>
 <td>✓</td>
 </tr>
 <tr>
+<td><code>std.cap</code></td>
+<td>Capabilities on a hosted system: an open file descriptor as a <code>Cap[Fd]</code>, a <code>@unique</code> value that moves, can't be copied or made up outside <code>std.cap</code>, and is closed when its owner lets it go; <code>open_read</code>, <code>create</code>, <code>write</code>, <code>read</code> (from rc.11)</td>
+<td>✓</td>
+</tr>
+<tr>
 <td><code>std.ipc</code></td>
 <td>Messages between programs over a connection: a <code>Channel</code> frames each message by its length (16 MiB at most), is the transport an <a href="../../guide/interfaces/">interface's</a> client takes (<code>CounterClient[Channel]</code>), and is what a server reads requests from (<code>receive</code>, <code>send</code>); <code>dial</code>, <code>channel</code> (from rc.11)</td>
 <td>✓</td>
