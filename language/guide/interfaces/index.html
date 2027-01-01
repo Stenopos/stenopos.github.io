@@ -2019,6 +2019,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#over-a-socket" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Over a socket
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#capabilities-come-from-the-transport" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3343,6 +3354,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#over-a-socket" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Over a socket
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#capabilities-come-from-the-transport" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3377,6 +3399,8 @@
       
         
       
+        
+      
     
   
   
@@ -3389,6 +3413,10 @@
       </li>
       
       <li><a href="#messages-are-checked-before-they-are-read">Messages are checked before they are read</a>
+        
+      </li>
+      
+      <li><a href="#over-a-socket">Over a socket</a>
         
       </li>
       
@@ -3520,31 +3548,54 @@ declared types.</p>
 <p>The format is fixed offsets, little-endian: a 16-byte header, the
 arguments at known offsets, then the bytes of strings. It is the same for
 every transport and every language that binds to it.</p>
-<p>Arguments and results are <code>bool</code>, the integer types, <code>str</code> and <code>bytes</code>
-for now; structs and capabilities in messages come next.</p>
-<h2 id="capabilities-come-from-the-transport">Capabilities come from the transport<a class="headerlink" href="#capabilities-come-from-the-transport" title="Permanent link">&para;</a></h2>
-<p>An interface doesn't say what its client may do: the transport does. A
-client over a socket needs <code>Network</code>, because its transport's <code>call</code>
-does, and so does every function that calls it:</p>
+<p>Arguments and results are <code>bool</code>, the integer types, <code>float64</code>, <code>str</code>,
+<code>bytes</code> and plain enums (<code>enum Mode : int32 { Off = 0, ... }</code>, declared in
+the same file). An enum travels as its value, and a value that isn't one
+of its members is refused like any other malformed message. Structs and
+capabilities in messages come next.</p>
+<h2 id="over-a-socket">Over a socket<a class="headerlink" href="#over-a-socket" title="Permanent link">&para;</a></h2>
+<p><code>std.ipc</code> carries messages between processes. A <code>Channel</code> wraps a
+connection and frames each message with its length; it is the transport
+a client takes, and what a server reads requests from:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="c1">// docs-snippet: fragment</span>
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="kd">struct</span><span class="w"> </span><span class="nc">TcpLink</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">    </span><span class="nc">Conn</span><span class="w"> </span><span class="n">conn</span>
-<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="p">}</span>
-<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>
-<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="kd">impl</span><span class="w"> </span><span class="nc">Transport</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="nc">TcpLink</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="w">    </span><span class="nd">@cap</span><span class="p">(</span><span class="nc">Network</span><span class="p">)</span>
-<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="w">    </span><span class="n">mut</span><span class="w"> </span><span class="kd">func</span><span class="w"> </span><span class="nf">call</span><span class="p">(</span><span class="n">bytes</span><span class="w"> </span><span class="n">request</span><span class="p">)</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">bytes</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="w">        </span><span class="o">..</span><span class="p">.</span>
-<a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a><span class="w">    </span><span class="p">}</span>
-<a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a><span class="p">}</span>
-<a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a>
-<a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a><span class="nd">@cap</span><span class="p">(</span><span class="nc">Network</span><span class="p">)</span><span class="w">                   </span><span class="c1">// needed: CounterClient[TcpLink] uses the network</span>
-<a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a><span class="kd">func</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-3-15" name="__codelineno-3-15" href="#__codelineno-3-15"></a><span class="w">    </span><span class="nc">CounterClient</span><span class="p">[</span><span class="nc">TcpLink</span><span class="p">]</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">..</span><span class="p">.</span>
-<a id="__codelineno-3-16" name="__codelineno-3-16" href="#__codelineno-3-16"></a><span class="p">}</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="kn">import</span><span class="w"> </span><span class="n">std</span><span class="p">.</span><span class="n">ipc</span><span class="p">.{</span><span class="nc">Channel</span><span class="p">,</span><span class="w"> </span><span class="n">channel</span><span class="p">,</span><span class="w"> </span><span class="n">dial</span><span class="p">}</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="kn">import</span><span class="w"> </span><span class="n">std</span><span class="p">.</span><span class="n">net</span><span class="p">.{</span><span class="nc">Listener</span><span class="p">,</span><span class="w"> </span><span class="n">listen</span><span class="p">,</span><span class="w"> </span><span class="n">accept</span><span class="p">}</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="c1">// The server: answer each request on a connection until it closes.</span>
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="nd">@cap</span><span class="p">(</span><span class="nc">Network</span><span class="p">)</span>
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="kd">func</span><span class="w"> </span><span class="nf">session</span><span class="p">(</span><span class="nc">Channel</span><span class="w"> </span><span class="n">ch</span><span class="p">)</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="w">    </span><span class="nc">Tally</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">Tally</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">total</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">}</span>
+<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="w">    </span><span class="n">bytes</span><span class="p">?</span><span class="w"> </span><span class="n">req</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ch</span><span class="p">.</span><span class="nf">receive</span><span class="p">()</span>
+<a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a><span class="w">    </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">req</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">null</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a><span class="w">        </span><span class="n">ch</span><span class="p">.</span><span class="nf">send</span><span class="p">(</span><span class="nf">counter_serve</span><span class="p">(</span><span class="n">mut</span><span class="w"> </span><span class="n">t</span><span class="p">,</span><span class="w"> </span><span class="n">req</span><span class="o">!!</span><span class="p">))</span>
+<a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a><span class="w">        </span><span class="n">req</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ch</span><span class="p">.</span><span class="nf">receive</span><span class="p">()</span>
+<a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a><span class="w">    </span><span class="n">ch</span><span class="p">.</span><span class="nf">close</span><span class="p">()</span>
+<a id="__codelineno-3-15" name="__codelineno-3-15" href="#__codelineno-3-15"></a><span class="p">}</span>
+<a id="__codelineno-3-16" name="__codelineno-3-16" href="#__codelineno-3-16"></a>
+<a id="__codelineno-3-17" name="__codelineno-3-17" href="#__codelineno-3-17"></a><span class="nd">@cap</span><span class="p">(</span><span class="nc">Network</span><span class="p">)</span>
+<a id="__codelineno-3-18" name="__codelineno-3-18" href="#__codelineno-3-18"></a><span class="kd">func</span><span class="w"> </span><span class="nf">serve</span><span class="p">(</span><span class="nc">Listener</span><span class="w"> </span><span class="n">l</span><span class="p">)</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-3-19" name="__codelineno-3-19" href="#__codelineno-3-19"></a><span class="w">    </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="kc">true</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-3-20" name="__codelineno-3-20" href="#__codelineno-3-20"></a><span class="w">        </span><span class="k">spawn</span><span class="w"> </span><span class="nf">session</span><span class="p">(</span><span class="nf">channel</span><span class="p">(</span><span class="nf">accept</span><span class="p">(</span><span class="n">l</span><span class="p">)))</span>
+<a id="__codelineno-3-21" name="__codelineno-3-21" href="#__codelineno-3-21"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-3-22" name="__codelineno-3-22" href="#__codelineno-3-22"></a><span class="p">}</span>
+<a id="__codelineno-3-23" name="__codelineno-3-23" href="#__codelineno-3-23"></a>
+<a id="__codelineno-3-24" name="__codelineno-3-24" href="#__codelineno-3-24"></a><span class="c1">// The client.</span>
+<a id="__codelineno-3-25" name="__codelineno-3-25" href="#__codelineno-3-25"></a><span class="nd">@cap</span><span class="p">(</span><span class="nc">Network</span><span class="p">)</span>
+<a id="__codelineno-3-26" name="__codelineno-3-26" href="#__codelineno-3-26"></a><span class="kd">func</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-3-27" name="__codelineno-3-27" href="#__codelineno-3-27"></a><span class="w">    </span><span class="nc">CounterClient</span><span class="p">[</span><span class="nc">Channel</span><span class="p">]</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">CounterClient</span><span class="p">[</span><span class="nc">Channel</span><span class="p">]</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">link</span><span class="p">:</span><span class="w"> </span><span class="nf">dial</span><span class="p">(</span><span class="s2">"127.0.0.1"</span><span class="p">,</span><span class="w"> </span><span class="mi">7000</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<a id="__codelineno-3-28" name="__codelineno-3-28" href="#__codelineno-3-28"></a><span class="w">    </span><span class="nf">println</span><span class="p">(</span><span class="n">c</span><span class="p">.</span><span class="nf">add</span><span class="p">(</span><span class="mi">5</span><span class="p">))</span>
+<a id="__codelineno-3-29" name="__codelineno-3-29" href="#__codelineno-3-29"></a><span class="p">}</span>
 </code></pre></div>
-<p>The <code>Loopback</code> client above needs nothing. This is the rule for all
-generic code, described in
+<p>A message is at most 16 MiB; a longer length is refused before anything
+is read for it. A call waits 30 seconds for its reply (<code>reply_ms</code> on the
+channel), then throws a <code>Transport</code> error, as a closed connection does.</p>
+<h2 id="capabilities-come-from-the-transport">Capabilities come from the transport<a class="headerlink" href="#capabilities-come-from-the-transport" title="Permanent link">&para;</a></h2>
+<p>An interface doesn't say what its client may do: the transport does.
+<code>Channel.call</code> uses the network, so <code>CounterClient[Channel]</code> needs
+<code>Network</code>, and so does every function that calls it. The <code>Loopback</code>
+client above needs nothing. This is the rule for all generic code,
+described in
 <a href="../../security/overview/#capabilities-in-generic-code">Capabilities in generic code</a>.</p>
 
 

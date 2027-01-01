@@ -3422,6 +3422,12 @@ release you can install.</p>
   client needs what its transport does (below). <code>STENOPOS_SHOW_INTERFACES=1</code>
   prints the generated code. <code>tests/interfaces/run.sh</code>: two processes
   over TCP.
+- <strong><code>float64</code> and plain enums cross an interface</strong> (ADR-0086 §3.1, the
+  rest of stage 1). A <code>float64</code> travels as its 8 bytes; a plain enum
+  (<code>enum Mode : int32 { Off = 0 ... }</code>, declared in the same file) as
+  its int32 value, and the validator refuses a value that isn't one of
+  its members. <code>float32</code> and enums with payloads are refused at the
+  declaration.
 - <strong>A generic instance's capabilities are inferred</strong> (ADR-0086
   decision 5). The body of a generic function, or of a generic struct's
   or impl's method, takes on every capability its calls need for its
@@ -3475,6 +3481,11 @@ release you can install.</p>
 </ul>
 <h2 id="fixed">Fixed<a class="headerlink" href="#fixed" title="Permanent link">&para;</a></h2>
 <ul>
+<li><strong>A call through <code>dyn</code> skipped the capability check</strong>: an impl method
+  could declare <code>@cap(Network)</code> where its trait's method declares none,
+  and a function holding the value as <code>dyn Trait</code> called it without
+  declaring anything. Boxing such a type as that <code>dyn</code> trait is now an
+  error that suggests a generic <code>[T: Trait]</code>, whose callers are checked.</li>
 <li>A generic struct's method with <code>@cap</code> could be called by a function
   that didn't declare it: the instance's signature dropped the
   capability. Its callers are now checked, with the inferred ones.</li>
