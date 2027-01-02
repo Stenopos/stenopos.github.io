@@ -3404,6 +3404,16 @@ follow <code>main</code> too, so what is listed here is documented but not yet i
 release you can install.</p>
 <h2 id="added">Added<a class="headerlink" href="#added" title="Permanent link">&para;</a></h2>
 <ul>
+<li><strong>Capabilities in interface messages</strong> (ADR-0087 stage 3; M12's
+  done-when). An interface's <code>Cap[Fd]</code> parameter or result travels in a
+  handle slot: the generated client (over a <code>CapTransport</code>, std.cap's
+  <code>CapChannel</code>) moves the capability into the message and takes one out
+  of the reply; the dispatch checks that every slot a request names holds
+  one before the method runs (<code>Malformed</code> otherwise). std.cap's
+  <code>CapChannel</code> carries up to four descriptors with a message over a Unix
+  socket, calling the C library itself (no new runtime C).
+  <code>tests/capabilities/run.sh</code>: a file capability between two processes,
+  each way.</li>
 <li><strong><code>@unique</code> types and destructors</strong> (design ADR-0087, Accepted; M12
   stage 1). A struct marked <code>@unique</code> has one owner at a time: it moves
   into variables, consuming parameters, lists and fields and out by
@@ -3495,6 +3505,19 @@ release you can install.</p>
 </ul>
 <h2 id="fixed">Fixed<a class="headerlink" href="#fixed" title="Permanent link">&para;</a></h2>
 <ul>
+<li><strong>A generic struct instance's method returning a generic struct</strong>
+  (<code>-&gt; Cap[Fd]</code>) was typed int32 at its calls.</li>
+<li><strong>A private field of a generic instance</strong> was named by its inner name
+  (<code>Cap__g4</code>) in the error; it is <code>Cap[Fd]</code> now.</li>
+<li><strong>A function that keeps an argument copied it</strong>: a struct or <code>str</code>
+  parameter the body returns, stores or hands on was copied in by the
+  callee while the caller kept its own (ADR-0040 §4.3 says it moves).
+  The argument is handed over now: a variable's value moves into the
+  call, a fresh value goes as it is, and the callee owns it (dropping it
+  if it doesn't hand it on); a field or an element is copied for it. A
+  function taken as a value, spawned or reachable through <code>dyn</code> still
+  copies in, since its callers can't know, and one that keeps a <code>@unique</code>
+  argument can't be called that way (an error).</li>
 <li><strong>A container of an imported generic type in a signature</strong>
   (<code>List[Cap[Fd]]</code>) was a type mismatch at every call: the signature
   pre-pass read <code>Fd</code> as int32 and made a <code>Cap[int32]</code>, whose methods then

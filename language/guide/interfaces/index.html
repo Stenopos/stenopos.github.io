@@ -2030,6 +2030,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#passing-capabilities" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Passing capabilities
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#capabilities-come-from-the-transport" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3365,6 +3376,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#passing-capabilities" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Passing capabilities
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#capabilities-come-from-the-transport" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3401,6 +3423,8 @@
       
         
       
+        
+      
     
   
   
@@ -3417,6 +3441,10 @@
       </li>
       
       <li><a href="#over-a-socket">Over a socket</a>
+        
+      </li>
+      
+      <li><a href="#passing-capabilities">Passing capabilities</a>
         
       </li>
       
@@ -3551,8 +3579,8 @@ every transport and every language that binds to it.</p>
 <p>Arguments and results are <code>bool</code>, the integer types, <code>float64</code>, <code>str</code>,
 <code>bytes</code> and plain enums (<code>enum Mode : int32 { Off = 0, ... }</code>, declared in
 the same file). An enum travels as its value, and a value that isn't one
-of its members is refused like any other malformed message. Structs and
-capabilities in messages come next.</p>
+of its members is refused like any other malformed message. Capabilities
+travel too (below); structs in messages come next.</p>
 <h2 id="over-a-socket">Over a socket<a class="headerlink" href="#over-a-socket" title="Permanent link">&para;</a></h2>
 <p><code>std.ipc</code> carries messages between processes. A <code>Channel</code> wraps a
 connection and frames each message with its length; it is the transport
@@ -3590,6 +3618,41 @@ a client takes, and what a server reads requests from:</p>
 <p>A message is at most 16 MiB; a longer length is refused before anything
 is read for it. A call waits 30 seconds for its reply (<code>reply_ms</code> on the
 channel), then throws a <code>Transport</code> error, as a closed connection does.</p>
+<h2 id="passing-capabilities">Passing capabilities<a class="headerlink" href="#passing-capabilities" title="Permanent link">&para;</a></h2>
+<p>A parameter or result of type <code>Cap[Fd]</code> is a capability (an open file, on
+a hosted system; see <a href="../memory-safety/#values-with-one-owner-unique">values with one owner</a>).
+It travels in the message's handle slots, never in its bytes, so the
+receiver can't make one up from data (from rc.11, design ADR-0087):</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="c1">// docs-snippet: fragment</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="kn">import</span><span class="w"> </span><span class="n">std</span><span class="p">.</span><span class="n">cap</span><span class="p">.{</span><span class="nc">Cap</span><span class="p">,</span><span class="w"> </span><span class="nc">Fd</span><span class="p">,</span><span class="w"> </span><span class="nc">Caps</span><span class="p">,</span><span class="w"> </span><span class="nc">CapTransport</span><span class="p">,</span><span class="w"> </span><span class="nc">CapChannel</span><span class="p">,</span><span class="w"> </span><span class="n">caps</span><span class="p">,</span><span class="w"> </span><span class="n">connect_caps</span><span class="p">,</span><span class="w"> </span><span class="n">open_read</span><span class="p">}</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="nd">@version</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="n">interface</span><span class="w"> </span><span class="nc">Files</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="w">    </span><span class="kd">func</span><span class="w"> </span><span class="nf">size</span><span class="p">(</span><span class="nc">Cap</span><span class="p">[</span><span class="nc">Fd</span><span class="p">]</span><span class="w"> </span><span class="n">file</span><span class="p">)</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">int64</span>
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="w">    </span><span class="kd">func</span><span class="w"> </span><span class="nf">make</span><span class="p">(</span><span class="kt">str</span><span class="w"> </span><span class="n">name</span><span class="p">)</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="nc">Cap</span><span class="p">[</span><span class="nc">Fd</span><span class="p">]</span>
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="p">}</span>
+<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>
+<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a><span class="nd">@cap</span><span class="p">(</span><span class="nc">Network</span><span class="p">)</span>
+<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a><span class="nd">@cap</span><span class="p">(</span><span class="nc">File</span><span class="p">)</span>
+<a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a><span class="kd">func</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a><span class="w">    </span><span class="nc">FilesClient</span><span class="p">[</span><span class="nc">CapChannel</span><span class="p">]</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">FilesClient</span><span class="p">[</span><span class="nc">CapChannel</span><span class="p">]</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">link</span><span class="p">:</span><span class="w"> </span><span class="nf">connect_caps</span><span class="p">(</span><span class="s2">"/run/files.sock"</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a><span class="w">    </span><span class="nf">println</span><span class="p">(</span><span class="n">c</span><span class="p">.</span><span class="nf">size</span><span class="p">(</span><span class="nf">open_read</span><span class="p">(</span><span class="s2">"notes.txt"</span><span class="p">)))</span><span class="w">   </span><span class="c1">// the file moves to the server</span>
+<a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a><span class="w">    </span><span class="nc">Cap</span><span class="p">[</span><span class="nc">Fd</span><span class="p">]</span><span class="w"> </span><span class="n">made</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">c</span><span class="p">.</span><span class="nf">make</span><span class="p">(</span><span class="s2">"out.txt"</span><span class="p">)</span><span class="w">          </span><span class="c1">// and one comes back</span>
+<a id="__codelineno-4-16" name="__codelineno-4-16" href="#__codelineno-4-16"></a><span class="w">    </span><span class="n">made</span><span class="p">.</span><span class="nf">write</span><span class="p">(</span><span class="s2">"hello"</span><span class="p">.</span><span class="nf">to_bytes</span><span class="p">())</span>
+<a id="__codelineno-4-17" name="__codelineno-4-17" href="#__codelineno-4-17"></a><span class="p">}</span>
+</code></pre></div>
+<ul>
+<li>The client moves each capability argument into the message: after the
+  call the caller no longer has it. What the server gets is its own.</li>
+<li>A client for such an interface takes a <code>CapTransport</code>: std.cap's
+  <code>CapChannel</code>, a Unix socket that carries up to four capabilities with a
+  message. A plain byte transport is refused at compile time.</li>
+<li>The server's dispatch takes the message's <code>Caps</code> too,
+  <code>files_serve(mut server, request, mut caps)</code>, and refuses a request that
+  names an empty slot before the method runs.</li>
+<li>The module needs <code>import std.cap.{Cap, Fd, Caps, CapTransport, caps}</code>:
+  the generated code uses those names.</li>
+</ul>
 <h2 id="capabilities-come-from-the-transport">Capabilities come from the transport<a class="headerlink" href="#capabilities-come-from-the-transport" title="Permanent link">&para;</a></h2>
 <p>An interface doesn't say what its client may do: the transport does.
 <code>Channel.call</code> uses the network, so <code>CounterClient[Channel]</code> needs

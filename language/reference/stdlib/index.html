@@ -3627,7 +3627,7 @@ release (pinned by <code>std.lock</code>). Import what you use by name:</p>
 </tr>
 <tr>
 <td><code>std.cap</code></td>
-<td>Capabilities on a hosted system: an open file descriptor as a <code>Cap[Fd]</code>, a <code>@unique</code> value that moves, can't be copied or made up outside <code>std.cap</code>, and is closed when its owner lets it go; <code>open_read</code>, <code>create</code>, <code>write</code>, <code>read</code> (from rc.11)</td>
+<td>Capabilities on a hosted system: an open file descriptor as a <code>Cap[Fd]</code>, a <code>@unique</code> value that moves, can't be copied or made up outside <code>std.cap</code>, and is closed when its owner lets it go; <code>open_read</code>, <code>create</code>, <code>write</code>, <code>read</code>. <code>Caps</code> carries up to four with a message, and <code>CapChannel</code> (a Unix socket: <code>listen_caps</code>, <code>connect_caps</code>) moves them to another process, the transport for an interface that passes capabilities (from rc.11)</td>
 <td>✓</td>
 </tr>
 <tr>
