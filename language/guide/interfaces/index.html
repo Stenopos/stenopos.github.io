@@ -3652,6 +3652,12 @@ receiver can't make one up from data (from rc.11, design ADR-0087):</p>
   names an empty slot before the method runs.</li>
 <li>The module needs <code>import std.cap.{Cap, Fd, Caps, CapTransport, caps}</code>:
   the generated code uses those names.</li>
+<li>A parameter written <code>lend Cap[Fd] file</code> is <strong>lent</strong> for the call: the
+  client keeps its capability, the server gets its own for the length of
+  the call (the dispatch closes it when the method returns), and a server
+  method that keeps it (stores it, returns it, hands it on) doesn't
+  compile. Any trait method's parameter can be written <code>lend T x</code>, with
+  the same rule for its implementations.</li>
 </ul>
 <h2 id="capabilities-come-from-the-transport">Capabilities come from the transport<a class="headerlink" href="#capabilities-come-from-the-transport" title="Permanent link">&para;</a></h2>
 <p>An interface doesn't say what its client may do: the transport does.
